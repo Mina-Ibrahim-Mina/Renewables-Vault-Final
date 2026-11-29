@@ -178,12 +178,13 @@ var RV = {
     if (!s) return '';
     if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
     s = s.replace(/^http:/i, 'https:').split(/[?#]/)[0];
-    return /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/(in|company|pub|profile|school)\/[^\/\s]+/i.test(s) ? s : '';
+    return /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/(in|company|pub|profile|school)(\/[^\/\s"'<>`\\]+)+\/?$/i.test(s) ? s : '';   // same rule as the server (v64)
   },
+  photoOk: function (v) { return typeof v === 'string' && v.length <= 45000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v); },   // same rule as the server
   avatar: function (img, name, size, square) {
     var ini = String(name || '?').trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
     var st = 'width:' + size + 'px;height:' + size + 'px;border-radius:' + (square ? '12px' : '50%') + ';flex-shrink:0;';
-    if (img && /^data:image\//.test(img)) return '<img src="' + img + '" alt="" style="' + st + 'object-fit:cover;border:1px solid #d1e8d8;background:#fff;">';
+    if (RV.photoOk(img)) return '<img src="' + img + '" alt="" style="' + st + 'object-fit:cover;border:1px solid #d1e8d8;background:#fff;">';   // only a real picture: nothing in it can end the attribute
     return '<div style="' + st + 'background:#1A472A;color:#4ADE80;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:' + Math.round(size * 0.38) + 'px;">' + ini.replace(/[<>&"]/g, '') + '</div>';
   }
 };

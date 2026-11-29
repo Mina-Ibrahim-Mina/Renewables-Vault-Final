@@ -323,7 +323,7 @@ body.rv-menu-open .rv-burger span:nth-child(3){transform:translateY(-7px) rotate
 </footer>
 
 <script src="rv-config.js?v=65"></script>
-<script src="rv-auth.js?v=70"></script>
+<script src="rv-auth.js?v=72"></script>
 <script>
 var RVAuth={
   get:function(){try{var u=JSON.parse(localStorage.getItem('rv_user')),n=Date.now();if(!u)return null;if(u.seen&&n-u.seen>2592e6){RVAuth.forget(u);return null;}if(!u.seen||n-u.seen>864e5){u.seen=n;localStorage.setItem('rv_user',JSON.stringify(u));}return u;}catch(e){return null;}},
@@ -401,6 +401,10 @@ var PREF_STEPS=[{title:'Investment preferences',desc:'Choose what you would like
 var U=null,KEY='',ST=null,MODE='kyc',DRAFT=null,S=0,LIST=null,FILTER=null,PENDING=null;
 function steps(){return MODE==='prefs'?PREF_STEPS:MODE==='access'?ACC_STEPS:KYC_STEPS;}
 function kD(){return 'rv_kyc2_'+U.email.toLowerCase();}
+/* Identity details are never kept in this browser: an unfinished KYC keeps the other answers, and these are typed again.
+   Anything that can read this browser's storage (another script, someone else on a shared computer) finds none of them. */
+var KYC_PRIVATE=['id_number','dob','address','owners'];
+function kSave(){if(!DRAFT||!DRAFT.ans)return;var d={step:DRAFT.step,ans:{}};for(var k in DRAFT.ans)if(KYC_PRIVATE.indexOf(k)<0)d.ans[k]=DRAFT.ans[k];lsSet(kD(),d);}
 function show(v){['vMain','vForm','vDone'].forEach(function(id){document.getElementById(id).classList.toggle('on',id===v);});document.getElementById('loadState').style.display=v?'none':'block';window.scrollTo(0,0);}
 function stateMsg(title,text,btns){show(null);document.getElementById('lsTitle').textContent=title;document.getElementById('lsText').textContent=text;document.getElementById('lsBtns').innerHTML=btns||'';}
 
@@ -412,6 +416,7 @@ window.addEventListener('DOMContentLoaded',function(){
   if(!RV.api()){stateMsg('Temporarily unavailable','Our investor service is being updated. Please try again shortly or contact us.','<a href="contact.html" class="btn-green" style="text-decoration:none;">Contact us</a>');return;}
   if(!(U.k||U.password)){stateMsg('Please log in again','For your security, please log out and log in again to continue.','<button class="btn-green" onclick="RVAuth.out()">Log out</button>');return;}
   try{localStorage.removeItem('rv_kyc_'+U.email.toLowerCase());}catch(e){}
+  (function(){var od=lsGet(kD(),null);if(od&&od.ans&&KYC_PRIVATE.some(function(k){return od.ans[k]!=null;})){DRAFT=od;kSave();DRAFT=null;}})();   /* drafts saved before v72 lose their identity details here */
   RV.preload(['investor_status','photo_get','listings'],U);   // one request for what the dashboard shows on opening
   RV.userKey(U).then(function(k){KEY=k;loadStatus();});
 });
@@ -616,7 +621,7 @@ function startAccess(){
 }
 function startKyc(){
   MODE='kyc';var d=lsGet(kD(),null);
-  if(d&&d.ans){DRAFT=d;}else{DRAFT={step:0,ans:{}};
+  if(d&&d.ans){DRAFT=d;var sk=ST&&ST.kyc;if(sk)KYC_PRIVATE.forEach(function(k){if(DRAFT.ans[k]==null&&sk[k]!=null)DRAFT.ans[k]=sk[k];});}else{DRAFT={step:0,ans:{}};
     var src=ST.kyc||(ST.profile&&ST.profile.category?ST.profile:null);
     if(src){DRAFT.ans=JSON.parse(JSON.stringify(src));}
     DRAFT.ans.declare_true=false;DRAFT.ans.declare_verify=false;DRAFT.ans.declare_risk=false;
@@ -624,7 +629,7 @@ function startKyc(){
   S=Math.min(DRAFT.step||0,KYC_STEPS.length-1);renderStep();show('vForm');
 }
 function editPrefs(){MODE='prefs';var p=(LIST&&LIST.prefs)||ST.prefs||{};DRAFT={step:0,ans:{p_types:p.types||[],p_countries:p.countries||[],p_ticket:p.ticket,p_tenor:p.tenor,p_currency:p.currency}};S=0;renderStep();show('vForm');}
-function saveAndExit(){collect();if(MODE==='kyc'){DRAFT.step=S;lsSet(kD(),DRAFT);}PENDING=null;renderMain();if(ST.status==='Approved'&&ST.activated&&LIST){renderChips();renderList();}window.scrollTo(0,0);}
+function saveAndExit(){collect();if(MODE==='kyc'){DRAFT.step=S;kSave();}PENDING=null;renderMain();if(ST.status==='Approved'&&ST.activated&&LIST){renderChips();renderList();}window.scrollTo(0,0);}
 function visibleQs(s){var c=DRAFT.ans.category;return s.qs.filter(function(q){return !q.when||q.when===c;});}
 function renderStep(){
   var st=steps(),s=st[S],a=DRAFT.ans;
@@ -670,12 +675,14 @@ function collect(){
     else{DRAFT.ans[q.k]=RV.ascii(document.getElementById(q.k).value.trim());}
   });
 }
-var asT=null;function autosave(){clearTimeout(asT);asT=setTimeout(function(){if(!DRAFT||MODE!=='kyc')return;collect();DRAFT.step=S;lsSet(kD(),DRAFT);},300);}
+var asT=null;function autosave(){clearTimeout(asT);asT=setTimeout(function(){if(!DRAFT||MODE!=='kyc')return;collect();DRAFT.step=S;kSave();},300);}
 /* Date of birth, read as the server reads it: DD/MM/YYYY (also 3/2/1980, 03-02-1980, 1980-02-03), a real date, age 18 to 110 */
 function dobOk(v){var a=String(v||'').trim(),m=a.match(/^(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4})$/),y,mo,d;
   if(m){d=+m[1];mo=+m[2];y=+m[3];}else if((m=a.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))){y=+m[1];mo=+m[2];d=+m[3];}else return false;
   var dt=new Date(Date.UTC(y,mo-1,d));if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return false;
-  var n=new Date(),age=n.getUTCFullYear()-y-((n.getUTCMonth()<mo-1||(n.getUTCMonth()===mo-1&&n.getUTCDate()<d))?1:0);return age>=18&&age<=110;}
+  var t={};try{new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(x){t[x.type]=+x.value;});}catch(e){}
+  if(!t.year){var n=new Date();t={year:n.getFullYear(),month:n.getMonth()+1,day:n.getDate()};}   /* the age on today's date in Egypt, like the server */
+  var age=t.year-y-((t.month<mo||(t.month===mo&&t.day<d))?1:0);return age>=18&&age<=110;}
 function validate(){
   collect();var bad=[],liBad=false,dobBad=false;
   visibleQs(steps()[S]).forEach(function(q){var v=DRAFT.ans[q.k],row=document.getElementById('row_'+q.k);row.classList.remove('bad');
@@ -686,7 +693,7 @@ function validate(){
     document.querySelector('.qrow.bad').scrollIntoView({behavior:'smooth',block:'center'});return false;}
   return true;
 }
-function nextS(){if(!validate())return;var st=steps();if(S<st.length-1){S++;DRAFT.step=S;if(MODE==='kyc')lsSet(kD(),DRAFT);renderStep();window.scrollTo(0,0);}else submitForm();}
+function nextS(){if(!validate())return;var st=steps();if(S<st.length-1){S++;DRAFT.step=S;if(MODE==='kyc')kSave();renderStep();window.scrollTo(0,0);}else submitForm();}
 function prevS(){collect();if(S>0){S--;DRAFT.step=S;renderStep();window.scrollTo(0,0);}}
 /* Opens the first KYC step with an answer the server sent back, and highlights it */
 function kycGoTo(f){if(!f||!f.length||!DRAFT||MODE!=='kyc')return;

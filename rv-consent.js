@@ -10,8 +10,11 @@
   var set = function (v) { try { localStorage.setItem(K, v); } catch (e) {} };
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  // Signed in on this browser (a member's sign-in pass is kept for the whole site), or an admin pass in this tab: no outside
+  // script, so nothing can read them. Visitors who are not signed in are counted as before, after consent.
+  var signedIn = function () { try { return !!(localStorage.getItem('rv_user') || sessionStorage.getItem('rva_ap')); } catch (e) { return true; } };
   function load() {
-    if (window.__rvga) return; window.__rvga = 1;
+    if (window.__rvga || signedIn()) return; window.__rvga = 1;
     var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
     window.gtag('js', new Date()); window.gtag('config', ID, { anonymize_ip: true });

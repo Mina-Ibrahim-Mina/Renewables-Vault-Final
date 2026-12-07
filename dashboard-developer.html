@@ -233,6 +233,7 @@ body.rv-menu-open .rv-burger span:nth-child(3){transform:translateY(-7px) rotate
   <!-- ============ VIEW: MAIN ============ -->
   <div id="vMain" class="view" style="padding:48px;">
     <div style="max-width:1000px;margin:0 auto;">
+      <div id="authBanner" role="alert" style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:16px 18px;margin-bottom:20px;font-size:14px;color:#7f1d1d;line-height:1.5;"><b>Please log in again.</b> Your session on this device has ended: you logged out on all other devices, changed your password, or 30 days have passed. Your unfinished asset profile stays on this device. <button type="button" class="btn-green" style="margin-left:8px;font-size:13px;padding:7px 14px;" onclick="loginAgain()">Log in again</button></div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:16px;">
         <div style="display:flex;gap:16px;align-items:center;"><div id="dAvatar"></div><div>
           <div class="eyebrow-g">DEVELOPER DASHBOARD</div>
@@ -273,6 +274,10 @@ body.rv-menu-open .rv-burger span:nth-child(3){transform:translateY(-7px) rotate
           <div class="eyebrow-g" style="margin-bottom:16px;">YOUR PROFILE</div>
           <div id="photoBox" style="display:flex;gap:16px;align-items:center;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #f0f5f2;flex-wrap:wrap;"></div>
           <div id="profFields" style="display:flex;flex-direction:column;gap:12px;"></div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid #f0f5f2;">
+            <button type="button" class="btn-out" id="logoutOthersBtn" style="font-size:12px;padding:7px 14px;" onclick="logoutOthers()">Log out on all other devices</button>
+            <div id="sessMsg" role="status" style="font-size:11px;color:#646c78;margin-top:6px;line-height:1.5;">Lost a phone or used a shared computer? This ends your session everywhere except here.</div>
+          </div>
         </div>
         <div class="card">
           <div class="eyebrow-g" style="margin-bottom:16px;">HOW IT WORKS</div>
@@ -381,7 +386,7 @@ body.rv-menu-open .rv-burger span:nth-child(3){transform:translateY(-7px) rotate
 </footer>
 
 <script src="rv-config.js?v=65"></script>
-<script src="rv-auth.js?v=72"></script>
+<script src="rv-auth.js?v=73"></script>
 <script src="rv-assets.js?v=71"></script>
 <script>
 var API=(typeof RV_API==='string'&&/^https:\/\//.test(RV_API))?RV_API:'';
@@ -491,6 +496,11 @@ function renderPhoto(msg,isErr){
 }
 function changePhoto(){if(PBUSY)return;RV.pickPhoto('contain',function(img,err){if(!img){renderPhoto(err,true);return;}savePhoto(img);});}
 function removePhoto(){if(confirm('Remove this logo?'))savePhoto('');}
+/* v73: the server no longer accepts this browser's pass (log out on all other devices, a new password, or 30 days). Say so,
+   and keep the unfinished profile: only the ended pass is removed, so logging in again on this browser continues it. */
+function authEnded(){var b=document.getElementById('authBanner');if(b)b.style.display='block';}
+function loginAgain(){try{localStorage.removeItem('rv_user');}catch(e){}location.href='login.html';}
+function logoutOthers(){var m=document.getElementById('sessMsg'),b=document.getElementById('logoutOthersBtn');if(!m||!b||b.disabled)return;if(!RV.api()||!U||!(U.k||U.password)){m.style.color='#b91c1c';m.textContent='Please log in again first.';return;}if(!confirm('Log out of Renewables Vault on every other phone and computer? You stay logged in here.'))return;b.disabled=true;m.style.color='#646c78';m.textContent='Working...';RV.logoutOthers(U,function(res){b.disabled=false;var t={ok:'Done. Every other phone and computer is now logged out.',auth:'Your session has ended. Please log in again.',busy:'Please wait a few minutes and try again.',old:'This option will work after the next server update.',offline:'Could not connect. Please check your connection and try again.'};m.style.color=res==='ok'?'#15803d':'#b91c1c';m.textContent=Object.prototype.hasOwnProperty.call(t,res)?t[res]:'Something went wrong. Please try again.';if(res==='auth')setTimeout(function(){location.href='login.html';},1500);});}
 function savePhoto(img){
   if(!RV.api()||!(U.k||U.password)){renderPhoto('Please log in again to change your logo.',true);return;}
   PBUSY=true;renderPhoto();
@@ -582,6 +592,7 @@ function editAsset(id){var d=ADOCS[id];if(!d||!d.known||d.published)return;
 function loadAssetDocs(){
   if(!API)return;
   RV.userKey(U).then(function(k){return k?post({action:'asset_docs',email:U.email,key:k}):null;}).then(function(r){
+    if(r&&r.error==='auth'){authEnded();return;}
     if(!r||!r.ok||!r.assets)return;
     var L=lsGet(kA(),[]),ids={},added=false;L.forEach(function(a){ids[a.id]=1;});
     r.assets.forEach(function(a){ADOCS[a.id]=a;
@@ -650,6 +661,7 @@ function syncAssets(){
   });
   RV.userKey(U).then(function(k){return k?post({action:'asset_status',email:U.email,key:k,ids:assets.map(function(a){return a.id;}).join(',')}):null;})
     .then(function(r){
+      if(r&&r.error==='auth'){authEnded();return;}
       if(!r||!r.ok||!r.assets)return;var L=lsGet(kA(),[]),changed=false;
       r.assets.forEach(function(s){L.forEach(function(a){if(a.id!==s.id)return;
         if(a.status!==s.status||a.note!==s.note){a.status=s.status;a.note=s.note;changed=true;}

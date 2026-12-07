@@ -231,7 +231,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 <div id="toast"></div>
 
 <script src="rv-config.js?v=65"></script>
-<script src="rv-auth.js?v=72"></script>
+<script src="rv-auth.js?v=73"></script>
 <script src="rv-assets.js?v=71"></script>
 <script>
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -309,11 +309,12 @@ function loadPhotos(list){var pw=sessionStorage.getItem('rva_ap')||'';if(!list||
 /* Health line: schedules, backups, emails waiting and recent server errors (from server v53) */
 function showHealth(H){var hb=document.getElementById('healthBar');if(!hb)return;if(!H){hb.style.display='none';return;}
   var w=[],i=[];
-  if(H.known){if(!H.reminders)w.push('Hourly reminders and the email queue are not scheduled. In Apps Script, run setupReminders once');if(!H.backups)w.push('The nightly backup is not scheduled. In Apps Script, run setupBackups once');}
-  if(H.backupAgeHours<0)w.push('No backup has been made yet');else if(H.backupAgeHours>50)w.push('The last backup is '+Math.round(H.backupAgeHours/24)+' days old');
+  if(H.known){if(!H.reminders)w.push('The hourly job is not scheduled, so the website check, the storage alert, reminders and the email queue are not running properly. In Apps Script, run setupReminders once');if(!H.backups)w.push('The nightly backup is not scheduled. In Apps Script, run setupBackups once');}
+  if(H.backupAgeHours<0)w.push('No backup has been made yet');else if(H.backupAgeHours>50)w.push('The last backup is '+Math.round(H.backupAgeHours/24)+' days old. In Apps Script, run setupBackups; if it shows an error, keep the message');
   if(!H.brevo)w.push('No Brevo key saved, so emails go through Gmail (about 100 a day)');
   if(H.brevoFailing)w.push('Brevo is refusing emails ('+String(H.brevoFailing).slice(0,60)+'), so they go through Gmail (about 100 a day). Check the Brevo key and plan, then run testEmail');
   if(H.mailLost)w.push(H.mailLost+' email'+(H.mailLost>1?'s':'')+' could not be sent at all in the last 6 hours (sign-up codes or resets may be missing)');
+  if(H.unsent&&H.unsent.old)w.push(H.unsent.old+' folder'+(H.unsent.old>1?'s':'')+' of documents from asset profiles never sent '+(H.unsent.old>1?'are':'is')+' older than '+H.unsent.keepDays+' days. To remove them, run cleanUnsentDocuments in Apps Script (they stay in the Drive bin for 30 days)');
   if(H.errors24h)w.push(H.errors24h+' server error'+(H.errors24h>1?'s':'')+' in the last 24 hours (see the Errors tab of the Sheet)');
   if(H.siteDown>=2)w.push('The website did not answer the last hourly checks. Open renewablesvault.com and check GitHub Pages and the domain');
   if(H.siteChecked&&Date.now()-H.siteChecked>3*3600000)w.push('The hourly website check has not run for over 3 hours. Run setupReminders in Apps Script');

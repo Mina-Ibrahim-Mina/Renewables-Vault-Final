@@ -140,6 +140,31 @@ var RV = {
   },
   /* What the browser keeps after login: a session pass (rvs1...) from the server, or an older login key */
   isCred: function (k) { return /^[a-f0-9]{64}$/.test(k || '') || /^rvs1\.[a-z0-9]{6,12}\.[a-f0-9]{64}$/.test(k || ''); },
+  /* v73: keep a new session pass for this account on this browser (after "Log out on all other devices") */
+  setPass: function (email, k) {
+    var e = String(email || '').toLowerCase();
+    try {
+      var cur = JSON.parse(localStorage.getItem('rv_user') || 'null');
+      if (cur && String(cur.email).toLowerCase() === e) { cur.k = k; delete cur.password; localStorage.setItem('rv_user', JSON.stringify(cur)); }
+      var us = JSON.parse(localStorage.getItem('rv_users') || '[]');
+      us.forEach(function (x) { if (x && String(x.email).toLowerCase() === e) { x.k = k; delete x.password; } });
+      localStorage.setItem('rv_users', JSON.stringify(us));
+    } catch (x) {}
+  },
+  /* v73 (server v65): ends this account's session on every other phone and computer; this browser gets a new pass.
+     cb('ok' | 'auth' | 'busy' | 'old' | 'offline' | 'error') */
+  logoutOthers: function (u, cb) {
+    RV.userKey(u).then(function (k) {
+      if (!k) { cb('auth'); return null; }
+      return RV.post({ action: 'logout_all', email: u.email, key: k }, 30000).then(function (r) {
+        if (r && r.ok && RV.isCred(r.session)) { u.k = r.session; RV.setPass(u.email, r.session); cb('ok'); }
+        else if (r && r.error === 'auth') cb('auth');
+        else if (r && (r.error === 'busy' || r.error === 'server_busy')) cb('busy');
+        else if (r && r.error === 'Unknown action') cb('old');
+        else cb('error');
+      });
+    }).catch(function () { cb('offline'); });
+  },
   home: function (u) { return u.type === 'investor' ? 'dashboard-investor.html' : 'dashboard-developer.html'; },
   /* Optional profile photo or company logo. mode 'cover' crops a photo to a square, 'contain' fits a logo on white. cb(dataUrl) or cb(null, message) */
   pickPhoto: function (mode, cb) {

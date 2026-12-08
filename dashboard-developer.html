@@ -580,10 +580,12 @@ function docLine(a){var d=ADOCS[a.id];if(!d)return '';
   return (d.missing.length?'<div class="adoc warn"><i class="fa-solid fa-paperclip"></i> Documents needed: '+d.missing.map(function(k){var x=due[k];return esc(DOC_NAMES[k]||k)+(x?(x.overdue?' (overdue since '+esc(x.dueText)+')':' (due '+esc(x.dueText)+')'):'');}).join(', ')+'</div>'
     :'<div class="adoc okd"><i class="fa-solid fa-circle-check"></i> '+d.docs.length+' document'+(d.docs.length===1?'':'s')+' received</div>')+
     '<button class="btn-out adoc-btn" onclick="openDocs('+jsa(a.id)+')"><i class="fa-solid fa-upload"></i> '+(d.missing.length?'Upload documents':'Add more documents')+'</button>'+
-    (d.known&&!d.published?' <button class="btn-out adoc-btn" onclick="editAsset('+jsa(a.id)+')"><i class="fa-solid fa-sliders"></i> Update information</button>'
-      :d.published?'<div style="font-size:11.5px;color:#646c78;margin-top:6px;">Published to investors: to change the information, please contact our team.</div>':'');}
+    (d.known&&!d.published&&d.open!==false?' <button class="btn-out adoc-btn" onclick="editAsset('+jsa(a.id)+')"><i class="fa-solid fa-sliders"></i> Update information</button>'+
+        (d.open===true?'<div style="font-size:11.5px;color:#92400e;margin-top:6px;">Our team has asked for more information: you can update this asset until you send the changes.</div>':'')
+      :d.published?'<div style="font-size:11.5px;color:#646c78;margin-top:6px;">Published to investors: to change the information, please contact our team.</div>'
+      :d.known?'<div style="font-size:11.5px;color:#646c78;margin-top:6px;"><i class="fa-solid fa-lock"></i> Locked while our team reviews it. If something needs to change, email contact@renewablesvault.com and we will open it for you.</div>':'');}
 /* Update a submitted asset while our team is still reviewing it: the form opens with the saved answers */
-function editAsset(id){var d=ADOCS[id];if(!d||!d.known||d.published)return;
+function editAsset(id){var d=ADOCS[id];if(!d||!d.known||d.published||d.open===false)return;
   EDITING=true;var cur=lsGet(kD(),null);
   if(cur&&cur.id===id&&cur.type)DRAFT=cur;
   else{var ans={};Object.keys(d.answers||{}).forEach(function(k){if(k!=='_modes')ans[k]=d.answers[k];});
@@ -708,7 +710,9 @@ function renderStep(){
     else h='<div class="qrow" id="row_'+q.k+'">'+lab+'<div class="pills" role="radiogroup" aria-labelledby="lb_'+q.k+'">'+q.o.map(function(o){var on=a[q.k]===o.v;
       return '<label class="pill'+(on?' sel':'')+'"><input type="radio" name="'+q.k+'" value="'+o.v+'"'+(on?' checked':'')+' onchange="pick(this)"><span>'+esc(o.t)+'</span></label>';}).join('')+'</div></div>';
     return h+slot;
-  }).join('')+'<div class="dnote">Documents: PDF, Word, Excel or clear photos, up to 10 MB each. They are stored privately and seen only by the Renewables Vault team.</div>';
+  }).join('')+'<div class="dnote">Documents: PDF, Word, Excel or clear photos, up to 10 MB each. They are stored privately and seen only by the Renewables Vault team.</div>'+
+    (S===st.length-1?'<div class="dnote"><i class="fa-solid fa-lock"></i> '+(DRAFT&&DRAFT.edit?'After you send the changes, this asset is locked again while our team reviews it.'
+      :'After you submit, the information is locked while our team reviews it. If anything needs to change, we will ask you and open it for you to update. You can still add documents at any time.')+'</div>':'');
   renderDocs();
   document.getElementById('bPrev').style.visibility=S===0?'hidden':'visible';
   var last=S===st.length-1,b=document.getElementById('bNext');
@@ -864,6 +868,7 @@ function sendChanges(){
       document.getElementById('doneTxt').textContent='Thank you. Your changes to '+(r.name||'your asset')+' were sent to our team'+(r.changes?' ('+r.changes+' answer'+(r.changes===1?'':'s')+' updated).':'.')+' A confirmation has been sent to '+U.email+'.';
       document.getElementById('doneRef').textContent='Reference: '+id;document.getElementById('doneDocs').style.display='none';
       show('vDone');loadAssetDocs();return;}
+    if(r&&r.error==='locked'&&r.why==='review'){loadAssetDocs();return again('Our team is reviewing this asset, so it is locked for changes. Your changes were not sent and are kept on this device. Please email contact@renewablesvault.com and we will open it for you.');}
     if(r&&r.error==='locked')return again('This asset has been published to investors, so it can no longer be changed here. Please contact our team.');
     if(r&&r.error==='missing_docs')return again('Some documents still need an upload or an explanation: '+(r.missing||[]).join(', ')+'. Please go back to the step where they are asked.');
     if(r&&refusal(r)){var m=refusal(r);goToBad(r);return again(m);}

@@ -436,7 +436,10 @@ function renderA(){
         '<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;"><input type="checkbox" id="nf_'+i+'" checked> Email developer</label>'+
         '<button class="tbtn" style="background:#1A472A;color:#fff;" onclick="saveA('+jsa(a.id)+','+i+')">Save</button>'+
         '<span style="font-size:11px;color:#646c78;">Updated '+esc(a.updated)+'</span>'+
-      '</div></div>';
+      '</div>'+
+      (a.devEdit===true?'<div style="font-size:12px;color:#92400e;margin-top:8px;"><i class="fa-solid fa-sliders"></i> The developer can update the answers now (status More information needed). It locks again when he sends the changes.</div>'
+        :a.devEdit===false&&a.devKnown&&!a.published?'<div style="font-size:12px;color:#646c78;margin-top:8px;"><i class="fa-solid fa-lock"></i> Locked for the developer. To let him update the answers once, choose More information needed and Save (Request missing documents does the same).</div>':'')+
+      '</div>';
   }));
 }
 function listingEditor(a,i){

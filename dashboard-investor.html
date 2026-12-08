@@ -651,8 +651,9 @@ function renderStep(){
   document.getElementById('fErr').style.display='none';
   document.getElementById('qBox').innerHTML=visibleQs(s).map(function(q){
     var lab='<label class="qlab">'+esc(q.q)+(q.req&&q.t!=='check'?' <span style="color:#dc2626">*</span>':'')+'</label>';
-    if(q.t==='text')return '<div class="qrow" id="row_'+q.k+'">'+lab+'<input class="field" id="'+q.k+'" type="text" maxlength="'+(q.k==='dob'?10:200)+'" placeholder="'+esc(q.ph||'')+'" value="'+esc(a[q.k]||'')+'" oninput="clr(this);autosave()"></div>';
-    if(q.t==='area')return '<div class="qrow" id="row_'+q.k+'">'+lab+'<textarea class="field" id="'+q.k+'" rows="3" maxlength="2000" placeholder="'+esc(q.ph||'')+'" oninput="clr(this);autosave()">'+esc(a[q.k]||'')+'</textarea></div>';
+    var ac=KYC_PRIVATE.indexOf(q.k)>=0?' autocomplete="off"':'';   /* v75: a shared computer would offer them to the next person */
+    if(q.t==='text')return '<div class="qrow" id="row_'+q.k+'">'+lab+'<input class="field" id="'+q.k+'" type="text"'+ac+' maxlength="'+(q.k==='dob'?10:200)+'" placeholder="'+esc(q.ph||'')+'" value="'+esc(a[q.k]||'')+'" oninput="clr(this);autosave()"></div>';
+    if(q.t==='area')return '<div class="qrow" id="row_'+q.k+'">'+lab+'<textarea class="field" id="'+q.k+'"'+ac+' rows="3" maxlength="2000" placeholder="'+esc(q.ph||'')+'" oninput="clr(this);autosave()">'+esc(a[q.k]||'')+'</textarea></div>';
     if(q.t==='check')return '<div class="qrow" id="row_'+q.k+'"><label class="chk"><input type="checkbox" id="'+q.k+'"'+(a[q.k]?' checked':'')+' onchange="clr(this);autosave()"> <span>'+esc(q.q)+'</span></label></div>';
     var multi=q.t==='multi',cur=a[q.k]||(multi?[]:'');
     return '<div class="qrow" id="row_'+q.k+'">'+lab+(multi?'<div style="font-size:12px;color:#646c78;margin:-4px 0 10px;">Choose one or more.</div>':'')+'<div class="pills">'+q.o.map(function(o){var on=multi?cur.indexOf(o.v)>=0:cur===o.v;

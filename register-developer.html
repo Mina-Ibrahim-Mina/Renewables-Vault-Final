@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href);}catch(e){}document.documentElement.style.visibility='hidden';}</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.pwnedpasswords.com; frame-src 'none'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href);}catch(e){}document.documentElement.style.visibility='hidden';}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <script src="rv-consent.js?v=1"></script>
 <link rel="stylesheet" href="rv-icons.css?v=1">
@@ -283,7 +283,8 @@ function subDev() {
   if(!consent){return fail('Please tick the box to agree to the Privacy Policy.');}
   var users=JSON.parse(localStorage.getItem('rv_users')||'[]');
   if(users.find(function(u){return String(u.email).toLowerCase()===email.toLowerCase();})){return fail('An account with this email already exists. Please <a href="login.html" style="color:#dc2626;font-weight:700;">log in</a> instead.',true);}
-  btn.disabled=true;btn.textContent='Creating account...';
+  btn.disabled=true;btn.textContent='Checking...';
+  rvBreached(pass,function(pw){if(pw>0)return fail(RV_PWN_MSG);btn.textContent='Creating account...';
   RV.serverRegister({action:'register',vcode:RV.digits(document.getElementById('d_vc').value),hp:document.getElementById('d_hp').value,ft:Date.now()-RV_T0,type:'developer',firstName:first,lastName:last,email:email,phone:phone,company:company,energy:energy,stage:'',consent:true,linkedin:li},pass,function(res,k,x){
     if(res==='restored'){window.location.href='dashboard-developer.html';return;}
     if(res==='exists'){return fail('An account with this email already exists. Please <a href="login.html" style="color:#dc2626;font-weight:700;">log in</a>, or use "Forgot password?" on the login page.',true);}
@@ -298,8 +299,26 @@ function subDev() {
     var user={firstName:first,lastName:last,email:email,phone:phone,linkedin:li,k:k,company:company,energy:energy,country:country,stage:'',description:'',type:'developer',status:'pending',consent:true,registered:new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
     users.push(user);localStorage.setItem('rv_users',JSON.stringify(users));RVAuth.set(user);
     window.location.href='dashboard-developer.html';   // the server saves the account and emails the team
-  });
+  });});
 }
+/* v75: a password already published in a data breach is refused, because attackers try those first. Only the first
+   5 characters of a one-way code (SHA-1) of the password leave the browser, never the password itself (Have I Been
+   Pwned, "k-anonymity"). If the check cannot be reached within 4 seconds, it is skipped. */
+var RV_PWN={};
+function rvBreached(pass,cb){
+  if(RV_PWN[pass]!==undefined)return cb(RV_PWN[pass]);
+  var done=false,fin=function(n){if(done)return;done=true;RV_PWN[pass]=n;cb(n);};
+  try{
+    if(!window.crypto||!crypto.subtle||!window.fetch||!window.TextEncoder)return fin(0);
+    crypto.subtle.digest('SHA-1',new TextEncoder().encode(pass)).then(function(b){
+      var hx=Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('').toUpperCase(),pre=hx.slice(0,5),suf=hx.slice(5);
+      var t=setTimeout(function(){fin(0);},4000);
+      fetch('https://api.pwnedpasswords.com/range/'+pre,{referrerPolicy:'no-referrer',credentials:'omit'}).then(function(r){return r.ok?r.text():'';}).then(function(txt){clearTimeout(t);
+        var n=0;String(txt).split('\n').some(function(l){var p=l.trim().split(':');if(p[0]===suf){n=Number(p[1])||0;return true;}return false;});fin(n);}).catch(function(){clearTimeout(t);fin(0);});
+    }).catch(function(){fin(0);});
+  }catch(e){fin(0);}
+}
+var RV_PWN_MSG='This password has appeared in published data breaches, so attackers try it first. Please choose a different password.';
 (function(){var t=(location.search.match(/type=(\w+)/)||[])[1],m={biofuel:0,circular:1,solar:2};
   if(t in m){var s=document.getElementById('d_energy');s.selectedIndex=m[t]+1;}})();
 </script></div>

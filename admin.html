@@ -239,10 +239,10 @@ function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').
 function jsa(s){return esc(JSON.stringify(String(s==null?'':s)));}
 /* Only https links are ever built from stored data */
 /* Why the server refused an upload, in words */
-function whyFile(r){var w=r&&r.reason;return w==='macros'?'it contains macros or embedded objects. Ask for a PDF or a normal .xlsx or .docx.':w==='pdf_active'?'this PDF contains scripts or attached files. Print it to a new PDF first.':w==='csv_formula'?'this CSV contains formulas. Save it as .xlsx or PDF.':w==='content'?'the file is not what its name says.':w==='links_out'?'it makes Office fetch something from outside or run a command when opened. Ask for a PDF.':w==='unreadable'?'the file could not be opened to check it. Ask for a fresh copy or a PDF.':'';}
+function whyFile(r){var w=r&&r.reason;return w==='macros'?'it contains macros or embedded objects. Ask for a PDF or a normal .xlsx or .docx.':w==='pdf_active'?'this PDF contains scripts or attached files. Print it to a new PDF first.':w==='csv_formula'?'this CSV contains formulas. Save it as .xlsx or PDF.':w==='content'?'the file is not what its name says.':w==='links_out'?'it makes Office fetch something from outside or run a command when opened. Ask for a PDF.':w==='unreadable'?'the file could not be opened to check it. Ask for a fresh copy or a PDF.':w==='pdf_locked'?'this PDF is protected or packed so that it cannot be checked. Print it to a new PDF first.':'';}
 function safeUrl(u){u=String(u||'').trim();return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';}
 /* v74: document and folder links open only Google Drive (a document name could carry a link to any website before server v66) */
-function safeDoc(u){u=String(u||'').trim();return /^https:\/\/(drive|docs)\.google\.com\/[^\s"'<>]+$/i.test(u)?u:'';}
+function safeDoc(u){u=String(u||'').trim();return /^https:\/\/(drive\.google\.com\/(file\/d\/[A-Za-z0-9_-]+(\/[a-z]+)?|drive\/folders\/[A-Za-z0-9_-]+|open\?id=[A-Za-z0-9_-]+)|docs\.google\.com\/(document|spreadsheets|presentation)\/d\/[A-Za-z0-9_-]+(\/[a-z]+)?)(\?[A-Za-z0-9_=&.%-]*)?$/.test(u)?u:'';}   /* v75: Google's redirect (docs.google.com/url?q=) is not a document */
 
 document.getElementById('loginBtn').addEventListener('click',doLogin);
 document.getElementById('passIn').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
@@ -324,6 +324,9 @@ function showHealth(H){var hb=document.getElementById('healthBar');if(!hb)return
   if(H.permissions===false)w.push('Some Google permissions are missing, so uploads, emails or backups may fail. Open Apps Script, run setupDocuments and tick every box on the permission screen');
   if(H.slow>=1)w.push(H.slow+(H.slow===1?' account':' accounts')+' in the last 6 hours asked for data more than 60 times a minute and were slowed down for a minute. This usually means a script is using the login of one member');
   if(H.busy>=20)w.push(H.busy+' requests in the last 6 hours had to wait too long and the visitor was asked to try again (the website does this automatically). If you see this often, the site has outgrown Google Apps Script');
+  if(H.overdue)w.push(H.overdue+' asset'+(H.overdue>1?'s have':' has')+' required or requested documents overdue. See "Documents still owed" on the asset cards');
+  if(H.ghFail&&(!H.ghOk||Date.now()-H.ghOk>48*3600000))w.push('The check of who uploads to GitHub has not worked for over 2 days ('+String(H.ghFail).slice(0,70)+'). The website files themselves are still checked every hour');
+  if(H.mailStatsFailed)w.push('Brevo\'s bounce count could not be read ('+String(H.mailStatsFailed).slice(0,60)+'), so the bounce brake cannot act. In Brevo, check that the API key may read statistics');
   if(H.lockdown)w.push('Lockdown is on until '+new Date(H.lockdown).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+': sign-ups, the contact form, password resets, new assets and uploads are paused. Logins, dashboards and this panel work');
   if(H.openPaused)w.push('Emails that anyone can trigger (sign-up codes, password resets, contact messages) reached their limit for now. If this is not a launch day, someone may be flooding the forms: consider the lockdown button below');
   if(H.mailsAllowance&&H.mailsToday>=0.8*H.mailsAllowance)w.push(H.mailsToday+' emails sent today, close to the day\'s allowance of about '+H.mailsAllowance);
@@ -397,9 +400,14 @@ function renderR(){
     return '<div style="padding:14px 20px;border-bottom:1px solid #f0f5f2;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;">'+
       av(x.email,String(x.type).toLowerCase()==='developer'?(x.company||x.name):x.name,40,String(x.type).toLowerCase()==='developer')+'<div style="flex:1;min-width:200px;"><div style="font-size:15px;font-weight:700;color:#1A472A;">'+esc(x.name)+(x.company?' <span style="font-weight:500;color:#566070;">· '+esc(x.company)+'</span>':'')+'</div>'+
       '<div style="font-size:13px;margin-top:3px;"><a href="mailto:'+esc(x.email)+'" style="color:#2C7C3B;">'+esc(x.email)+'</a>'+(wa?' · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener" style="color:#2C7C3B;">WhatsApp '+esc(x.phone)+'</a>':'')+liLink(x.email,String(x.type).toLowerCase()==='investor')+'</div>'+
-      '<div style="font-size:12px;color:#566070;margin-top:3px;">'+esc(x.detail)+'</div>'+nextStep(x)+'</div>'+
+      '<div style="font-size:12px;color:#566070;margin-top:3px;">'+esc(x.detail)+'</div>'+(x.sameMailbox&&x.sameMailbox.length?'<div style="font-size:12px;color:#b45309;margin-top:3px;">Same mailbox as '+x.sameMailbox.map(esc).join(', ')+'</div>':'')+nextStep(x)+'</div>'+
       '<div style="text-align:right;"><span style="background:'+(String(x.type).toLowerCase()==='investor'?'#e0f2fe;color:#075985':'#dcfce7;color:#166534')+';font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:capitalize;">'+esc(x.type)+'</span><div style="font-size:11px;color:#646c78;margin-top:6px;">'+esc(x.registered)+'</div></div></div>';}),true);
 }
+/* v75 (server v67): documents promised within 30 days or requested by you, with their due dates */
+function dueHtml(a){var d=a.due||[];if(!d.length)return '';var od=d.some(function(x){return x.overdue&&(x.mandatory||x.kind==='requested');});
+  return '<div style="background:'+(od?'#fef2f2;border:1px solid #fca5a5;color:#991b1b':'#fffbeb;border:1px solid #fde68a;color:#92400e')+';border-radius:6px;padding:8px 12px;font-size:12px;margin-top:10px;line-height:1.6;"><b>Documents still owed</b><br>'+
+    d.map(function(x){return esc(x.label)+(x.kind==='requested'?' (requested by you)':x.mandatory?' (required)':'')+': '+(x.overdue?'<b>overdue since '+esc(x.dueText)+'</b>':'due '+esc(x.dueText));}).join('<br>')+
+    (d.some(function(x){return x.scoreAssumes;})?'<br><span style="color:#566070;">The score took no points off for required documents promised within 30 days: it counts them as coming.</span>':'')+'</div>';}
 function renderA(){
   var f=document.getElementById('aFilter').value,q=q_('aSearch'),rows=ADATA.assessments.filter(function(a){return(!f||a.status===f)&&hit_(q,a,['name','id','email','company','developer','location']);});
   if(!rows.length){document.getElementById('aList').innerHTML='<div class="tbl"><div class="tbl-empty">No asset profiles yet.</div></div>';return;}
@@ -417,6 +425,7 @@ function renderA(){
         '<div style="font-size:12px;color:#566070;">ACR '+esc(a.acr||'not set')+'</div></div>'+
       '</div>'+
       (a.flags?'<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;font-size:12px;color:#991b1b;margin-top:12px;white-space:pre-line;">'+esc(a.flags)+'</div>':'')+
+      dueHtml(a)+
       jacobCard(a.detail)+
       docsHtml(a.docs,a)+
       '<details style="margin-top:12px;"'+(a.lite?' data-ans="'+esc(a.id)+'"':'')+'><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">View answers</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;color:#374151;background:#f8faf8;border-radius:6px;padding:12px;margin:8px 0 0;">'+(a.lite?'Loading...':esc(a.answers))+'</pre></details>'+
@@ -452,16 +461,18 @@ function listingEditor(a,i){
       :'<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;"><input type="checkbox" id="ln_'+i+'" checked> Email approved investors whose preferences match</label><button class="tbtn" style="background:#16a34a;color:#fff;" onclick="pubA('+jsa(a.id)+','+i+',true)">Publish to investors</button>')+
     '</div></div></details>';
 }
-function pubA(id,i,publish,identityOk){
+function pubA(id,i,publish,identityOk,docsOk){
   var g=function(k){var e=document.getElementById(k+'_'+i);return e?e.value:'';};
   if(!publish&&!confirm('Unpublish this listing? Investors will no longer see it.'))return;
   var n=document.getElementById('ln_'+i);
   var body={action:'admin_publish',password:sessionStorage.getItem('rva_ap')||'',id:id,publish:publish,title:g('lt'),country:g('lc'),region:g('lr'),capital:g('lk'),tenor:g('lm'),currency:g('lu'),summary:g('ls'),ret:g('lx'),example:g('le'),notifyInvestors:!!(n&&n.checked)};
-  if(identityOk)body.identityOk=true;
+  if(identityOk)body.identityOk=true;if(docsOk)body.docsOk=true;
   fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();})
     .then(function(r){
       /* v74 (server v66): the listing seems to name the developer or the buyer */
-      if(r&&r.error==='identity'&&!identityOk){if(confirm('This listing may tell investors who the developer or the buyer is:\n\n- '+(r.matches||[]).join('\n- ')+'\n\nInvestors must never learn the identity of the developer or the buyer. Press Cancel to edit the listing, or OK to publish it anyway.'))pubA(id,i,publish,true);return;}
+      if(r&&r.error==='identity'&&!identityOk){if(confirm('This listing may tell investors who the developer or the buyer is:\n\n- '+(r.matches||[]).join('\n- ')+'\n\nInvestors must never learn the identity of the developer or the buyer. Press Cancel to edit the listing, or OK to publish it anyway.'))pubA(id,i,publish,true,docsOk);return;}
+      /* v75 (server v67): required documents have not arrived yet */
+      if(r&&r.error==='documents'&&!docsOk){if(confirm('Documents for this asset have not arrived yet:\n\n- '+(r.missing||[]).join('\n- ')+'\n\nInvestors would be told about an asset whose papers you have not seen. Press Cancel to wait for them, or OK to publish anyway.'))pubA(id,i,publish,identityOk,true);return;}
       if(r.ok){toast(publish?('Published'+(r.notified?('. '+r.notified+' matching investor'+(r.notified>1?'s':'')+' will be emailed'+(r.sentNow!==undefined&&r.sentNow<r.notified?' ('+r.sentNow+' now, the rest in hourly batches)':'')):'')):'Unpublished');loadA();}else toast(r.error||'Could not save');})
     .catch(function(){toast('Could not reach the assessments service');});
 }
@@ -495,6 +506,7 @@ function kycBlock(x,i){
   if(!x.kycStatus)return '<div style="margin-top:12px;font-size:12px;color:#646c78;"><b style="color:#566070;">Full KYC:</b> not submitted yet. The investor is asked for it when they express interest in an opportunity.</div>';
   return '<div style="margin-top:14px;background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:12px 14px;">'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><b style="font-size:12px;color:#1A472A;">Full KYC</b>'+kycChip(x.kycStatus,1)+'<span style="font-size:12px;color:#566070;">Submitted '+esc(x.kycSubmitted)+'</span></div>'+
+    (x.kycNotes&&x.kycNotes.length?'<div style="color:#b91c1c;font-size:12px;margin-top:8px;line-height:1.55;"><b>Check before verifying:</b><br>'+x.kycNotes.map(esc).join('<br>')+'</div>':'')+
     '<details style="margin-top:8px;"><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">View KYC answers</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;color:#374151;background:#fff;border-radius:6px;padding:12px;margin:8px 0 0;">'+esc(x.kycDetails)+'</pre></details>'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;">'+
     '<select id="ys_'+i+'" style="padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+(ADATA.kycStatuses||[]).map(function(s){return '<option'+(s===x.kycStatus?' selected':'')+'>'+esc(s)+'</option>';}).join('')+'</select>'+
@@ -675,7 +687,9 @@ function pvFind(){var em=document.getElementById('pvEmail').value.trim();if(!em)
       r.tabs.filter(function(t){return t.rows.length;}).map(function(t){return '<details style="margin:4px 0;"><summary style="font-size:13px;cursor:pointer;"><b>'+esc(t.tab)+'</b>: '+t.rows.length+'</summary>'+
         t.rows.map(function(row){return '<div style="font-size:12px;background:#fff;border:1px solid #eef3ef;border-radius:6px;padding:6px 10px;margin:6px 0;">'+row.map(function(v,i){return v?'<div><span style="color:#646c78;">'+esc(t.headers[i]||'')+':</span> '+esc(String(v).slice(0,400))+'</div>':'';}).join('')+'</div>';}).join('')+'</details>';}).join('')+
       (r.folders.length?'<div style="font-size:13px;margin-top:6px;"><b>Documents</b>: '+r.folders.map(function(f){return '<a href="'+esc(safeDoc(f.url))+'" target="_blank" rel="noopener" style="color:#2C7C3B;">'+esc(f.name)+'</a> ('+f.files+')';}).join(', ')+'</div>':'')+
-      '<button class="tbtn" style="margin-top:10px;background:#fff;border:1px solid #1A472A;color:#1A472A;" onclick="pvDownload()"><i class="fa-solid fa-upload" style="transform:rotate(180deg);"></i> Download a copy (for an access request)</button></div>'+
+      (r.person&&r.person.left&&r.person.left.length?'<div style="font-size:12px;color:#566070;margin-top:8px;line-height:1.55;">The copy for the person leaves out '+esc(r.person.left.join('; '))+'.</div>':'')+
+      '<button class="tbtn" style="margin-top:10px;background:#fff;border:1px solid #1A472A;color:#1A472A;" onclick="pvDownload(false)"><i class="fa-solid fa-upload" style="transform:rotate(180deg);"></i> '+(r.person?'Download the copy for this person':'Download a copy (for an access request)')+'</button>'+
+      (r.person?' <button class="tbtn" style="margin-top:10px;background:#fff;border:1px solid #c8ddd0;color:#566070;" onclick="pvDownload(true)">Full copy (for you and counsel only)</button>':'')+'</div>'+
       '<div id="pvMail" style="background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:12px 16px;margin-bottom:14px;">'+pvMailHtml(r.mailStopped)+'</div>'+
       '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;">'+
       '<div style="font-size:13px;font-weight:700;color:#991b1b;margin-bottom:6px;">Delete this person\'s data</div>'+
@@ -692,10 +706,12 @@ function pvMailStop(stop){if(!PV)return;var b=document.getElementById('pvMailBtn
     if(!r||!r.ok){b.disabled=false;b.textContent=stop?'Stop routine emails':'Allow routine emails again';return toast(r&&r.error==='Unknown action'?'Please deploy script v56 first, then try again.':((r&&r.error)||'Could not save. Please try again.'));}
     PV.mailStopped=!!r.stopped;document.getElementById('pvMail').innerHTML=pvMailHtml(PV.mailStopped);toast(PV.mailStopped?'Routine emails stopped for '+PV.email:'Routine emails allowed again for '+PV.email);
   }).catch(function(){b.disabled=false;b.textContent=stop?'Stop routine emails':'Allow routine emails again';toast('Could not reach the server. Please try again.');});}
-function pvDownload(){if(!PV)return;var out={email:PV.email,exported:new Date().toISOString(),data:{}};
-  PV.tabs.forEach(function(t){if(t.rows.length)out.data[t.tab]=t.rows.map(function(row){var o={};row.forEach(function(v,i){if(v)o[t.headers[i]||('Column '+(i+1))]=v;});return o;});});
+function pvDownload(full){if(!PV)return;var src=!full&&PV.person?PV.person.tabs:PV.tabs,out={email:PV.email,exported:new Date().toISOString(),data:{}};
+  if(!full&&PV.person&&PV.person.left&&PV.person.left.length)out.note='Some details are left out of this copy: '+PV.person.left.join('; ')+'.';
+  if(full)out.note='Full internal copy: for Renewables Vault and its counsel only. Do not send it to the person.';
+  src.forEach(function(t){if(t.rows.length)out.data[t.tab]=t.rows.map(function(row){var o={};row.forEach(function(v,i){if(v)o[t.headers[i]||('Column '+(i+1))]=v;});return o;});});
   out.documents=PV.folders.map(function(f){return {folder:f.name,files:f.files};});
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='renewables-vault-data-'+PV.email.replace(/[^a-z0-9]+/gi,'-')+'.json';document.body.appendChild(a);a.click();a.remove();}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='renewables-vault-data-'+PV.email.replace(/[^a-z0-9]+/gi,'-')+(full?'-full-internal':'')+'.json';document.body.appendChild(a);a.click();a.remove();}
 function pvDelete(){if(!PV)return;var b=document.getElementById('pvDel'),c=document.getElementById('pvConfirm').value.trim(),wa=document.getElementById('pvAssets');
   b.disabled=true;b.textContent='Deleting...';
   apost({action:'admin_person_delete',password:adminPw(),email:PV.email,confirm:c,withAssets:!!(wa&&wa.checked)}).then(function(r){

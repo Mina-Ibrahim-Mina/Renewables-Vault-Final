@@ -45,3 +45,7 @@ try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) n
   if (c === 'yes') load();
   else if (c !== 'no') { if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner); }
 })();
+/* v75: the footer year follows the calendar. It was typed as 2026 on 16 pages, so from 1 January the site would look
+   out of date. Only the copyright line in the footer changes. */
+(function(){try{var y=String(new Date().getFullYear()),run=function(){var f=document.querySelectorAll('footer');for(var i=0;i<f.length;i++){var w=document.createTreeWalker(f[i],4,null),n;while((n=w.nextNode())){if(/\u00a9\s*20\d\d/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\u00a9(\s*)20\d\d/g,'\u00a9$1'+y);}}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();}catch(e){}})();

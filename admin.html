@@ -233,7 +233,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 <script src="rv-config.js?v=65"></script>
 <script src="rv-auth.js?v=73"></script>
 <script src="rv-assets.js?v=71"></script>
-<script>
+<script>/* v74: this site has no service worker; one planted by someone else (after a break-in on GitHub) is removed */try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}</script><script>
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 /* A value placed inside an onclick: quoted for script first, then for the page, so no stored text can end the string and run */
 function jsa(s){return esc(JSON.stringify(String(s==null?'':s)));}
@@ -241,6 +241,8 @@ function jsa(s){return esc(JSON.stringify(String(s==null?'':s)));}
 /* Why the server refused an upload, in words */
 function whyFile(r){var w=r&&r.reason;return w==='macros'?'it contains macros or embedded objects. Ask for a PDF or a normal .xlsx or .docx.':w==='pdf_active'?'this PDF contains scripts or attached files. Print it to a new PDF first.':w==='csv_formula'?'this CSV contains formulas. Save it as .xlsx or PDF.':w==='content'?'the file is not what its name says.':w==='links_out'?'it makes Office fetch something from outside or run a command when opened. Ask for a PDF.':w==='unreadable'?'the file could not be opened to check it. Ask for a fresh copy or a PDF.':'';}
 function safeUrl(u){u=String(u||'').trim();return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';}
+/* v74: document and folder links open only Google Drive (a document name could carry a link to any website before server v66) */
+function safeDoc(u){u=String(u||'').trim();return /^https:\/\/(drive|docs)\.google\.com\/[^\s"'<>]+$/i.test(u)?u:'';}
 
 document.getElementById('loginBtn').addEventListener('click',doLogin);
 document.getElementById('passIn').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
@@ -326,6 +328,8 @@ function showHealth(H){var hb=document.getElementById('healthBar');if(!hb)return
   if(H.openPaused)w.push('Emails that anyone can trigger (sign-up codes, password resets, contact messages) reached their limit for now. If this is not a launch day, someone may be flooding the forms: consider the lockdown button below');
   if(H.mailsAllowance&&H.mailsToday>=0.8*H.mailsAllowance)w.push(H.mailsToday+' emails sent today, close to the day\'s allowance of about '+H.mailsAllowance);
   if(H.sheetProblems&&H.sheetProblems.length)w.push((H.sheetPaused?'The website is paused (this panel works) because columns in the Sheet were changed by hand: ':'Column titles to check in the Sheet (the website works): ')+H.sheetProblems.slice(0,3).join('; ')+(H.sheetPaused?'. Undo the change (Edit, Undo, or File, Version history), then run checkSheets in Apps Script':'. Rename each title as shown, then run checkSheets in Apps Script'));
+  if(H.missingTabs&&H.missingTabs.length)w.push('The website is paused (this panel works) because these tabs of the Sheet are missing or were renamed: '+H.missingTabs.join(', ')+'. Rename them back, or use Edit, Undo. If you deleted one on purpose, run acceptMissingTabs in Apps Script');
+  if(H.mailBrake){var ms=String(H.mailStats||'').split('|');w.push('Many emails bounced today'+(ms.length>=3?' ('+ms[2]+' of '+ms[1]+' at '+ms[0]+')':'')+', and Brevo suspends senders whose emails bounce. Emails that anyone can trigger (sign-up codes, contact form) are slowed to a quarter until '+new Date(H.mailBrake).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'. If this looks like a bot, press the lockdown button below');}
   if(H.storagePct>=75)w.push('Google storage is '+H.storagePct+'% full (Drive, Gmail and Photos share it). Uploads stop at 85% so your email keeps working. Empty the Drive bin, remove old files or add storage');
   i.push('Last backup: '+(H.lastBackup||'none'));if(H.mailsAllowance)i.push('Emails today: '+(H.mailsToday||0)+' of about '+H.mailsAllowance);if(H.storagePct>=0)i.push('Storage: '+H.storagePct+'% used');if(H.queue)i.push(H.queue+' email'+(H.queue>1?'s':'')+' waiting to be sent');
   hb.innerHTML=(w.length?'<div style="color:#b45309;font-weight:600;">Needs attention</div><ul style="margin:2px 0 6px 18px;padding:0;color:#7c4a03;">'+w.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'<span style="color:#1A472A;font-weight:600;">All systems running</span> · ')+'<span style="color:#646c78;">'+esc(i.join(' · '))+'</span>'+'<div style="margin-top:6px;"><button id="ldBtn" type="button" style="background:#fff;border:1px solid '+(H.lockdown?'#1A472A;color:#1A472A':'#b45309;color:#7c4a03')+';border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;">'+(H.lockdown?'End lockdown':'Lockdown: pause sign-ups, contact, resets and uploads')+'</button></div>';
@@ -448,13 +452,17 @@ function listingEditor(a,i){
       :'<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;"><input type="checkbox" id="ln_'+i+'" checked> Email approved investors whose preferences match</label><button class="tbtn" style="background:#16a34a;color:#fff;" onclick="pubA('+jsa(a.id)+','+i+',true)">Publish to investors</button>')+
     '</div></div></details>';
 }
-function pubA(id,i,publish){
+function pubA(id,i,publish,identityOk){
   var g=function(k){var e=document.getElementById(k+'_'+i);return e?e.value:'';};
   if(!publish&&!confirm('Unpublish this listing? Investors will no longer see it.'))return;
   var n=document.getElementById('ln_'+i);
   var body={action:'admin_publish',password:sessionStorage.getItem('rva_ap')||'',id:id,publish:publish,title:g('lt'),country:g('lc'),region:g('lr'),capital:g('lk'),tenor:g('lm'),currency:g('lu'),summary:g('ls'),ret:g('lx'),example:g('le'),notifyInvestors:!!(n&&n.checked)};
+  if(identityOk)body.identityOk=true;
   fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();})
-    .then(function(r){if(r.ok){toast(publish?('Published'+(r.notified?('. '+r.notified+' matching investor'+(r.notified>1?'s':'')+' will be emailed'+(r.sentNow!==undefined&&r.sentNow<r.notified?' ('+r.sentNow+' now, the rest in hourly batches)':'')):'')):'Unpublished');loadA();}else toast(r.error||'Could not save');})
+    .then(function(r){
+      /* v74 (server v66): the listing seems to name the developer or the buyer */
+      if(r&&r.error==='identity'&&!identityOk){if(confirm('This listing may tell investors who the developer or the buyer is:\n\n- '+(r.matches||[]).join('\n- ')+'\n\nInvestors must never learn the identity of the developer or the buyer. Press Cancel to edit the listing, or OK to publish it anyway.'))pubA(id,i,publish,true);return;}
+      if(r.ok){toast(publish?('Published'+(r.notified?('. '+r.notified+' matching investor'+(r.notified>1?'s':'')+' will be emailed'+(r.sentNow!==undefined&&r.sentNow<r.notified?' ('+r.sentNow+' now, the rest in hourly batches)':'')):'')):'Unpublished');loadA();}else toast(r.error||'Could not save');})
     .catch(function(){toast('Could not reach the assessments service');});
 }
 var KC={'Submitted':['#e0f2fe','#075985'],'Under review':['#fef3c7','#92400e'],'More information needed':['#ffedd5','#9a3412'],'Approved':['#dcfce7','#166534'],'Not approved':['#f3f4f6','#4b5563']};
@@ -666,7 +674,7 @@ function pvFind(){var em=document.getElementById('pvEmail').value.trim();if(!em)
     document.getElementById('pvOut').innerHTML='<div style="background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:12px 16px;margin-bottom:14px;">'+
       r.tabs.filter(function(t){return t.rows.length;}).map(function(t){return '<details style="margin:4px 0;"><summary style="font-size:13px;cursor:pointer;"><b>'+esc(t.tab)+'</b>: '+t.rows.length+'</summary>'+
         t.rows.map(function(row){return '<div style="font-size:12px;background:#fff;border:1px solid #eef3ef;border-radius:6px;padding:6px 10px;margin:6px 0;">'+row.map(function(v,i){return v?'<div><span style="color:#646c78;">'+esc(t.headers[i]||'')+':</span> '+esc(String(v).slice(0,400))+'</div>':'';}).join('')+'</div>';}).join('')+'</details>';}).join('')+
-      (r.folders.length?'<div style="font-size:13px;margin-top:6px;"><b>Documents</b>: '+r.folders.map(function(f){return '<a href="'+esc(safeUrl(f.url))+'" target="_blank" rel="noopener" style="color:#2C7C3B;">'+esc(f.name)+'</a> ('+f.files+')';}).join(', ')+'</div>':'')+
+      (r.folders.length?'<div style="font-size:13px;margin-top:6px;"><b>Documents</b>: '+r.folders.map(function(f){return '<a href="'+esc(safeDoc(f.url))+'" target="_blank" rel="noopener" style="color:#2C7C3B;">'+esc(f.name)+'</a> ('+f.files+')';}).join(', ')+'</div>':'')+
       '<button class="tbtn" style="margin-top:10px;background:#fff;border:1px solid #1A472A;color:#1A472A;" onclick="pvDownload()"><i class="fa-solid fa-upload" style="transform:rotate(180deg);"></i> Download a copy (for an access request)</button></div>'+
       '<div id="pvMail" style="background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:12px 16px;margin-bottom:14px;">'+pvMailHtml(r.mailStopped)+'</div>'+
       '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;">'+
@@ -713,8 +721,8 @@ function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.s
 function docsHtml(d,a){d=d||[];var add=a?adminDocAdd(a)+reqDocsBox(a):'';var fo=d.filter(function(x){return x.label==='Folder';})[0],fl=d.filter(function(x){return x.label!=='Folder';});
   if(!fl.length)return '<div style="margin-top:12px;font-size:12px;color:#646c78;"><i class="fa-solid fa-paperclip"></i> No documents uploaded yet.</div>'+add;
   return '<div style="margin-top:12px;background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:10px 14px;"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#2C7C3B;margin-bottom:6px;"><span><i class="fa-solid fa-paperclip"></i> DOCUMENTS ('+fl.length+')</span>'+
-    (fo?'<a href="'+esc(safeUrl(fo.url))+'" target="_blank" rel="noopener" style="color:#2C7C3B;">Open folder in Drive</a>':'')+'</div>'+
-    fl.map(function(x){return '<div style="font-size:12.5px;padding:3px 0;"><span style="color:#566070;">'+esc(x.label)+':</span> <a href="'+esc(safeUrl(x.url))+'" target="_blank" rel="noopener" style="color:#1A472A;font-weight:600;word-break:break-all;">'+esc(x.name)+'</a></div>';}).join('')+'</div>'+add;}
+    (fo?'<a href="'+esc(safeDoc(fo.url))+'" target="_blank" rel="noopener" style="color:#2C7C3B;">Open folder in Drive</a>':'')+'</div>'+
+    fl.map(function(x){return '<div style="font-size:12.5px;padding:3px 0;"><span style="color:#566070;">'+esc(x.label)+':</span> <a href="'+esc(safeDoc(x.url))+'" target="_blank" rel="noopener" style="color:#1A472A;font-weight:600;word-break:break-all;">'+esc(x.name)+'</a></div>';}).join('')+'</div>'+add;}
 </script>
 </body>
 </html>

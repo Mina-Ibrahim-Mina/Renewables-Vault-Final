@@ -1,3 +1,6 @@
+/* v74: this site has no service worker. One planted by someone else (after a break-in on GitHub) would keep serving
+   altered pages even after the repository is put right, so any found is removed. */
+try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }); } catch (e) {}
 /* Renewables Vault: cookie consent. Google Analytics loads only after the visitor clicks Accept. The choice is kept
  * in this browser; "Cookie settings" on the Legal page shows the choice again. */
 (function () {

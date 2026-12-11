@@ -411,7 +411,7 @@ function dueHtml(a){var d=a.due||[];if(!d.length)return '';var od=d.some(functio
 function renderA(){
   var f=document.getElementById('aFilter').value,q=q_('aSearch'),rows=ADATA.assessments.filter(function(a){return(!f||a.status===f)&&hit_(q,a,['name','id','email','company','developer','location']);});
   if(!rows.length){document.getElementById('aList').innerHTML='<div class="tbl"><div class="tbl-empty">No asset profiles yet.</div></div>';return;}
-  var tc={A:'#16a34a',B:'#2C7C3B',C:'#d97706',D:'#dc2626'};
+  var tc={A:'#15803d',B:'#2C7C3B',C:'#b45309',D:'#dc2626'};   // v77: A and C darker, so the tier text passes the 4.5 to 1 contrast rule
   pageInto('aList',rows.map(function(a,i){
     var wa=waNum(a.phone);
     return '<div class="tbl" style="padding:20px 22px;margin-bottom:14px;">'+
@@ -431,7 +431,7 @@ function renderA(){
       '<details style="margin-top:12px;"'+(a.lite?' data-ans="'+esc(a.id)+'"':'')+'><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">View answers</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;color:#374151;background:#f8faf8;border-radius:6px;padding:12px;margin:8px 0 0;">'+(a.lite?'Loading...':esc(a.answers))+'</pre></details>'+
       listingEditor(a,i)+
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid #f0f5f2;padding-top:14px;">'+
-        '<select id="st_'+i+'" style="padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+ADATA.statuses.map(function(x){return '<option'+(x===a.status?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select>'+
+        '<select id="st_'+i+'" aria-label="Status of this asset" style="padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+ADATA.statuses.map(function(x){return '<option'+(x===a.status?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select>'+
         '<input id="nt_'+i+'" value="'+esc(a.note)+'" placeholder="Note shown to the developer (optional)" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+
         '<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;"><input type="checkbox" id="nf_'+i+'" checked> Email developer</label>'+
         '<button class="tbtn" style="background:#1A472A;color:#fff;" onclick="saveA('+jsa(a.id)+','+i+')">Save</button>'+

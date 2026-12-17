@@ -505,12 +505,21 @@ function renderK(){
 }
 var YC={'Submitted':['#e0f2fe','#075985'],'Verified':['#dcfce7','#166534'],'More information needed':['#ffedd5','#9a3412'],'Rejected':['#fee2e2','#991b1b']};
 function kycChip(s,bare){var c=YC[s]||['#f3f4f6','#4b5563'];return '<span style="background:'+c[0]+';color:'+c[1]+';font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;">'+esc(bare?s:(s?'KYC '+s:'KYC not submitted'))+'</span>';}
+/* v78: with server v71 the list no longer carries every investor's KYC answers (ID numbers): they are asked for when
+   you open them, and each opening is written in the Admin log */
+function kycLoad(el){if(!el||!el.open||el.getAttribute('data-done'))return;var pre=el.querySelector('pre');if(!pre||pre.textContent!=='Opening...')return;
+  el.setAttribute('data-done','1');
+  apost({action:'admin_kyc_view',password:adminPw(),email:el.getAttribute('data-em')}).then(function(r){
+    if(r&&r.ok){pre.textContent=r.details||'(no answers saved)';return;}
+    el.removeAttribute('data-done');
+    pre.textContent=r&&r.error==='Unknown action'?'Opening KYC answers one by one needs server v71: paste the latest script and deploy.':(r&&r.error)||'Could not open the KYC answers. Please try again.';
+  }).catch(function(){el.removeAttribute('data-done');pre.textContent='Connection problem. Close and open again.';});}
 function kycBlock(x,i){
   if(!x.kycStatus)return '<div style="margin-top:12px;font-size:12px;color:#646c78;"><b style="color:#566070;">Full KYC:</b> not submitted yet. The investor is asked for it when they express interest in an opportunity.</div>';
   return '<div style="margin-top:14px;background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:12px 14px;">'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><b style="font-size:12px;color:#1A472A;">Full KYC</b>'+kycChip(x.kycStatus,1)+'<span style="font-size:12px;color:#566070;">Submitted '+esc(x.kycSubmitted)+'</span></div>'+
     (x.kycNotes&&x.kycNotes.length?'<div style="color:#b91c1c;font-size:12px;margin-top:8px;line-height:1.55;"><b>Check before verifying:</b><br>'+x.kycNotes.map(esc).join('<br>')+'</div>':'')+
-    '<details style="margin-top:8px;"><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">View KYC answers</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;color:#374151;background:#fff;border-radius:6px;padding:12px;margin:8px 0 0;">'+esc(x.kycDetails)+'</pre></details>'+
+    '<details style="margin-top:8px;" data-em="'+esc(x.email)+'" ontoggle="kycLoad(this)"><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">View KYC answers</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;color:#374151;background:#fff;border-radius:6px;padding:12px;margin:8px 0 0;">'+(x.kycDetails?esc(x.kycDetails):'Opening...')+'</pre></details>'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;">'+
     '<select id="ys_'+i+'" style="padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+(ADATA.kycStatuses||[]).map(function(s){return '<option'+(s===x.kycStatus?' selected':'')+'>'+esc(s)+'</option>';}).join('')+'</select>'+
     '<input id="yn_'+i+'" value="'+esc(x.note)+'" placeholder="Note shown to the investor (optional)" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+

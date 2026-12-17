@@ -394,7 +394,7 @@ var RVAuth={
   get:function(){try{var u=JSON.parse(localStorage.getItem('rv_user')),n=Date.now();if(!u)return null;if(u.seen&&n-u.seen>2592e6){RVAuth.forget(u);return null;}if(!u.seen||n-u.seen>864e5){u.seen=n;localStorage.setItem('rv_user',JSON.stringify(u));}return u;}catch(e){return null;}},
   set:function(u){localStorage.setItem('rv_user',JSON.stringify(u));},
   forget:function(u){try{if(window.rvBeforeLogout)window.rvBeforeLogout();}catch(x){}try{var e=String((u||{}).email||'').toLowerCase(),us=JSON.parse(localStorage.getItem('rv_users')||'[]');localStorage.setItem('rv_users',JSON.stringify(us.filter(function(x){return String(x&&x.email).toLowerCase()!==e;})));localStorage.removeItem('rv_user');if(e){['rv_draft_','rv_edit_','rv_kyc_','rv_kyc2_'].forEach(function(p){localStorage.removeItem(p+e);});var ka='rv_assets_'+e,L=JSON.parse(localStorage.getItem(ka)||'[]').filter(function(a){return a&&a.payload&&!a.synced;});if(L.length)localStorage.setItem(ka,JSON.stringify(L));else localStorage.removeItem(ka);}}catch(x){}},
-  out:function(){RVAuth.forget(RVAuth.get());window.location.href='index.html';}
+  out:function(){var u=RVAuth.get(),done=false,go=function(){if(done)return;done=true;window.location.href='index.html';};RVAuth.forget(u);try{if(u&&u.k&&window.RV&&RV.api()&&window.fetch){setTimeout(go,1500);fetch(RV.api(),{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',email:u.email,key:u.k})}).then(go,go);return;}}catch(e){}go();}
 };
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function jsa(s){return esc(JSON.stringify(String(s==null?'':s)));}
@@ -872,7 +872,7 @@ function sendChanges(){
     if(r&&r.error==='locked')return again('This asset has been published to investors, so it can no longer be changed here. Please contact our team.');
     if(r&&r.error==='missing_docs')return again('Some documents still need an upload or an explanation: '+(r.missing||[]).join(', ')+'. Please go back to the step where they are asked.');
     if(r&&refusal(r)){var m=refusal(r);goToBad(r);return again(m);}
-    if(r&&r.error==='too_many_assets')return again('You have sent 10 new assets today, the daily limit. Please send this one tomorrow, or email contact@renewablesvault.com if it is urgent.');
+    if(r&&r.error==='too_many_assets')return again(r.all?'We have received an unusually large number of new assets today. Your answers are saved: please send this one tomorrow, or email contact@renewablesvault.com if it is urgent.':'You have sent 10 new assets today, the daily limit. Please send this one tomorrow, or email contact@renewablesvault.com if it is urgent.');
     if(r&&r.error==='auth')return again('Your session has expired. Your changes are saved: please log out, log in again and send them.');
     if(r&&r.error==='too_big')return again('Some answers are too long to save. Please shorten the longest text answers and send again.');
     again('We could not send your changes. Please check your connection and try again. Your changes are saved.');
@@ -917,7 +917,7 @@ function submitAsset(){
       else if(r&&refusal(r)){b.disabled=false;b.innerHTML='<i class="fa-solid fa-paper-plane"></i> Submit asset profile';
         var m=refusal(r);goToBad(r);err(m);}
       else if(r&&r.error==='too_many_assets'){b.disabled=false;b.innerHTML='<i class="fa-solid fa-paper-plane"></i> Submit asset profile';
-        err('You have sent 10 new assets today, the daily limit. Please send this one tomorrow, or email contact@renewablesvault.com if it is urgent.');}
+        err(r.all?'We have received an unusually large number of new assets today. Your answers are saved: please send this one tomorrow, or email contact@renewablesvault.com if it is urgent.':'You have sent 10 new assets today, the daily limit. Please send this one tomorrow, or email contact@renewablesvault.com if it is urgent.');}
       else{w3f().finally(function(){finish(false);});}})
       .catch(function(){w3f().finally(function(){finish(false);});});
   }else{

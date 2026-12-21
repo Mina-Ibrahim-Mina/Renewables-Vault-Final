@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.pwnedpasswords.com; frame-src 'none'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script><script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href);}catch(e){}document.documentElement.style.visibility='hidden';}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<script src="rv-consent.js?v=1"></script>
+<script src="rv-consent.js?v=2"></script>
 <link rel="stylesheet" href="rv-icons.css?v=1">
 
 
@@ -221,13 +221,13 @@ var RVAuth={
     <p style="font-size:15px;color:#566070;margin:0;">Takes about 2 minutes. Next, you will choose what you want to invest in and request access. A short KYC is only asked later, when you express interest in an opportunity.</p>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-    <div><label class="lbl" for="i_first">First Name *</label><input class="field" id="i_first" type="text" placeholder="First name"></div>
-    <div><label class="lbl" for="i_last">Last Name *</label><input class="field" id="i_last" type="text" placeholder="Last name"></div>
+    <div><label class="lbl" for="i_first">First Name *</label><input class="field" id="i_first" type="text" placeholder="First name" autocomplete="given-name"></div>
+    <div><label class="lbl" for="i_last">Last Name *</label><input class="field" id="i_last" type="text" placeholder="Last name" autocomplete="family-name"></div>
     <div style="grid-column:1/-1;"><label class="lbl" for="i_email">Email Address *</label><input class="field" id="i_email" type="email" placeholder="you@company.com" autocomplete="email"></div>
-    <div style="grid-column:1/-1;"><label class="lbl" for="i_phone">Mobile or WhatsApp *</label><input class="field" id="i_phone" type="tel" placeholder="+20 10 1234 5678"></div>
+    <div style="grid-column:1/-1;"><label class="lbl" for="i_phone">Mobile or WhatsApp *</label><input class="field" id="i_phone" type="tel" placeholder="+20 10 1234 5678" autocomplete="tel"></div>
     <div style="grid-column:1/-1;"><label class="lbl" for="i_pass">Password *</label><input class="field" id="i_pass" type="password" placeholder="Create a password (min 8 characters)" autocomplete="new-password"></div>
     <div style="grid-column:1/-1;"><label class="lbl" for="i_li">LinkedIn Profile (optional)</label><input class="field" id="i_li" type="url" placeholder="linkedin.com/in/yourname" autocomplete="url"><div style="font-size:12px;color:#646c78;margin:6px 0 0;">Optional. It helps us approve your access faster.</div></div>
-    <div style="grid-column:1/-1;"><label class="lbl" for="i_org">Organisation</label><input class="field" id="i_org" type="text" placeholder="Company or fund name (leave blank if investing personally)"></div>
+    <div style="grid-column:1/-1;"><label class="lbl" for="i_org">Organisation</label><input class="field" id="i_org" type="text" placeholder="Company or fund name (leave blank if investing personally)" autocomplete="organization"></div>
     <div style="grid-column:1/-1;"><label class="lbl" for="i_type">Investor Type *</label>
       <select class="field" id="i_type">
         <option value="" disabled selected>Select type</option>
@@ -244,8 +244,8 @@ var RVAuth={
     </div>
     <p style="grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.6;color:#566070;background:#f8faf8;border:1px solid #d1e8d8;border-radius:8px;padding:10px 12px;">Opportunities are shared privately with professional and high-net-worth investors approved by Renewables Vault and are not an offer to the public. Capital is at risk and returns are not guaranteed. <a href="investors.html#risk" target="_blank" rel="noopener" style="color:#2C7C3B;font-weight:600;">Read more</a></p>
     <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="i_hp">Leave this field empty</label><input id="i_hp" type="text" tabindex="-1" autocomplete="off"></div>
-    <div id="i_vcbox" style="display:none;grid-column:1/-1;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px 14px;"><p id="i_vcmsg" style="font-size:13px;color:#1A472A;margin:0 0 8px;line-height:1.5;"></p><label class="lbl" for="i_vc">Verification code</label><input class="field" id="i_vc" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digit code" style="letter-spacing:.3em;"></div>
-    <div class="err" id="i_err" style="grid-column:1/-1;"></div>
+    <div id="i_vcbox" style="display:none;grid-column:1/-1;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px 14px;"><p id="i_vcmsg" role="status" style="font-size:13px;color:#1A472A;margin:0 0 8px;line-height:1.5;"></p><label class="lbl" for="i_vc">Verification code</label><input class="field" id="i_vc" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digit code" style="letter-spacing:.3em;"></div>
+    <div class="err" id="i_err" role="alert" style="grid-column:1/-1;"></div>
     <div style="grid-column:1/-1;"><button class="btn-lime full" id="i_btn" onclick="subInv()">Create Investor Account</button></div>
   </div>
   <p style="text-align:center;font-size:13px;color:#646c78;margin-top:16px;">Already registered? <a href="login.html" style="color:#2C7C3B;font-weight:600;text-decoration:none;">Log in &#8594;</a></p>

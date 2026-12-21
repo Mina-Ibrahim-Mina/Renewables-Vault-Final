@@ -33,8 +33,11 @@ try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) n
       '<button type="button" id="rvCookieNo" style="background:transparent;color:#e5efe8;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 16px;font:600 13px Inter,Arial,sans-serif;cursor:pointer;">Decline</button>' +
       '<button type="button" id="rvCookieYes" style="background:#4ADE80;color:#0f1f14;border:none;border-radius:8px;padding:8px 18px;font:700 13px Inter,Arial,sans-serif;cursor:pointer;">Accept</button></div>';
     document.body.appendChild(d);
-    document.getElementById('rvCookieYes').addEventListener('click', function () { set('yes'); d.remove(); load(); });
-    document.getElementById('rvCookieNo').addEventListener('click', function () { set('no'); d.remove(); });
+    // v79: room below the page for the box, so the last links and fields can always be scrolled above it
+    var pb = document.body.style.paddingBottom; try { document.body.style.paddingBottom = (d.offsetHeight + 32) + 'px'; } catch (e) {}
+    var gone = function () { d.remove(); try { document.body.style.paddingBottom = pb; } catch (e) {} };
+    document.getElementById('rvCookieYes').addEventListener('click', function () { set('yes'); gone(); load(); });
+    document.getElementById('rvCookieNo').addEventListener('click', function () { set('no'); gone(); });
   }
   window.rvCookieSettings = function () {
     try { localStorage.removeItem(K); } catch (e) {}
@@ -49,3 +52,14 @@ try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) n
    out of date. Only the copyright line in the footer changes. */
 (function(){try{var y=String(new Date().getFullYear()),run=function(){var f=document.querySelectorAll('footer');for(var i=0;i<f.length;i++){var w=document.createTreeWalker(f[i],4,null),n;while((n=w.nextNode())){if(/\u00a9\s*20\d\d/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\u00a9(\s*)20\d\d/g,'\u00a9$1'+y);}}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();}catch(e){}})();
+/* v79: (1) The cookie choice box sits at the bottom of the screen, and a visitor using the keyboard could tab into a form
+   field hidden behind it. While the box shows, a field that lands under it is scrolled up above it.
+   (2) Arabic typed into a text box ran left to right, so a full stop or a number at the end showed on the wrong side.
+   Text boxes now follow the direction of what is typed (dir="auto"). English is unchanged. */
+(function(){try{
+  document.addEventListener('focusin',function(e){var d=document.getElementById('rvCookie'),t=e.target;if(!d||!t||!t.getBoundingClientRect||d.contains(t))return;
+    var r=t.getBoundingClientRect(),b=d.getBoundingClientRect();if(r.bottom>b.top-8&&r.top<b.bottom){var by=Math.max(0,Math.min(r.bottom-b.top+24,r.top-80));if(by)window.scrollBy(0,by);}});
+  var fix=function(root){if(!root||!root.querySelectorAll)return;var l=root.querySelectorAll('textarea:not([dir]),input:not([dir])');for(var i=0;i<l.length;i++){var y=(l[i].getAttribute('type')||'text').toLowerCase();if(l[i].tagName==='TEXTAREA'||y==='text'||y==='search')l[i].setAttribute('dir','auto');}};
+  var go=function(){fix(document);if(window.MutationObserver&&document.body)new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var j=0;j<m[i].addedNodes.length;j++){var n=m[i].addedNodes[j];if(n.nodeType===1)fix(/^(INPUT|TEXTAREA)$/.test(n.tagName)?n.parentNode:n);}}).observe(document.body,{childList:true,subtree:true});};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+}catch(e){}})();

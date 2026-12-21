@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://i.ytimg.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<script src="rv-consent.js?v=1"></script>
+<script src="rv-consent.js?v=2"></script>
 <link rel="stylesheet" href="rv-icons.css?v=1">
 
 
@@ -234,7 +234,7 @@ var RVAuth={
       </div>
       <div><label class="lbl" for="c_msg">Message *</label><textarea class="field" id="c_msg" rows="5" placeholder="How can we help you?"></textarea></div>
       <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="c_hp">Leave this field empty</label><input id="c_hp" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="err" id="c_err"></div>
+      <div class="err" id="c_err" role="alert"></div>
       <button class="btn-lime full" id="c_btn" onclick="sendContact()">Send Message</button>
     </div>
     <div id="cOk" style="display:none;text-align:center;padding:40px 0;">
@@ -255,7 +255,7 @@ function sendContact() {
   var name=g('c_name').value.trim(),email=g('c_email').value.trim(),org=g('c_org').value.trim(),reason=g('c_reason').value,msg=g('c_msg').value.trim();
   var err=g('c_err'),btn=g('c_btn');
   var fail=function(html){btn.disabled=false;btn.textContent='Send Message';err.style.display='block';err.innerHTML=html;};
-  var done=function(){g('cForm').style.display='none';g('cOk').style.display='block';};
+  var done=function(){g('cForm').style.display='none';g('cOk').style.display='block';try{var h=g('cOk').querySelector('h3');h.setAttribute('tabindex','-1');h.focus();}catch(e){}};
   err.style.display='none';
   if(!name||!email||!reason||!msg){return fail('Please fill in all required fields.');}
   if(!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(email)){return fail('Please enter a valid email address.');}

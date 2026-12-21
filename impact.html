@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://i.ytimg.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><script>if(location.protocol==='http:'&&!/^(localhost|127\.)/.test(location.hostname))location.replace('https:'+location.href.slice(5));</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<script src="rv-consent.js?v=1"></script>
+<script src="rv-consent.js?v=2"></script>
 <link rel="stylesheet" href="rv-icons.css?v=1">
 
 
@@ -172,6 +172,8 @@ body.rv-menu-open .rv-burger span:nth-child(3){transform:translateY(-7px) rotate
 }
 @media(max-width:400px){.nav-inner img{height:34px !important;}}
 @media(max-width:480px){#navAuth>span{display:none !important;}}
+/* v79: phones load a smaller copy of the hero picture */
+@media (max-width:640px){.imp-hero{background-image:linear-gradient(rgba(7,23,12,.55),rgba(7,23,12,.55)),url('video-poster-sm.jpg')!important;}}
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:#4ADE80;color:#0f1f14;padding:10px 16px;border-radius:6px;font-weight:700;text-decoration:none;}.skip-link:focus{left:12px;}</style>
 </head>
@@ -210,7 +212,7 @@ var RVAuth={
 })();
 </script>
 <div style="padding-top:68px;">
-<section style="position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;
+<section class="imp-hero" style="position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(rgba(7,23,12,.55),rgba(7,23,12,.55)),url('video-poster.jpg') center/cover no-repeat;background-color:#0f1f14;">
   <div style="text-align:center;padding:80px 48px;z-index:1;position:relative;">
     <span class="eyebrow">Climate &amp; Social Impact</span>

@@ -125,6 +125,20 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 }
 .tdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-left:4px;vertical-align:middle;}
 @media(max-width:768px){.tabs{flex-wrap:wrap;}}
+/* v81: document review and score history (server v74) */
+.dctl{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:8px;vertical-align:middle}
+.dchip{font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;background:#eef2f0;color:#4b5563}
+.dchip.ok{background:#dcfce7;color:#166534}.dchip.no{background:#fee2e2;color:#991b1b}
+.dbtn{font:inherit;font-size:11.5px;border:1px solid #cfe0d4;background:#fff;color:#1A472A;border-radius:6px;padding:2px 8px;cursor:pointer;min-height:24px}
+.dbtn:hover{background:#f0f7f2}.dbtn:focus-visible{outline:2px solid #2C7C3B;outline-offset:1px}.dbtn[disabled]{opacity:.6;cursor:default}
+.dwhy{font-size:11.5px;color:#991b1b;margin-top:2px}
+.dnobox{gap:6px;flex-wrap:wrap;margin:4px 0}.dnobox input{flex:1;min-width:180px;font:inherit;font-size:12px;padding:4px 8px;border:1px solid #cfe0d4;border-radius:6px}
+.supd{margin-top:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:7px 12px;font-size:12.5px;color:#065f46}
+.supd.dn{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.hbox{margin-top:6px;border:1px solid #e5efe8;border-radius:8px;padding:6px 10px;background:#fbfdfb}
+.hrow{display:grid;grid-template-columns:92px 1fr auto auto;gap:10px;font-size:12px;padding:4px 0;border-bottom:1px solid #f0f5f2;align-items:baseline}
+.hrow:last-child{border-bottom:0}.hrules{color:#4b5563;font-size:11px;white-space:nowrap}.hmore{font-size:11.5px;color:#4b5563;padding-top:4px}
+@media(max-width:600px){.hrow{grid-template-columns:1fr;gap:2px}.dctl{margin-left:0}}
 </style>
 </head>
 <body>
@@ -452,11 +466,13 @@ function renderA(){
         (wa?' · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener" style="color:#2C7C3B;">WhatsApp '+esc(a.phone)+'</a>':'')+liLink(a.email)+'</div></div></div>'+
         '<div style="text-align:right;min-width:150px;"><div style="font-size:30px;font-weight:700;color:'+(tc[a.tier]||'#1A472A')+';line-height:1;">'+esc(a.score)+'<span style="font-size:13px;color:#646c78;">/100</span></div>'+
         '<div style="font-size:13px;font-weight:700;color:'+(tc[a.tier]||'#1A472A')+';">Tier '+esc(a.tier)+'</div>'+
-        '<div style="font-size:12px;color:#566070;">ACR '+esc(a.acr||'not set')+'</div></div>'+
+        '<div style="font-size:12px;color:#566070;">ACR '+esc(a.acr||'not set')+'</div>'+rateLine(a)+'</div>'+
       '</div>'+
+      scoreNote(a)+
       (a.flags?'<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;font-size:12px;color:#991b1b;margin-top:12px;white-space:pre-line;">'+esc(a.flags)+'</div>':'')+
       dueHtml(a)+
       jacobCard(a.detail)+
+      scoreHist(a)+
       docsHtml(a.docs,a)+
       '<details style="margin-top:12px;"'+(a.lite?' data-ans="'+esc(a.id)+'"':'')+'><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">View answers'+(a.lite?'':aiBadge(a.answers))+'</summary><div class="mlab">Written by the developer</div><pre data-member="1" dir="auto" style="white-space:pre-wrap;font-family:inherit;font-size:12px;color:#374151;background:#f8faf8;border-radius:6px;padding:12px;margin:0;">'+(a.lite?'Loading...':vis(a.answers))+'</pre></details>'+
       listingEditor(a,i)+
@@ -480,18 +496,18 @@ function listingEditor(a,i){
   return '<details style="margin-top:12px;"'+(a.published?' open':'')+'><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">Investor listing'+chip+'</summary>'+
     '<div style="background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:14px 16px;margin-top:8px;">'+
     '<div style="font-size:12px;color:#92400e;background:#fef3c7;border-radius:6px;padding:8px 10px;">Investors see only what is in these fields. Make sure nothing here identifies the developer (no company name, exact address or buyer name).</div>'+
-    lab('Title')+'<input id="lt_'+i+'" style="'+F+'" value="'+esc(L.title)+'">'+
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div>'+lab('Country')+'<select id="lc_'+i+'" style="'+F+'">'+(ADATA.countries||['Egypt']).map(function(c){var open=(ADATA.openCountries||['Egypt']).indexOf(c)>=0;return '<option value="'+esc(c)+'"'+(c===(L.country||'Egypt')?' selected':'')+(open?'':' disabled')+'>'+esc(c)+(open?'':' (coming soon)')+'</option>';}).join('')+'</select></div>'+
-    '<div>'+lab('Region (keep general)')+'<input id="lr_'+i+'" style="'+F+'" placeholder="e.g. Sharqia Governorate" value="'+esc(L.region)+'"></div>'+
-    '<div>'+lab('Capital sought')+'<input id="lk_'+i+'" style="'+F+'" value="'+esc(L.capital)+'"></div>'+
-    '<div>'+lab('Term')+'<input id="lm_'+i+'" style="'+F+'" placeholder="e.g. 2 to 3 years" value="'+esc(L.tenor)+'"></div>'+
-    '<div>'+lab('Currency')+'<input id="lu_'+i+'" style="'+F+'" value="'+esc(L.currency)+'"></div></div>'+
-    lab('Key facts (one per line)')+'<textarea id="ls_'+i+'" rows="5" style="'+F+'">'+esc(L.summary)+'</textarea>'+
-    lab('Indicative return (seen only by approved investors)')+'<input id="lx_'+i+'" style="'+F+'" placeholder="e.g. 11 to 13% per year in USD" value="'+esc(L.ret)+'">'+
-    lab('Example for investors (optional, seen only by approved investors)')+'<textarea id="le_'+i+'" rows="3" style="'+F+'" placeholder="e.g. An investment of USD 100,000 for 2 years receives quarterly payments from the asset\'s contracted revenue...">'+esc(L.example)+'</textarea>'+
+    lab('Title')+'<input id="lt_'+i+'" aria-label="Listing title" style="'+F+'" value="'+esc(L.title)+'">'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div>'+lab('Country')+'<select id="lc_'+i+'" aria-label="Listing country" style="'+F+'">'+(ADATA.countries||['Egypt']).map(function(c){var open=(ADATA.openCountries||['Egypt']).indexOf(c)>=0;return '<option value="'+esc(c)+'"'+(c===(L.country||'Egypt')?' selected':'')+(open?'':' disabled')+'>'+esc(c)+(open?'':' (coming soon)')+'</option>';}).join('')+'</select></div>'+
+    '<div>'+lab('Region (keep general)')+'<input id="lr_'+i+'" aria-label="Listing region" style="'+F+'" placeholder="e.g. Sharqia Governorate" value="'+esc(L.region)+'"></div>'+
+    '<div>'+lab('Capital sought')+'<input id="lk_'+i+'" aria-label="Capital sought" style="'+F+'" value="'+esc(L.capital)+'"></div>'+
+    '<div>'+lab('Term')+'<input id="lm_'+i+'" aria-label="Term" style="'+F+'" placeholder="e.g. 2 to 3 years" value="'+esc(L.tenor)+'"></div>'+
+    '<div>'+lab('Currency')+'<input id="lu_'+i+'" aria-label="Currency" style="'+F+'" value="'+esc(L.currency)+'"></div></div>'+
+    lab('Key facts (one per line)')+'<textarea id="ls_'+i+'" rows="5" aria-label="Key facts, one per line" style="'+F+'">'+esc(L.summary)+'</textarea>'+
+    lab('Indicative return (seen only by approved investors)')+'<input id="lx_'+i+'" aria-label="Indicative return" style="'+F+'" placeholder="e.g. 11 to 13% per year in USD" value="'+esc(L.ret)+'">'+
+    lab('Example for investors (optional, seen only by approved investors)')+'<textarea id="le_'+i+'" rows="3" aria-label="Example for investors" style="'+F+'" placeholder="e.g. An investment of USD 100,000 for 2 years receives quarterly payments from the asset\'s contracted revenue...">'+esc(L.example)+'</textarea>'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">'+
     (a.published?'<button class="tbtn" style="background:#1A472A;color:#fff;" onclick="pubA('+jsa(a.id)+','+i+',true)">Save listing</button><button class="tbtn" style="background:#fff;color:#dc2626;border:1px solid #fca5a5;" onclick="pubA('+jsa(a.id)+','+i+',false)">Unpublish</button>'
-      :'<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;"><input type="checkbox" id="ln_'+i+'" checked> Email approved investors whose preferences match</label><button class="tbtn" style="background:#16a34a;color:#fff;" onclick="pubA('+jsa(a.id)+','+i+',true)">Publish to investors</button>')+
+      :'<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;"><input type="checkbox" id="ln_'+i+'" checked> Email approved investors whose preferences match</label><button class="tbtn" style="background:#15803d;color:#fff;" onclick="pubA('+jsa(a.id)+','+i+',true)">Publish to investors</button>')+
     '</div></div></details>';
 }
 function pubA(id,i,publish,identityOk,docsOk){
@@ -690,7 +706,7 @@ function adminAddDoc(id,email,inp){var f=inp.files&&inp.files[0];inp.value='';if
 /* Ask the developer for missing documents: tick what is missing, add a note, one click sends one email */
 function slotOfLabel(l){for(var k in DOC_NAMES)if(DOC_NAMES[k]===l)return k;return '';}
 function reqDocsBox(a){var i=esc(a.id),have={},req={},ev={};
-  (a.docs||[]).forEach(function(x){var k=slotOfLabel(x.label);if(k)have[k]=(have[k]||0)+1;});
+  (a.docs||[]).forEach(function(x){var k=slotOfLabel(x.label),r=revOf(a,x);if(k&&!(r&&r.s==='no'))have[k]=(have[k]||0)+1;});   /* v81: a file marked Not acceptable is not received */
   (a.requested||[]).forEach(function(r){req[r.k]=r;});
   ((a.detail&&a.detail.evidence)||[]).forEach(function(x){ev[x.k]=x.status;});
   var nReq=Object.keys(req).length;
@@ -765,22 +781,65 @@ function pvDelete(){if(!PV)return;var b=document.getElementById('pvDel'),c=docum
 
 /* Jacob RARE™ breakdown on the asset card (internal only) */
 function jacobCard(d){if(!d||!d.pillars)return '';
-  var st={uploaded:['Uploaded','#166534'],later:['Within 30 days','#92400e'],na:['Not available','#991b1b'],missing:['Not provided','#566070']};
+  var st={uploaded:['Uploaded','#166534'],later:['Within 30 days','#92400e'],na:['Not available','#991b1b'],missing:['Not provided','#566070'],rej:['Not acceptable','#991b1b'],gone:['Removed','#991b1b'],od:['Overdue','#991b1b']};
   var up=(d.evidence||[]).filter(function(x){return x.status==='uploaded';}).length;
   return '<details style="margin-top:12px;"><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">Jacob RARE&#8482; breakdown: '+esc(d.label)+' · Rate floor '+esc(d.rate)+'</summary>'+
     '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0;">'+Object.keys(d.max).map(function(p){return '<div style="background:#f8faf8;border:1px solid #e5efe8;border-radius:6px;padding:6px 4px;text-align:center;"><div style="font-size:11px;font-weight:700;color:#2C7C3B;">'+p+'</div><div style="font-size:16px;font-weight:700;color:#1A472A;">'+d.pillars[p]+'</div><div style="font-size:10px;color:#646c78;">/'+d.max[p]+'</div></div>';}).join('')+'</div>'+
-    '<div style="font-size:12.5px;color:#374151;margin-bottom:8px;">Decision: <b>'+esc(d.decision)+'</b> · Coverage '+(d.ratio?d.ratio+'x':'not set')+'</div>'+
+    '<div style="font-size:12.5px;color:#374151;margin-bottom:8px;">Decision: <b>'+esc(d.decision)+'</b> · Coverage '+(d.ratio?d.ratio+'x':'not set')+(d.rules?' · '+esc(d.rules):'')+'</div>'+
     ((d.flags||[]).length?'<div style="font-size:12px;color:#92400e;background:#fffbeb;border-radius:6px;padding:6px 10px;margin-bottom:8px;">'+d.flags.map(esc).join('<br>')+'</div>':'')+
     '<div style="font-size:12px;font-weight:700;color:#2C7C3B;margin:4px 0;">EVIDENCE ('+up+'/'+(d.evidence||[]).length+' uploaded)</div>'+
-    (d.evidence||[]).map(function(x){var c=st[x.status]||st.missing;return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;border-bottom:1px solid #f0f5f2;"><span>'+esc(x.label)+' <span style="color:#646c78;font-size:11px;">'+(x.tier==='mand'?'mandatory':x.tier==='opt'?'optional':'upload or explain')+'</span>'+(x.status==='na'?'<br><span style="color:#566070;font-size:11.5px;">'+esc(x.reason)+(x.note?': '+bd(x.note):'')+'</span>':'')+'</span><b style="color:'+c[1]+';white-space:nowrap;">'+c[0]+'</b></div>';}).join('')+
+    (d.evidence||[]).map(function(x){var c=x.rej?st.rej:x.gone?st.gone:x.od?st.od:st[x.status]||st.missing;return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;border-bottom:1px solid #f0f5f2;"><span>'+esc(x.label)+' <span style="color:#646c78;font-size:11px;">'+(x.tier==='mand'?'mandatory':x.tier==='opt'?'optional':'upload or explain')+'</span>'+(x.status==='na'&&!x.rej&&!x.gone&&!x.od?'<br><span style="color:#566070;font-size:11.5px;">'+esc(x.reason)+(x.note?': '+bd(x.note):'')+'</span>':'')+'</span><b style="color:'+c[1]+';white-space:nowrap;">'+c[0]+'</b></div>';}).join('')+
     '</details>';}
+
+/* v81 (server v74): the score follows the documents. Each document can be accepted, marked not acceptable (with a
+   reason only Renewables Vault sees) or removed; the server scores the asset again and the card shows the change.
+   With server v73 or older (no reviews in the list) none of these controls show. */
+function revOf(a,x){var rv=a&&a.reviews,r=rv&&x&&x.fid&&Object.prototype.hasOwnProperty.call(rv,x.fid)?rv[x.fid]:null;return r&&typeof r==='object'?r:null;}
+function rvKey(a,x){return String(a.id+'_'+x.fid).replace(/[^A-Za-z0-9_-]/g,'_');}
+function docCtl(a,x){if(!a||a.reviews===undefined||!x||!x.fid)return '';
+  var r=revOf(a,x),k=rvKey(a,x),i=jsa(a.id),f=jsa(x.fid);
+  var chip=r&&r.s==='no'?'<span class="dchip no">Not acceptable</span>':r&&r.s==='ok'?'<span class="dchip ok">Accepted</span>':'<span class="dchip">Not reviewed</span>';
+  return '<span class="dctl">'+chip+
+    (r&&r.s==='ok'?'':'<button type="button" class="dbtn" onclick="docRev('+i+','+f+',\'ok\',\'\',this)">Accept</button>')+
+    (r&&r.s==='no'?'':'<button type="button" class="dbtn" aria-expanded="false" aria-controls="rvwbox_'+k+'" onclick="docNo(\''+k+'\',this)">Not acceptable</button>')+
+    '<button type="button" class="dbtn" onclick="docDel('+i+','+f+',this)">Remove</button></span>'+
+    (r&&r.s==='no'?'<div class="dwhy">Not acceptable: '+esc(r.why||'')+'</div>':'')+
+    '<div id="rvwbox_'+k+'" class="dnobox" style="display:none;"><input id="rvwin_'+k+'" maxlength="300" placeholder="Reason (seen only by Renewables Vault)" aria-label="Why this document is not acceptable">'+
+    '<button type="button" class="dbtn" onclick="docRev('+i+','+f+',\'no\',\''+k+'\',this)">Confirm</button><button type="button" class="dbtn" onclick="docNo(\''+k+'\')">Cancel</button></div>';}
+function docNo(k,btn){var b=document.getElementById('rvwbox_'+k);if(!b)return;var open=b.style.display==='none';b.style.display=open?'flex':'none';
+  if(btn)btn.setAttribute('aria-expanded',open?'true':'false');if(open){var el=document.getElementById('rvwin_'+k);if(el)el.focus();}}
+function scoreMsg(r){return r&&r.from&&r.to&&r.rescored?'. Score '+r.from[0]+' (Tier '+r.from[1]+') to '+r.to[0]+' (Tier '+r.to[1]+')':'';}
+function docRev(id,fid,v,k,btn){var why='';
+  if(v==='no'){var el=document.getElementById('rvwin_'+k);why=(el&&el.value||'').trim();if(!why){toast('Please write the reason first');if(el)el.focus();return;}}
+  if(btn)btn.disabled=true;
+  apost({action:'admin_doc_review',password:adminPw(),id:id,fileId:fid,verdict:v,reason:why}).then(function(r){
+    if(r&&r.ok){toast((v==='no'?'Marked not acceptable':'Accepted')+scoreMsg(r));loadA();}else{if(btn)btn.disabled=false;toast((r&&r.error)||'Could not save');}
+  }).catch(function(){if(btn)btn.disabled=false;toast('Could not reach the assessments service');});}
+function docDel(id,fid,btn){
+  if(!confirm('Remove this document from the asset?\n\nThe file goes to the Google Drive bin (you can restore it there within 30 days). The asset is scored again as if the document were not available; if it is the only file of a required document, the asset goes to Tier D until a new file arrives.'))return;
+  if(btn)btn.disabled=true;
+  apost({action:'admin_doc_remove',password:adminPw(),id:id,fileId:fid}).then(function(r){
+    if(r&&r.ok){toast('Document removed'+scoreMsg(r));loadA();}else{if(btn)btn.disabled=false;toast((r&&r.error)||'Could not remove');}
+  }).catch(function(){if(btn)btn.disabled=false;toast('Could not reach the assessments service');});}
+function nOut(v){return esc(String(v==null?'':v));}
+function hDate(t){var x=new Date(t);return isNaN(x.getTime())?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Cairo'});}
+function rateLine(a){var d=a&&a.detail;if(!d||!d.rate)return '';return '<div style="font-size:12px;color:#566070;">Rate floor '+esc(d.rate)+'</div>'+(d.rules?'<div style="font-size:11px;color:#4b5563;">'+esc(d.rules)+'</div>':'');}
+function lastChange(a){var h=a&&a.history||[];for(var j=h.length-1;j>=0;j--){var e=h[j];if(e&&e.from&&e.to&&(e.from[0]!==e.to[0]||e.from[1]!==e.to[1]))return e;}return null;}
+function scoreNote(a){var e=lastChange(a);if(!e)return '';
+  var aft=e.k==='repair'?' when it was re-scored after late documents':' after '+bd(e.why||'');
+  return '<div class="supd'+(e.to[1]==='D'&&e.from[1]!=='D'?' dn':'')+'">Score updated from '+nOut(e.from[0])+' to '+nOut(e.to[0])+(e.from[1]!==e.to[1]?' (Tier '+nOut(e.from[1])+' to Tier '+nOut(e.to[1])+')':'')+aft+', '+esc(hDate(e.t))+'</div>';}
+function scoreHist(a){var h=a&&a.history||[];if(!h.length&&!a.original)return '';
+  var line=function(e){if(!e||!e.from||!e.to)return '';return '<div class="hrow"><span>'+esc(hDate(e.t))+'</span><span>'+bd(e.why||'')+'</span><b>'+nOut(e.from[0])+' ('+nOut(e.from[1])+') to '+nOut(e.to[0])+' ('+nOut(e.to[1])+')</b><span class="hrules">'+esc(e.rules||'')+'</span></div>';};
+  return '<details style="margin-top:8px;"><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">Score history'+(a.histCount?' ('+nOut(a.histCount)+')':'')+'</summary><div class="hbox">'+
+    (a.original?'<div class="hrow"><span>Original</span><b style="grid-column:span 3;">'+esc(a.original)+'</b></div>':'')+
+    h.slice().reverse().map(line).join('')+(a.histCount>h.length?'<div class="hmore">The '+nOut(h.length)+' latest lines are shown. All of them are in the Sheet, column Score history.</div>':'')+(h.length?'':'<div class="hmore">No change since submission.</div>')+'</div></details>';}
 
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},3000);}
 function docsHtml(d,a){d=d||[];var add=a?adminDocAdd(a)+reqDocsBox(a):'';var fo=d.filter(function(x){return x.label==='Folder';})[0],fl=d.filter(function(x){return x.label!=='Folder';});
   if(!fl.length)return '<div style="margin-top:12px;font-size:12px;color:#646c78;"><i class="fa-solid fa-paperclip"></i> No documents uploaded yet.</div>'+add;
   return '<div style="margin-top:12px;background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:10px 14px;"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#2C7C3B;margin-bottom:6px;"><span><i class="fa-solid fa-paperclip"></i> DOCUMENTS ('+fl.length+')</span>'+
     (fo?'<a href="'+esc(safeDoc(fo.url))+'" target="_blank" rel="noopener" style="color:#2C7C3B;">Open folder in Drive</a>':'')+'</div>'+
-    fl.map(function(x){return '<div style="font-size:12.5px;padding:3px 0;"><span style="color:#566070;">'+esc(x.label)+':</span> <a href="'+esc(safeDoc(x.url))+'" target="_blank" rel="noopener" style="color:#1A472A;font-weight:600;word-break:break-all;">'+bd(x.name)+'</a></div>';}).join('')+'</div>'+add;}
+    fl.map(function(x){return '<div style="font-size:12.5px;padding:3px 0;"><span style="color:#566070;">'+esc(x.label)+':</span> <a href="'+esc(safeDoc(x.url))+'" target="_blank" rel="noopener" style="color:#1A472A;font-weight:600;word-break:break-all;">'+bd(x.name)+'</a>'+docCtl(a,x)+'</div>';}).join('')+'</div>'+add;}
 </script>
 </body>
 </html>

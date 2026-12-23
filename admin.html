@@ -205,6 +205,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
           <select id="aFilter" aria-label="Filter by status" onchange="renderA()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;">
             <option value="">All statuses</option></select>
           <button class="tbtn" onclick="loadA()" style="background:#1A472A;color:#fff;"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <button class="tbtn" id="recalcAllBtn" type="button" onclick="recalcAll(this)" style="display:none;background:#fff;color:#1A472A;border:1px solid #1A472A;">Recalculate all scores</button>
           <span id="srvVer" style="font-size:11px;color:#646c78;white-space:nowrap;"></span>
         </div>
       </div>
@@ -391,6 +392,7 @@ function toggleLockdown(H,btn){var on=!H.lockdown;if(on&&!confirm('Pause sign-up
   }).catch(function(){btn.disabled=false;aMsg('Connection problem. Please try again.');});}
 function useData(r){
     ADATA=r;r.photos=r.photos||{};aMsg(r.paused?'The lists are hidden while the website is paused, so nothing is read from moved columns. Put the Sheet columns back, run checkSheets in Apps Script, then press Refresh.':'');document.getElementById('aTools').style.display='flex';
+    var rb=document.getElementById('recalcAllBtn');if(rb)rb.style.display=srvNum()>=75?'':'none';
     var sv=document.getElementById('srvVer');sv.textContent='Server '+(r.version||'older than v38: paste the latest script and deploy')+(r.weakPassword?' · Admin password is short: use 12 or more characters':'');sv.style.color=r.weakPassword?'#b45309':'#646c78';
     showHealth(r.health);
     var kf=document.getElementById('kFilter'),kc=kf.value;kf.innerHTML='<option value="">All investors</option><optgroup label="Access">'+r.invStatuses.map(function(x){return '<option value="a:'+esc(x)+'"'+('a:'+x===kc?' selected':'')+'>Access: '+esc(x)+'</option>';}).join('')+'</optgroup><optgroup label="Full KYC">'+(r.kycStatuses||[]).map(function(x){return '<option value="k:'+esc(x)+'"'+('k:'+x===kc?' selected':'')+'>KYC: '+esc(x)+'</option>';}).join('')+'</optgroup>';
@@ -466,7 +468,7 @@ function renderA(){
         (wa?' · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener" style="color:#2C7C3B;">WhatsApp '+esc(a.phone)+'</a>':'')+liLink(a.email)+'</div></div></div>'+
         '<div style="text-align:right;min-width:150px;"><div style="font-size:30px;font-weight:700;color:'+(tc[a.tier]||'#1A472A')+';line-height:1;">'+esc(a.score)+'<span style="font-size:13px;color:#646c78;">/100</span></div>'+
         '<div style="font-size:13px;font-weight:700;color:'+(tc[a.tier]||'#1A472A')+';">Tier '+esc(a.tier)+'</div>'+
-        '<div style="font-size:12px;color:#566070;">ACR '+esc(a.acr||'not set')+'</div>'+rateLine(a)+'</div>'+
+        '<div style="font-size:12px;color:#566070;">ACR '+esc(a.acr||'not set')+'</div>'+rateLine(a)+recalcBtn(a)+'</div>'+
       '</div>'+
       scoreNote(a)+
       (a.flags?'<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;font-size:12px;color:#991b1b;margin-top:12px;white-space:pre-line;">'+esc(a.flags)+'</div>':'')+
@@ -833,6 +835,30 @@ function scoreHist(a){var h=a&&a.history||[];if(!h.length&&!a.original)return ''
   return '<details style="margin-top:8px;"><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">Score history'+(a.histCount?' ('+nOut(a.histCount)+')':'')+'</summary><div class="hbox">'+
     (a.original?'<div class="hrow"><span>Original</span><b style="grid-column:span 3;">'+esc(a.original)+'</b></div>':'')+
     h.slice().reverse().map(line).join('')+(a.histCount>h.length?'<div class="hmore">The '+nOut(h.length)+' latest lines are shown. All of them are in the Sheet, column Score history.</div>':'')+(h.length?'':'<div class="hmore">No change since submission.</div>')+'</div></details>';}
+
+/* v82 (server v75): recalculate on request. Scores one asset, or every RARE asset, again from its answers and every
+   stored document, with the same code as a new submission; each gets a line in its score history. */
+function srvNum(){var m=/v(\d+)/.exec(String(ADATA&&ADATA.version||''));return m?Number(m[1]):0;}
+function recalcBtn(a){if(srvNum()<75||!a||!a.detail||!a.detail.pillars)return '';return '<button type="button" class="dbtn" style="margin-top:6px;" onclick="recalcOne('+jsa(a.id)+',this)">Recalculate score</button>';}
+function recalcOne(id,btn){if(btn){btn.disabled=true;btn.textContent='Recalculating...';}
+  apost({action:'admin_rescore',password:adminPw(),id:id}).then(function(r){
+    if(r&&r.ok){toast(r.changed?'Score '+r.from[0]+' (Tier '+r.from[1]+') to '+r.to[0]+' (Tier '+r.to[1]+')':'Recalculated: no change, '+r.to[0]+' (Tier '+r.to[1]+')');loadA();}
+    else{if(btn){btn.disabled=false;btn.textContent='Recalculate score';}toast(r&&r.error==='old_form'?'This asset uses the old form: its score does not use documents':r&&r.error==='Unknown action'?'Recalculating needs server v75. Paste the latest script and deploy.':(r&&r.error)||'Could not recalculate');}
+  }).catch(function(){if(btn){btn.disabled=false;btn.textContent='Recalculate score';}toast('Could not reach the assessments service');});}
+function recalcAll(btn){
+  if(!confirm('Recalculate the score of every RARE asset now, from its answers and all its documents?\n\nIt can take a few seconds per asset. Each asset gets a line in its score history, and you get an email only if a tier changes.'))return;
+  var tot={count:0,changed:0,tiers:0},busy=0,label='Recalculate all scores';
+  var stop=function(msg){btn.disabled=false;btn.textContent=label;toast(msg);};
+  btn.disabled=true;btn.textContent='Recalculating...';
+  var step=function(from){apost({action:'admin_rescore',password:adminPw(),all:true,from:from}).then(function(r){
+      if(!r||!r.ok){if(r&&r.error==='server_busy'&&busy++<3){setTimeout(function(){step(from);},5000);return;}
+        stop(r&&r.error==='Unknown action'?'Recalculating needs server v75. Paste the latest script and deploy.':(r&&r.error)||'Could not recalculate');return;}
+      tot.count+=r.count||0;tot.changed+=r.changed||0;tot.tiers+=r.tiers||0;
+      btn.textContent='Recalculating '+tot.count+' of '+(r.total||0)+'...';
+      if(!r.done){if(r.next>from){busy=0;step(r.next);}else if(busy++<3){setTimeout(function(){step(r.next);},5000);}else stop('The server is busy. Please try again in a minute.');return;}
+      stop('Recalculated '+tot.count+' asset'+(tot.count===1?'':'s')+': '+tot.changed+' score'+(tot.changed===1?'':'s')+' changed, '+tot.tiers+' tier change'+(tot.tiers===1?'':'s'));loadA();
+    }).catch(function(){stop('Could not reach the assessments service');});};
+  step(0);}
 
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},3000);}
 function docsHtml(d,a){d=d||[];var add=a?adminDocAdd(a)+reqDocsBox(a):'';var fo=d.filter(function(x){return x.label==='Folder';})[0],fl=d.filter(function(x){return x.label!=='Folder';});

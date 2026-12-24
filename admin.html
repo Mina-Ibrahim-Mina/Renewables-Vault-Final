@@ -177,6 +177,29 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 .dctl .dchip.wt{background:#fef3c7;color:#92400e}
 /* v85: on a phone the panel uses the whole width and the two buttons at the top fit */
 @media(max-width:600px){.topbar{padding:0 14px}.topbar .tbtn,.topbar .lbtn{padding:7px 10px;margin-left:6px;white-space:nowrap}.topbar>div:last-child{flex-shrink:0;white-space:nowrap}.body{padding:78px 14px 110px}.ainote{font-size:11.5px;padding:8px 11px}}
+/* v86: the investor report on a card, and the To do tab */
+.rpgo{background:#1A472A;color:#fff;border-color:#1A472A;margin-top:6px;padding:5px 10px;font-weight:600}
+.rpb{margin-top:14px;background:#fffdf7;border:1px solid #e6d9ae;border-left:4px solid #C9A84C;border-radius:8px;padding:12px 14px;font-size:13px;color:#374151;line-height:1.55}
+.rph{font-size:15px;font-weight:700;color:#1A472A;outline:none}.rps{font-size:12.5px;color:#4b5563}
+.rpk{font-weight:700;color:#1A472A;margin-top:12px}.rpk span,.rphelp{font-weight:400;font-size:12px;color:#5b6472}
+.rpg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.rpm{background:#1A472A;color:#fff;margin-left:0}.rpg .dbtn{padding:6px 12px;font-size:12.5px;min-height:32px}
+.rpl{margin-top:8px}.rpl b{font-size:12px}.rpl ul,.rpv{margin:3px 0 0;padding-left:18px}.rpl li{margin:3px 0}.rpl.stop b{color:#991b1b}.rpl.fix b{color:#8a4b08}.rpl.know b{color:#4b5563}
+.rperr{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:6px;padding:7px 10px;margin-top:8px}
+.rpd{margin-top:10px;border-top:1px solid #efe6c8;padding-top:8px}.rpd summary{font-weight:700;color:#2C7C3B;cursor:pointer}
+.rpo{padding:8px 0;border-bottom:1px solid #f3ecd6}.rpx{display:flex;gap:8px;margin-top:5px}.rpx input{flex:1;min-width:0}
+.rpft{font-weight:700;color:#1A472A;font-size:12.5px;margin:12px 0 4px}.rpf{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.rpf label,.rpt{font-size:12.5px;color:#374151}.rpf label{display:block;margin-bottom:3px}.rpt{display:flex;gap:7px;align-items:flex-start;margin:6px 0}.rpt input{margin-top:3px}
+.rpf input:not([type=checkbox]),.rpf select,.rpx input{width:100%;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font:inherit;font-size:13px;box-sizing:border-box;background:#fff}
+.tdn{display:inline-block;background:#8a4b08;color:#fff;border-radius:10px;font-size:11px;padding:1px 7px;margin-left:4px}
+.tdg{font-size:14px;font-weight:700;color:#1A472A;margin:20px 0 8px}
+.tdi{background:#fff;border:1px solid #d1e8d8;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13px;color:#374151;line-height:1.55}.tdi.ok{background:#f4f9f5}
+.tdh{display:flex;gap:10px;align-items:flex-start}.tds{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #C9A84C;color:#fff;font-size:12px;line-height:17px;text-align:center;box-sizing:border-box}.tdi.ok .tds{background:#2C7C3B;border-color:#2C7C3B}
+.tdw{margin:6px 0 0 30px}.tdi details,.tdi>.rpg{margin-left:30px}.tdi details{margin-top:6px}.tdi summary{color:#2C7C3B;font-weight:700;cursor:pointer}.tdi ol{margin:6px 0;padding-left:20px}
+.tdc{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0}.tdc code{background:#f1f5f2;border-radius:5px;padding:4px 8px;font-size:12px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:600px){.tdw,.tdi details,.tdi>.rpg{margin-left:0}.rpx{flex-wrap:wrap}}
+/* v86: on a phone the row of buttons above the assets went out of the screen: Recalculate all and the server version could not be seen */
+#aTools{flex-wrap:wrap}select[id^="xs_"],#aTools input,#aTools select{max-width:100%;min-width:0}
+#aList a{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -224,6 +247,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
       <button class="tab" id="t2" onclick="showTab('dev')"><i class="fa-solid fa-users"></i> Registrations</button>
       <button class="tab" id="t6" onclick="showTab('add')"><i class="fa-solid fa-plus"></i> Add asset</button>
       <button class="tab" id="t7" onclick="showTab('prv')"><i class="fa-solid fa-shield-halved"></i> Privacy</button>
+      <button class="tab" id="t8" style="display:none;" onclick="showTab('todo')"><i class="fa-solid fa-circle-check"></i> To do</button>
     </div>
     <div id="aMsg" style="font-size:13px;color:#dc2626;margin:0 0 10px;"></div>
     <div id="vd" style="display:none;">
@@ -261,6 +285,15 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
         </div>
       </div>
       <div id="kList"></div>
+    </div>
+    <div id="vt" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h2 style="font-size:18px;font-weight:700;color:#1A472A;margin:0;">To do</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="dbtn" id="tdSite" style="padding:7px 12px;font-size:12.5px;" onclick="tdAsk({site:true},this,'Checking the website...')">Check the website now</button><button class="dbtn" id="tdAgain" style="padding:7px 12px;font-size:12.5px;" onclick="tdAsk({fresh:true},this,'Checking...')">Check again</button></div>
+      </div>
+      <p id="tdSum" style="font-size:14px;color:#374151;margin:6px 0 4px;"></p>
+      <div id="tdMsg" role="status" style="font-size:13px;line-height:1.55;"></div>
+      <div id="tdList"></div>
     </div>
     <div id="vp" style="display:none;">
       <h2 style="font-size:18px;font-weight:700;color:#1A472A;margin:0 0 6px;">Privacy requests</h2>
@@ -364,7 +397,7 @@ function doLogin(){
   }).catch(function(){b.disabled=false;b.textContent=inCode?'Verify code':'Login';e.textContent='Could not reach the server. Please try again.';e.style.display='block';});
 }
 function enterPanel(){document.getElementById('loginScreen').style.display='none';document.getElementById('adminPanel').style.display='block';showTab('ast');}
-function doLogout(){acFlush();var t=sessionStorage.getItem('rva_ap');if(t&&AAPI&&/^rvt_/.test(t)){try{fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_logout',password:t})}).catch(function(){});}catch(x){}}resetLogin();sessionStorage.removeItem('rva_ap');sessionStorage.removeItem('rva');ADATA=null;LOADN++;jcReset();jcShow(false);['aList','kList','nList','rList','healthBar','pvOut','recalcMsg'].forEach(function(k){var e=document.getElementById(k);if(e)e.innerHTML='';});CARDS={};PG={};WHY={};LASTRC={};LIM=null;PV=null;NX=null;document.getElementById('loginScreen').style.display='flex';document.getElementById('adminPanel').style.display='none';document.getElementById('passIn').value='';}
+function doLogout(){acFlush();var t=sessionStorage.getItem('rva_ap');if(t&&AAPI&&/^rvt_/.test(t)){try{fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_logout',password:t})}).catch(function(){});}catch(x){}}resetLogin();sessionStorage.removeItem('rva_ap');sessionStorage.removeItem('rva');ADATA=null;LOADN++;TDN++;jcReset();jcShow(false);repDrop();TDO=null;tdBadge();['aList','kList','nList','rList','healthBar','pvOut','recalcMsg','tdList','tdSum','tdMsg'].forEach(function(k){var e=document.getElementById(k);if(e)e.innerHTML='';});CARDS={};PG={};WHY={};LASTRC={};LIM=null;PV=null;NX=null;document.getElementById('loginScreen').style.display='flex';document.getElementById('adminPanel').style.display='none';document.getElementById('passIn').value='';}
 
 window.addEventListener('DOMContentLoaded',function(){
   sessionStorage.removeItem('rva');
@@ -372,8 +405,8 @@ window.addEventListener('DOMContentLoaded',function(){
 });
 
 function showTab(t){
-  var map={dev:['vd','t2'],ast:['va','t3'],kyc:['vk','t4'],int:['vn','t5'],add:['vx','t6'],prv:['vp','t7']};
-  if(t==='add'&&!NX)nxStart();
+  var map={dev:['vd','t2'],ast:['va','t3'],kyc:['vk','t4'],int:['vn','t5'],add:['vx','t6'],prv:['vp','t7'],todo:['vt','t8']};
+  if(t==='add'&&!NX)nxStart();if(t==='todo')tdOpen();
   for(var k in map){if(!document.getElementById(map[k][0]))continue;document.getElementById(map[k][0]).style.display=k===t?'block':'none';document.getElementById(map[k][1]).className='tab'+(k===t?' on':'');}
 }
 
@@ -459,7 +492,7 @@ function useAssets(r){
     var rb=document.getElementById('recalcAllBtn');if(rb)rb.style.display=srvNum()>=75?'':'none';
     var sv=document.getElementById('srvVer');sv.textContent='Server '+(r.version||'older than v38: paste the latest script and deploy')+(r.weakPassword?' · Admin password is short: use 12 or more characters':'');sv.style.color=r.weakPassword?'#b45309':'#646c78';
     var f=document.getElementById('aFilter'),cur=f.value;f.innerHTML='<option value="">All statuses</option>'+r.statuses.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+esc(x)+'</option>';}).join('');
-    counts();renderA();if(r.paused&&r.health)showHealth(r.health);
+    counts();renderA();tdBadge();if(r.paused&&r.health)showHealth(r.health);
     if(NX&&document.getElementById('vx').style.display==='block')nxRender();
     jcState();
 }
@@ -471,7 +504,7 @@ function useRest(r){
     if(ADATA.photoEmails&&ADATA.photoEmails.length)setTimeout(function(){loadPhotos((ADATA&&ADATA.photoEmails||[]).filter(function(e){return !ADATA.photos[e];}));},50);
 }
 function lateDocs(){return ((ADATA&&ADATA.assessments)||[]).filter(function(a){return (a.due||[]).some(function(d){return d.overdue&&(d.mandatory||d.kind==='requested');});}).length;}
-function useHealth(H){if(!H)return;if(srvNum()>=78)H.overdue=lateDocs();ADATA.health=H;showHealth(H);}
+function useHealth(H){if(!H)return;if(srvNum()>=78)H.overdue=lateDocs();ADATA.health=H;showHealth(H);if(srvNum()>=79&&!TDO)setTimeout(tdFirst,1200);}
 function counts(){
     var A=ADATA.assessments||[],I=ADATA.investors;document.getElementById('s1').textContent=A.length;document.getElementById('s2').textContent=A.filter(function(a){return a.published;}).length;if(!I)return;
     var waiting=I.filter(function(x){return x.status==='Submitted'||x.status==='Under review'||x.kycStatus==='Submitted';}).length;
@@ -588,8 +621,9 @@ function partsA(a,i){
         (wa?' · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener" style="color:#2C7C3B;">WhatsApp '+esc(a.phone)+'</a>':'')+liLink(a.email)+'</div></div></div>'+
         '<div style="text-align:right;min-width:150px;"><div style="font-size:30px;font-weight:700;color:'+(tc[a.tier]||'#1A472A')+';line-height:1;">'+esc(a.score)+'<span style="font-size:13px;color:#646c78;">/100</span></div>'+
         '<div style="font-size:13px;font-weight:700;color:'+(tc[a.tier]||'#1A472A')+';">Tier '+esc(a.tier)+'</div>'+
-        '<div style="font-size:12px;color:#566070;">ACR '+esc(a.acr||'not set')+'</div>'+rateLine(a)+recalcBtn(a)+'</div>'+
+        '<div style="font-size:12px;color:#566070;">ACR '+esc(a.acr||'not set')+'</div>'+rateLine(a)+recalcBtn(a)+repBtn(a)+'</div>'+
       '</div>',
+      repBox(a),
       scoreNote(a),
       whyBox(a),
       (a.flags?'<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;font-size:12px;color:#991b1b;margin-top:12px;white-space:pre-line;">'+esc(a.flags)+'</div>':''),
@@ -1074,6 +1108,98 @@ function docsHtml(d,a){d=d||[];var add=a?adminDocAdd(a)+reqDocsBox(a):'';var fo=
 </script>
 
 <script>
+/* ── RARE INVESTMENT REPORT (v86, server v79) ── */
+/* One press: the server writes the paper from the asset's own answers, documents and deal terms, and sends it back as a PDF.
+   It always starts as a draft, with a private list of what to check before it goes to anyone. Nothing is sent from here. */
+var RPS={};
+function repBtn(a){if(srvNum()<79||!a)return '';return '<button type="button" class="dbtn rpgo" id="rpg_'+idk(a.id)+'" onclick="repMake('+jsa(a.id)+',this)">RARE Investment Report</button>';}
+function repBox(a){var S=RPS[a.id];return '<div class="rpwrap" id="rpb_'+idk(a.id)+'">'+(S&&S.r?repHtml(a.id,S):S&&S.err?'<div class="rpb"><div class="rperr" role="alert">'+esc(S.err)+'</div></div>':'')+'</div>';}
+function repDraw(id){var a=getA(id);if(a)swapA(a);}
+function repSee(id){var b=jq('rpb_'+idk(id));if(!b||!b.firstChild)return;b.scrollIntoView({block:'start'});window.scrollBy(0,-90);var h=b.querySelector('.rph');if(h)try{h.focus({preventScroll:true});}catch(e){}}
+function repErr(r){return r&&r.error==='deal'?'Please check: '+(r.fields||[]).join('; ')+'.':r&&r.error==='stops'?'The final version is not possible yet: see the lines marked "Stops the final version".':jcErr(r);}
+function repDrop(){Object.keys(RPS).forEach(function(k){if(RPS[k].url)URL.revokeObjectURL(RPS[k].url);});RPS={};}
+function repAsk(id,more,btn,label,then){
+  var S=RPS[id]=RPS[id]||{};if(S.busy)return Promise.resolve(false);S.busy=true;busyBtn(btn,true,label||'Jacob is writing...');
+  var y={action:'admin_report',password:adminPw(),id:id};Object.keys(more||{}).forEach(function(k){y[k]=more[k];});
+  return apost(y).then(function(r){
+    S.busy=false;busyBtn(btn,false);if(!adminPw())return false;
+    if(!r||!r.ok){S.err=repErr(r);if(r&&r.before&&S.r)S.r.before=r.before;S.saved='';if(S.r)toast(S.err);repDraw(id);return false;}
+    var bin=atob(r.pdf),n=bin.length,u=new Uint8Array(n);while(n--)u[n]=bin.charCodeAt(n);
+    if(S.url)URL.revokeObjectURL(S.url);S.url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));delete r.pdf;if(more&&more.deal)repSettled(id);S.r=r;S.err='';S.at=nowHM();S.saved=then||'';repDraw(id);return true;
+  }).catch(function(){S.busy=false;busyBtn(btn,false);S.err='Could not reach the assessments service. Please try again.';repDraw(id);return false;});
+}
+function repSettled(id){[].forEach.call(jq('rpb_'+idk(id)).querySelectorAll('.rpf input,.rpf select'),function(e){if(e.tagName==='SELECT')[].forEach.call(e.options,function(o){o.defaultSelected=o.selected;});else if(e.type==='checkbox')e.defaultChecked=e.checked;else e.defaultValue=e.value;});}   /* what was just saved is no longer "typed" */
+function repMake(id,btn){return repAsk(id,null,btn).then(function(ok){repSee(id);if(ok)repGet(id);return ok;});}
+function repGet(id){var S=RPS[id];if(!S||!S.url)return;var l=document.createElement('a');l.href=S.url;l.download=S.r.name;document.body.appendChild(l);l.click();l.remove();}
+function repOpen(id){var S=RPS[id];if(S&&S.url)window.open(S.url,'_blank');}
+function repHide(id){var S=RPS[id];if(S&&S.url)URL.revokeObjectURL(S.url);delete RPS[id];repDraw(id);var b=jq('rpg_'+idk(id));if(b)b.focus();}
+function repFid(id,k){return 'rpf_'+idk(id)+'_'+k.replace('.','_');}
+function repHtml(id,S){
+  var r=S.r,i=jsa(id),n=idk(id),W={stop:'Stops the final version',fix:'Fix or decide',know:'Good to know'},stops=r.before.filter(function(b){return b.l==='stop';}),ask=function(k){return stops.some(function(b){return b.k===k;});};
+  var list=function(l){var x=r.before.filter(function(b){return b.l===l;});return x.length?'<div class="rpl '+l+'"><b>'+W[l]+'</b><ul>'+x.map(function(b){return '<li>'+esc(b.t)+'</li>';}).join('')+'</ul></div>':'';};
+  var field=function(f){var q=repFid(id,f.k),h=f.h?' <span class="rphelp">'+esc(f.h)+'</span>':'';
+    if(f.kind==='tick')return '<label class="rpt"><input type="checkbox" id="'+q+'"'+(f.v?' checked':'')+'> '+esc(f.l)+'</label>';
+    if(f.kind==='pick')return '<div><label for="'+q+'">'+esc(f.l)+'</label><select id="'+q+'">'+f.o.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===f.v?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select></div>';
+    return '<div><label for="'+q+'">'+esc(f.l)+h+'</label><input id="'+q+'" value="'+esc(f.v)+'"'+(f.kind==='num'?' inputmode="decimal"':'')+' maxlength="'+(f.max||24)+'" autocomplete="off"></div>';};
+  return '<div class="rpb"><div class="rph" tabindex="-1">RARE Investment Report</div>'+
+    '<div class="rps" role="status">'+(r.version?'Version '+esc(r.version)+' is final and saved in your Drive folder "RV Investor Reports".':'Draft of '+esc(r.pages)+' pages, made at '+esc(S.at)+(S.saved?'. '+esc(S.saved):'')+'.')+' '+esc(r.meets)+' of '+esc(r.total)+' points meet, '+nW(r.open.length,'point')+' open.</div>'+
+    (S.err?'<div class="rperr" role="alert">'+esc(S.err)+'</div>':'')+
+    '<div class="rpg"><button type="button" class="tbtn rpm" onclick="repGet('+i+')">Download the PDF</button><button type="button" class="dbtn" onclick="repOpen('+i+')">Open it</button><button type="button" class="dbtn" onclick="repAsk('+i+',null,this,\'Writing...\')">Make it again</button><button type="button" class="dbtn" onclick="repHide('+i+')">Close</button></div>'+
+    (r.version?'':'<div class="rpk">Before you send it <span>(only you see this)</span></div>'+list('stop')+list('fix')+list('know'))+
+    (r.open.length?'<details class="rpd"><summary>Open points ('+r.open.length+'): close the ones you have proof for</summary>'+r.open.map(function(o){return '<div class="rpo"><div>'+esc(o.risk)+'</div><div class="rphelp">Closed when: '+esc(o.close)+'</div><div class="rpx"><input id="rpc_'+n+'_'+esc(o.k)+'" maxlength="140" placeholder="What proves it, in English" aria-label="What proves that this point is closed"><button type="button" class="dbtn" onclick="repClose('+i+','+jsa(o.k)+',true,this)">Closed</button></div></div>';}).join('')+'</details>':'')+
+    (r.closed.length?'<details class="rpd"><summary>Points you closed ('+r.closed.length+')</summary>'+r.closed.map(function(o){return '<div class="rpo"><b>'+esc(o.l)+'</b>: '+esc(o.t)+' <button type="button" class="dbtn" onclick="repClose('+i+','+jsa(o.k)+',false,this)">Open it again</button></div>';}).join('')+'</details>':'')+
+    '<details class="rpd"'+(ask('terms')?' open':'')+'><summary>Deal terms and protections'+(r.saved?'':' (not saved yet)')+'</summary>'+r.form.map(function(g){return '<div class="rpft">'+esc(g.t)+'</div><div class="rpf">'+g.f.map(field).join('')+'</div>';}).join('')+
+      '<div class="rpg"><button type="button" class="tbtn rpm" onclick="repSave('+i+',this)">Save terms and write it again</button></div></details>'+
+    '<details class="rpd"><summary>Final version'+(r.finals.length?' (made so far: '+r.finals.length+')':'')+'</summary>'+
+      (r.finals.length?'<ul class="rpv">'+r.finals.map(function(f){return '<li>Version '+esc(f.v)+', '+esc(f.when)+', for '+esc(f.to)+(/^https:\/\/drive\.google\.com\//.test(f.url)?': <a href="'+esc(f.url)+'" target="_blank" rel="noopener" style="color:#2C7C3B;">open it in Drive</a>':'')+'</li>';}).join('')+'</ul>':'')+
+      '<label class="rpt"><input type="checkbox" id="rpr_'+n+'"> I read the draft and every document it calls accepted, and it is right.</label><label class="rpt"><input type="checkbox" id="rpn_'+n+'"> The confidentiality agreement with this investor is signed.</label>'+
+      (r.share?'':'<label class="rpt"><input type="checkbox" id="rps_'+n+'"> The developer agreed in writing that investors may see this.</label>')+
+      '<label class="rpt"><input type="checkbox" id="rpi_'+n+'"> Only if it names them: the developer and the buyer agreed to be named.</label>'+
+      '<div class="rpg"><button type="button" class="tbtn rpm" onclick="repFinal('+i+',this)">Make the final version</button></div><div class="rphelp">It takes the DRAFT mark off, gives it a number and keeps a copy in Drive. You send it yourself.</div></details></div>';
+}
+function repVals(id){
+  var d={safe:{}},S=RPS[id];S.r.form.forEach(function(g){g.f.forEach(function(f){var e=jq(repFid(id,f.k));if(!e)return;var v=f.kind==='tick'?e.checked:e.value.trim();if(/^safe\./.test(f.k)){if(v)d.safe[f.k.slice(5)]=v;}else d[f.k]=v;});});return d;}
+function repDirty(id){var S=RPS[id];return S.r.form.some(function(g){return g.f.some(function(f){var e=jq(repFid(id,f.k));return e&&(f.kind==='tick'?e.checked!==!!f.v:e.value.trim()!==String(f.v));});});}
+function repSave(id,b){repAsk(id,{deal:repVals(id)},b,'Saving...','Terms saved').then(function(ok){if(ok){toast('Terms saved. The draft is written again.');repSee(id);}});}
+function repClose(id,k,on,b){var t='';if(on){var e=jq('rpc_'+idk(id)+'_'+k);t=e.value.trim();if(t.length<6){toast('Write in a few words what proves it');e.focus();return;}}
+  if(repDirty(id)){toast('Save the deal terms first');return;}
+  repAsk(id,{close:{k:k,t:t}},b,'Saving...',on?'Point closed':'Point open again').then(function(ok){if(ok){toast(on?'Point closed. The draft is written again.':'Point open again.');var e=jq('rpb_'+idk(id)).querySelector('.rpx input');if(e)try{e.focus({preventScroll:true});}catch(x){}}});}
+function repFinal(id,b){var n=idk(id),on=function(x){var e=jq(x+n);return !!(e&&e.checked);};
+  if(repDirty(id)){toast('You changed the terms: save them and read the new draft first');return;}
+  if(!on('rpr_')||!on('rpn_')){toast('Please tick that you read it and that the confidentiality agreement is signed');return;}
+  repAsk(id,{final:true,read:true,nda:true,consentOk:on('rps_'),identityOk:on('rpi_')},b,'Making it...').then(function(ok){if(ok){toast('Version '+RPS[id].r.version+' is saved in Drive');repSee(id);repGet(id);}});}
+
+/* ── TO DO (v86, server v79) ── */
+/* Everything that is still open on the website, the domain and the accounts. The list and its texts come from the server after
+   the login (this page is public); what the server can check by itself is ticked by itself. */
+var TDO=null,TDN=0,TDAT='';
+function tdAsk(more,b,label){
+  TDAT=b?b.id:'';busyBtn(b,true,label);var y={action:'admin_todo',password:adminPw()};Object.keys(more||{}).forEach(function(k){y[k]=more[k];});var n=++TDN;
+  return apost(y).then(function(r){busyBtn(b,false);if(n!==TDN&&!more)return;if(!r||!r.ok){tdMsg(jcErr(r),1);return;}TDO=r;tdBadge();tdDraw();if(r.said)tdMsg(r.said);})
+    .catch(function(){busyBtn(b,false);tdMsg('Could not reach the assessments service. A backup can take a few minutes: press Check again.',1);});}
+function tdFirst(){if(srvNum()>=79&&!TDO&&adminPw())tdAsk();}
+function tdBadge(){var t=jq('t8');if(!t)return;t.style.display=srvNum()>=79?'':'none';t.innerHTML='<i class="fa-solid fa-circle-check"></i> To do'+(TDO&&TDO.open?' <span class="tdn">'+Number(TDO.open)+'</span>':'');}
+function tdMsg(m,bad){var e=jq('tdMsg');if(!e)return;e.textContent=m;e.style.color=bad?'#dc2626':'#1A472A';e.style.whiteSpace='pre-line';}
+function tdOpen(){tdMsg('');if(TDO)tdDraw();else tdAsk({},jq('tdAgain'),'Checking...');}
+function tdDraw(){
+  var L=jq('tdList');if(!L||!TDO)return;var open=[].map.call(L.querySelectorAll('details[open]'),function(d){return d.id;}),ae=document.activeElement,at=(ae&&L.contains(ae)?ae.id:'')||(ae===document.body||!ae?TDAT:'');TDAT='';
+  jq('tdSum').textContent=TDO.open?nW(TDO.open,'step')+' left for you, about '+(TDO.minutes>90?Math.round(TDO.minutes/6)/10+' hours':TDO.minutes+' minutes')+' in all. Do the first one now.':'Your part is done.';
+  var g=0,h='';TDO.list.slice().sort(function(a,b){return a.g-b.g||(a.state==='done')-(b.state==='done');}).forEach(function(q){
+    if(q.g!==g){g=q.g;h+='<h3 class="tdg">'+esc(q.group)+'</h3>';}
+    var d=q.state==='done',i=esc(q.id);
+    h+='<div class="tdi'+(d?' ok':'')+'"><div class="tdh"><span class="tds" aria-hidden="true">'+(d?'\u2713':'')+'</span><div><b>'+esc(q.t)+'</b>'+(q.min&&!d?' <span class="rphelp">'+esc(q.min)+' min</span>':'')+'<div class="rphelp">'+(d?'Done':'Open')+(q.how?', '+esc(q.how):'')+'</div></div></div>'+
+      (d?'':'<div class="tdw">'+esc(q.why)+'</div>')+
+      (d||!q.steps.length?'':'<details id="tdd_'+i+'"><summary>How</summary><ol>'+q.steps.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>'+q.copy.map(function(c,k){return '<div class="tdc"><span class="rphelp">'+esc(c[0])+'</span><code id="tdc_'+i+k+'">'+esc(c[1])+'</code><button type="button" class="dbtn" id="tdb_'+i+k+'" onclick="tdCopy(\'tdc_'+i+k+'\',this)">Copy</button></div>';}).join('')+'</details>')+
+      '<div class="rpg">'+(q.run?'<button type="button" class="tbtn rpm" id="tdr_'+i+'" onclick="tdRun('+jsa(q.id)+',this)">'+esc(q.run)+'</button>':'')+(q.hand?'<button type="button" class="dbtn" id="tdt_'+i+'" onclick="tdTick('+jsa(q.id)+','+!d+',this)">'+(d?'Open it again':'I did it')+'</button>':'')+'</div></div>';});
+  L.innerHTML=h;open.forEach(function(x){var e=x&&jq(x);if(e)e.open=true;});if(at){var f=jq(at);if(f)f.focus({preventScroll:true});}
+}
+function tdRun(id,b){if(b.getAttribute('data-sure')!=='1'){b.setAttribute('data-sure','1');b.textContent=id==='hourly'?'Press again: reminders may go out now':'Press again: it takes a minute';setTimeout(function(){if(b.isConnected&&!b.disabled){b.removeAttribute('data-sure');var q=TDO&&TDO.list.filter(function(x){return x.id===id;})[0];if(q)b.textContent=q.run;}},6000);return;}
+  b.removeAttribute('data-sure');tdAsk({run:true,item:id},b,'Working...');}
+function tdTick(id,on,b){tdAsk({item:id,tick:on},b,'Saving...');}
+function tdCopy(k,b){var t=jq(k).textContent,ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){tdSel(k);});else tdSel(k);}
+function tdSel(k){var r=document.createRange();r.selectNodeContents(jq(k));var s=window.getSelection();s.removeAllRanges();s.addRange(r);toast('Selected: press Copy on your keyboard or phone');}
+
 /* ── ASK JACOB (v85, server v78) ── */
 /* Two levels. The buttons and simple commands are answered here from what the panel has already loaded: at once, at no
    cost, with any server. Free conversation goes to the server, which asks the AI service with codes instead of names.
@@ -1106,6 +1232,7 @@ function jcCard(id,then){showTab('ast');var a=getA(id);if(!a){toast('This asset 
   var g=0;while(!cardEl(id)&&PG.aList&&PG.aList.n<PG.aList.items.length&&g++<200)pageMore('aList');
   if(jcNarrow())jcShow(false);JC.on=id;var c=cardEl(id);if(!c)return;c.scrollIntoView({block:'start'});window.scrollBy(0,-80);c.style.boxShadow='0 0 0 3px #4ADE80';setTimeout(function(){c.style.boxShadow='';},1800);try{c.focus({preventScroll:true});}catch(e){}if(then)then(c);}
 function bOpen(a,l){return {l:l||'Open '+jcPlain(a.name),f:function(){jcCard(a.id);}};}
+function bRep(a){return {l:'Make the investor report of '+jcPlain(a.name),f:function(){jcReport(a);}};}
 function bCmd(l,f){return {l:l,f:function(){jcMe(l);f();}};}
 function bFix(a,k,q,full){return {l:'Correct '+(full?jcPlain(a.name)+': ':': ').replace(/^: /,'')+q,f:function(){jcCard(a.id,function(){whyFix(a.id,k);});}};}
 /* ---- a prepared change ---- */
@@ -1127,6 +1254,7 @@ function jcDesc(x){                                   /* the card in words, from
     o.lines=[qCol(w.q),(x.undo?'The correction said: ':'Counted until now: ')+esc(w.was),(x.undo?'The developer\'s own answer counts again: ':'New answer: ')+'<b>'+esc(w.now)+'</b>'];if(!x.undo)o.lines.push('Proof: '+(pd?esc(pd.label)+' ('+bd(pd.name)+')':'')+(pd&&x.proof?', ':'')+(x.proof?esc(x.proof):''));o.after='The asset is scored again at once. The developer does not see this.';return o;}
   return null;}
 function jcOffer(x){                                  /* draws one card; nothing is sent here */
+  if(x&&x.a==='report'){var pa=x.id&&getA(x.id);if(pa)jcPut(jcBs([bRep(pa)]));return null;}
   if(x&&x.a==='open'){var oa=x.id&&getA(x.id),ov=x.email&&jcInv(x.email);if(oa)jcPut(jcBs([bOpen(oa)]));else if(ov)jcPut(jcBs([{l:'Open '+jcPlain(ov.name),f:function(){jcPerson(ov);}}]));return null;}
   var d=x&&Object.prototype.hasOwnProperty.call(JCF,x.a)?jcDesc(x):null,c=jcEl('div','jca'),id='jcx'+(++JC.run);
   if(!d){c.className='jca off';c.innerHTML='<div>This change cannot be made from here. The list may have changed: press Refresh.</div>';jcPut(c);return null;}
@@ -1179,6 +1307,7 @@ function jcBrief(hello){
     if(ky.length)l.push('<b>KYC to check</b>: '+ky.slice(0,6).map(function(x){return bd(x.name);}).join(', ')+'.');if(nt.length){l.push('<b>Investor interest in the last 7 days</b>: '+nt.length+'.');bs.push({l:'Open investor interest',f:function(){jcTab('int');}});}
     if(rg.length)l.push('<b>New registrations in the last 3 days</b>: '+rg.slice(0,6).map(function(x){return bd(x.name);}).join(', ')+(rg.length>6?' and '+(rg.length-6)+' more':'')+'.');}
   var hw=jcWarn();if(hw.length)l.push('<b>The website and server</b>: '+nW(hw.length,'point')+' in the status line at the top.');
+  var nx=TDO&&TDO.open?TDO.list.filter(function(q){return q.g===1&&q.state!=='done';})[0]:null;if(nx){l.push('<b>To do tab</b>: '+nW(TDO.open,'step')+' left. Next: '+esc(nx.t)+(nx.min?' ('+esc(nx.min)+' min)':'')+'.');bs.unshift({l:'Do the next step',f:function(){jcTab('todo');}});}
   var h=new Date().getHours();jcSay((hello?P((h<12?'Good morning':h<18?'Good afternoon':'Good evening')+'. '+(l.length?'This needs you:':'Nothing is waiting for you.')):P(l.length?'This needs you:':'Nothing is waiting for you right now.'))+LI(l)+(I?'':P('The investor lists are still loading.')),bs.slice(0,6));}
 function jcWarn(){return [].map.call(document.querySelectorAll('#healthBar li'),function(x){return x.textContent;});}
 function jcWhy(a){JC.on=a.id;var d=a.decides,n='<b>'+bd(a.name)+'</b>',bs=[],l;
@@ -1209,7 +1338,10 @@ function jcSum(){var A=(ADATA&&ADATA.assessments)||[],I=ADATA&&ADATA.investors,b
   jcSay(LI([A.length?'<b>Assets</b>: '+A.length+'. By tier: '+by(A,'tier')+'. By status: '+by(A,'status')+'.':'<b>Assets</b>: none yet.',cap?'<b>Capital sought in all</b>: USD '+Math.round(cap).toLocaleString('en-US')+'.':'','<b>Published to investors</b>: '+A.filter(function(a){return a.published;}).length+'.',I?'<b>Investors</b>: '+I.length+(I.length?'. By access: '+by(I,'status'):'')+'.':'','<b>Registrations</b>: '+((ADATA&&ADATA.registrations)||[]).length+'.'].filter(Boolean)),[bCmd('What needs me today?',jcBrief)]);}
 function jcHealth(){var w=jcWarn();jcSay(w.length?P('The status line shows '+nW(w.length,'point')+':')+LI(w.map(esc)):P('All systems are running. Server '+esc((ADATA&&ADATA.version)||'')+'.'+(ADATA&&ADATA.health&&ADATA.health.lastBackup?' Last backup: '+esc(ADATA.health.lastBackup)+'.':'')));}
 function jcPerson(v){showTab('kyc');jq('kSearch').value=v.email;jq('kFilter').value='';renderK();if(jcNarrow())jcShow(false);window.scrollTo(0,0);}
-function jcHelp(miss){var A=(ADATA&&ADATA.assessments)||[],n=A.length?jcPlain(A[0].name):'(asset)';jcSay((miss?P('I did not understand this one.'):'')+P(jcOn()?'Write to me as you would to a colleague, in English or Arabic. For example:':'I know these without the free conversation:')+LI(['What needs me today?','Why is '+n+' at its tier?','What could raise '+n+'?','Accept all documents of '+n,'Recalculate '+n,'Ask '+n+' for the insurance certificate','Set '+n+' to Under review','Approve the investor (name)','Which documents are overdue?'].map(function(x){return esc(x);}))+
+function jcReport(a){JC.on=a.id;if(srvNum()<79){jcSay(P('The investor report needs server v79. Paste the latest script in Apps Script and deploy it.'));return;}
+  jcSay(P('I am writing the RARE Investment Report of <b>'+bd(a.name)+'</b>. It opens on its card as a draft, with a list of what to check before it goes to anyone. I send nothing.'));
+  jcCard(a.id,function(){repMake(a.id,jq('rpg_'+idk(a.id)));});}
+function jcHelp(miss){var A=(ADATA&&ADATA.assessments)||[],n=A.length?jcPlain(A[0].name):'(asset)';jcSay((miss?P('I did not understand this one.'):'')+P(jcOn()?'Write to me as you would to a colleague, in English or Arabic. For example:':'I know these without the free conversation:')+LI(['What needs me today?','Why is '+n+' at its tier?','What could raise '+n+'?','Accept all documents of '+n,'Recalculate '+n,'Make the investor report of '+n,'Ask '+n+' for the insurance certificate','Set '+n+' to Under review','Approve the investor (name)','Which documents are overdue?'].map(function(x){return esc(x);}))+
   (jcOn()?'':P(srvNum()<78?'Free conversation needs server v78 and an Anthropic key.':'For free conversation, add your Anthropic key in Apps Script: Project Settings, Script Properties, RV_ANTHROPIC_KEY. Then run testJacob and press Refresh here.')));}
 /* ---- simple commands ---- */
 var JCW='solar wind biofuel biodiesel biogas biomass waste recycling plant plants facility factory project projects station farm park power energy green renewable egypt cairo alexandria company group holding international trading industries industrial services solutions systems development capital investment fund partners bank document documents tier score rate status under review accept approve request recalculate open show what which with from this that the and for all needs today please insurance certificate contract payment payments legal opinion financial statements report more information needed'.split(' ');
@@ -1227,6 +1359,8 @@ function jcLocal(q){                                  /* true when the command w
   if(has(/ (what can you|help|commands?) /)){jcHelp();return true;}
   if(has(/^ (thanks|thank you|great|perfect)\b/)){jcSay(P('You are welcome.'));return true;}
   if(has(/^ (yes|yes please|ok|okay|do it|go|go ahead|confirm)[ .!]*$/)){var g=[].slice.call(document.querySelectorAll('#jcLog .jcg .jcgo')).pop();if(g){jcSay(P('Please press Do it on the card: only you can confirm it.'));g.focus();}else jcSay(P('Nothing is waiting for you to confirm. Tell me what you need.'));return true;}
+  if(has(/\b(investor|investment|rare|due diligence)\b.{0,20}\b(report|paper|memo)\b/)||has(/\b(make|write|create|prepare|do|generate|need|want)\b.{0,30}\breport\b/)||has(/^ report\b/)||/(\u062a\u0642\u0631\u064a\u0631|\u0631\u064a\u0628\u0648\u0631\u062a)/.test(t)){jcPick(q,jcReport,'the investor report');return true;}
+  if(srvNum()>=79&&!named&&(has(/\b(to ?do (list|tab)|checklist|still open|what is left|open points|open items)\b/)||/(\u0627\u0644\u0645\u0637\u0644\u0648\u0628|\u0646\u0627\u0642\u0635)/.test(t))){jcTab('todo');jcSay(P('Here is everything that is still open. What I can check by myself is ticked already.'));return true;}
   if(has(/ (publish|unpublish|delete|erase|remove) /)){jcSay(P('This one I leave to you, on the card itself: publishing, deleting and removing are not possible from the chat.'),named?jcFind(q,A,['name','company','developer']).slice(0,4).map(function(a){return bOpen(a);}):null);return true;}
   if(has(/\b(recalculate|re-?scor(e|ing)|recompute)\b/)){if(has(/\b(all|every|everything|each|scores|rates|assets|projects)\b/)&&!named){jcSay(P('I prepared it.'));jcOffer({a:'admin_rescore',all:true});}else jcPick(q,function(a){JC.on=a.id;if(a.older){jcWhy(a);return;}jcSay(P('I prepared it.'));jcOffer({a:'admin_rescore',id:a.id});},'recalculate');return true;}
   if(has(/\b(raise|improve|increase|lift|upgrade|better)\b/)||has(/\bget (it )?to tier\b/)||has(/\bchange (the |its |his )?(rate|score|tier)\b/)){jcPick(q,jcRaise,'what could raise its score');return true;}
@@ -1269,7 +1403,7 @@ function jcReset(){JC.log=[];JC.on='';JC.run0=(JC.run0||0)+1;jcBusy(false);jq('j
   jq('jcForm').addEventListener('submit',function(e){e.preventDefault();jcGo();});jq('jcIn').addEventListener('input',jcSize);
   jq('jcIn').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();jcGo();}});
   jq('jcBox').addEventListener('keydown',function(e){if(e.key==='Escape'){e.stopPropagation();jcShow(false);}});
-  [['What needs me today?',function(){jcBrief();}],['Why is each asset at its tier?',jcWhyAll],['Which documents are overdue?',function(){jcOverdue();}],['Summary',jcSum],['Recalculate all scores',function(){jcSay(P('I prepared it.'));jcOffer({a:'admin_rescore',all:true});}],['What can you do?',function(){jcHelp();}]].forEach(function(c){
+  [['What needs me today?',function(){jcBrief();}],['RARE Investment Report',function(){jcPick('',jcReport,'the investor report');}],['Why is each asset at its tier?',jcWhyAll],['Which documents are overdue?',function(){jcOverdue();}],['Summary',jcSum],['Recalculate all scores',function(){jcSay(P('I prepared it.'));jcOffer({a:'admin_rescore',all:true});}],['What can you do?',function(){jcHelp();}]].forEach(function(c){
     var b=jcEl('button','jcc');b.type='button';b.textContent=c[0];b.onclick=function(){if(!ADATA||JC.busy)return;jcMe(c[0]);c[1]();};jq('jcChips').appendChild(b);});
 })();
 </script>

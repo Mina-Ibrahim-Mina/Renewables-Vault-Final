@@ -200,6 +200,11 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 /* v86: on a phone the row of buttons above the assets went out of the screen: Recalculate all and the server version could not be seen */
 #aTools{flex-wrap:wrap}select[id^="xs_"],#aTools input,#aTools select{max-width:100%;min-width:0}
 #aList a{overflow-wrap:anywhere}
+/* v87 (server v80) */
+.bfund{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #b45309;border-radius:6px;padding:9px 12px;font-size:12.5px;color:#7c3a06;line-height:1.6}
+.bfund ul{margin:2px 0 0;padding-left:18px}.bfh{font-size:12px;font-weight:700}.bfn{font-size:11.5px;color:#566070;margin-top:3px}
+.r22{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:8px 12px;font-size:12.5px;color:#065f46;margin-bottom:12px;line-height:1.6}
+.r22.w{background:#fffbeb;border-color:#fde68a;color:#7c3a06}
 </style>
 </head>
 <body>
@@ -273,6 +278,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
       </div>
       <div id="healthBar" style="display:none;font-size:12px;line-height:1.6;background:#fff;border:1px solid #d1e8d8;border-radius:8px;padding:8px 12px;margin:0 0 14px;"></div>
       <div id="recalcMsg" role="status" style="display:none;"></div>
+      <div id="r22" class="r22" role="status" style="display:none;"></div>
       <div id="aList"></div>
     </div>
     <div id="vk" style="display:none;">
@@ -333,7 +339,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 
 <script src="rv-config.js?v=65"></script>
 <script src="rv-auth.js?v=73"></script>
-<script src="rv-assets.js?v=71"></script>
+<script src="rv-assets.js?v=87"></script>
 <script>/* v74: this site has no service worker; one planted by someone else (after a break-in on GitHub) is removed */try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}</script><script>
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 // v79: a name or company in Arabic next to another one swapped places on screen (the company showed first). Each value
@@ -397,7 +403,7 @@ function doLogin(){
   }).catch(function(){b.disabled=false;b.textContent=inCode?'Verify code':'Login';e.textContent='Could not reach the server. Please try again.';e.style.display='block';});
 }
 function enterPanel(){document.getElementById('loginScreen').style.display='none';document.getElementById('adminPanel').style.display='block';showTab('ast');}
-function doLogout(){acFlush();var t=sessionStorage.getItem('rva_ap');if(t&&AAPI&&/^rvt_/.test(t)){try{fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_logout',password:t})}).catch(function(){});}catch(x){}}resetLogin();sessionStorage.removeItem('rva_ap');sessionStorage.removeItem('rva');ADATA=null;LOADN++;TDN++;jcReset();jcShow(false);repDrop();TDO=null;tdBadge();['aList','kList','nList','rList','healthBar','pvOut','recalcMsg','tdList','tdSum','tdMsg'].forEach(function(k){var e=document.getElementById(k);if(e)e.innerHTML='';});CARDS={};PG={};WHY={};LASTRC={};LIM=null;PV=null;NX=null;document.getElementById('loginScreen').style.display='flex';document.getElementById('adminPanel').style.display='none';document.getElementById('passIn').value='';}
+function doLogout(){acFlush();var t=sessionStorage.getItem('rva_ap');if(t&&AAPI&&/^rvt_/.test(t)){try{fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_logout',password:t})}).catch(function(){});}catch(x){}}resetLogin();sessionStorage.removeItem('rva_ap');sessionStorage.removeItem('rva');ADATA=null;LOADN++;TDN++;jcReset();jcShow(false);repDrop();TDO=null;tdBadge();['aList','kList','nList','rList','healthBar','pvOut','recalcMsg','r22','tdList','tdSum','tdMsg'].forEach(function(k){var e=document.getElementById(k);if(e)e.innerHTML='';});CARDS={};PG={};WHY={};LASTRC={};LIM=null;PV=null;NX=null;document.getElementById('loginScreen').style.display='flex';document.getElementById('adminPanel').style.display='none';document.getElementById('passIn').value='';}
 
 window.addEventListener('DOMContentLoaded',function(){
   sessionStorage.removeItem('rva');
@@ -486,13 +492,15 @@ function toggleLockdown(H,btn){var on=!H.lockdown;if(on&&!confirm('Pause sign-up
     else aMsg(r&&r.error==='Unknown action'?'The lockdown needs server v61. Paste the latest script and deploy.':(r&&r.error)||'Could not change the lockdown.');
   }).catch(function(){btn.disabled=false;aMsg('Connection problem. Please try again.');});}
 function useData(r){useAssets(r);useRest(r);if(r.health)useHealth(r.health);}
+function asked22(a){if(a){a.due=stillAsked(a.due);a.requested=stillAsked(a.requested);}return a;}   /* v87: an older server may still list the three documents nobody asks for */
 function useAssets(r){
+    (r.assessments||[]).forEach(asked22);
     var o=ADATA||{};['registrations','investors','interest','reminders','photoEmails','health'].forEach(function(k){if(r[k]===undefined)r[k]=o[k];});r.photos=o.photos||r.photos||{};
     ADATA=r;aMsg(r.paused?'The lists are hidden while the website is paused, so nothing is read from moved columns. Put the Sheet columns back, run checkSheets in Apps Script, then press Refresh.':'');document.getElementById('aTools').style.display='flex';
     var rb=document.getElementById('recalcAllBtn');if(rb)rb.style.display=srvNum()>=75?'':'none';
     var sv=document.getElementById('srvVer');sv.textContent='Server '+(r.version||'older than v38: paste the latest script and deploy')+(r.weakPassword?' · Admin password is short: use 12 or more characters':'');sv.style.color=r.weakPassword?'#b45309':'#646c78';
     var f=document.getElementById('aFilter'),cur=f.value;f.innerHTML='<option value="">All statuses</option>'+r.statuses.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+esc(x)+'</option>';}).join('');
-    counts();renderA();tdBadge();if(r.paused&&r.health)showHealth(r.health);
+    counts();renderA();say22();tdBadge();if(r.paused&&r.health)showHealth(r.health);
     if(NX&&document.getElementById('vx').style.display==='block')nxRender();
     jcState();
 }
@@ -541,7 +549,7 @@ function swapA(a){
 function gotCard(r,id){
   var k=-1;if(r&&r.asset&&ADATA)(ADATA.assessments||[]).forEach(function(a,i){if(a.id===r.asset.id)k=i;});
   if(k<0){loadA(srvNum()>=78?'assets':undefined);return;}
-  var late=lateDocs();ADATA.assessments[k]=r.asset;counts();swapA(r.asset);
+  var late=lateDocs();ADATA.assessments[k]=asked22(r.asset);counts();swapA(r.asset);say22();
   if(late!==lateDocs()&&ADATA.health)useHealth(ADATA.health);
   if(SEEID===id){SEEID='';var w=document.getElementById('whyb_'+idk(id)),b=w&&w.closest?w.closest('.whyb'):null;if(b){var q=b.getBoundingClientRect();if(q.top<70||q.bottom>window.innerHeight)b.scrollIntoView({block:'center'});}}
 }
@@ -597,6 +605,13 @@ function renderR(){
       '<div style="font-size:12px;color:#566070;margin-top:3px;">'+bd(x.detail)+'</div>'+(x.sameMailbox&&x.sameMailbox.length?'<div style="font-size:12px;color:#b45309;margin-top:3px;">Same mailbox as '+x.sameMailbox.map(esc).join(', ')+'</div>':'')+nextStep(x)+'</div>'+
       '<div style="text-align:right;"><span style="background:'+(String(x.type).toLowerCase()==='investor'?'#e0f2fe;color:#075985':'#dcfce7;color:#166534')+';font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:capitalize;">'+esc(x.type)+'</span><div style="font-size:11px;color:#646c78;margin-top:6px;">'+esc(x.registered)+'</div></div></div>';}),true);
 }
+/* v87 (server v80): what must be signed or checked before any money moves. The words come from the server and only this
+   panel shows them: neither the developer nor an investor gets them. */
+function fundBox(a){var l=a&&Array.isArray(a.before)?a.before:[];return l.length?'<div class="bfund"><div class="bfh">Before funding</div><ul>'+l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><div class="bfn">Only you see this. It is never sent to the developer.</div></div>':'';}
+/* What the one-time update did (server v80): three days, or as long as an asset waits for a status that nobody set */
+function say22(){var b=document.getElementById('r22');if(!b)return;var r=ADATA&&ADATA.rare22,w=r?(r.wait||[]).map(getA).filter(function(a){return a&&a.status==='More information needed'&&!a.requested.length;}):[];
+  if(!r||(!w.length&&Date.now()-(Number(r.at)||0)>3*864e5)){b.style.display='none';b.innerHTML='';return;}
+  b.className='r22'+(w.length?' w':'');b.innerHTML=esc(r.text)+'.'+(w.length?'<br>Still at More information needed, only for a document that nobody asks for now: '+w.map(function(a){return '<b>'+bd(a.name)+'</b>';}).join(', ')+'. Set the status you want on the card.':'');b.style.display='block';}
 /* v75 (server v67): documents promised within 30 days or requested by you, with their due dates */
 function dueHtml(a){var d=a.due||[];if(!d.length)return '';var od=d.some(function(x){return x.overdue&&(x.mandatory||x.kind==='requested');});
   return '<div style="background:'+(od?'#fef2f2;border:1px solid #fca5a5;color:#991b1b':'#fffbeb;border:1px solid #fde68a;color:#92400e')+';border-radius:6px;padding:8px 12px;font-size:12px;margin-top:10px;line-height:1.6;"><b>Documents still owed</b><br>'+
@@ -626,6 +641,7 @@ function partsA(a,i){
       repBox(a),
       scoreNote(a),
       whyBox(a),
+      fundBox(a),
       (a.flags?'<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;font-size:12px;color:#991b1b;margin-top:12px;white-space:pre-line;">'+esc(a.flags)+'</div>':''),
       dueHtml(a),
       jacobCard(a.detail),
@@ -802,7 +818,7 @@ function nxRender(){
   }
   b.innerHTML=h;
 }
-function nxModes(){var out={};Object.keys(NX.modes||{}).forEach(function(k){if(!(NX.docs[k]||[]).length)out[k]={mode:'later'};});return out;}
+function nxModes(){var out={};Object.keys(NX.modes||{}).forEach(function(k){if(!isOldDoc(k)&&!(NX.docs[k]||[]).length)out[k]={mode:'later'};});return out;}
 function nxLater(k,on){if(on)NX.modes[k]={mode:'later'};else delete NX.modes[k];}
 function nxSet(k,v){if(k==='dev'&&NX.locked)return;NX[k]=v;if(k==='type'){NX.ans={a_country:'Egypt'};}nxRender();}
 function nxAns(k,v){NX.ans[k]=v;nxRender();}
@@ -869,7 +885,7 @@ function reqDocsBox(a){var i=esc(a.id),have={},req={},ev={};
     '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;margin-top:8px;">'+
     '<div style="font-size:12px;color:#566070;margin-bottom:8px;">Tick what is missing, then send one email to '+esc(a.email)+'. <a href="#" onclick="rqTick(\''+i+'\');return false;" style="color:#2C7C3B;font-weight:600;">Tick all not received</a></div>'+
     '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 14px;">'+
-    Object.keys(DOC_NAMES).map(function(k){
+    stillAsked(Object.keys(DOC_NAMES)).map(function(k){
       var tag=have[k]?'<span style="color:#166534;">received</span>':req[k]?'<span style="color:#b45309;">requested '+esc(req[k].on)+'</span>':ev[k]==='later'?'<span style="color:#92400e;">within 30 days</span>':ev[k]==='na'?'<span style="color:#991b1b;">not available</span>':'';
       return '<label style="font-size:12.5px;display:flex;gap:6px;align-items:flex-start;padding:3px 0;cursor:pointer;"><input type="checkbox" class="rq_'+i+'" value="'+k+'" data-have="'+(have[k]?1:0)+'" style="margin-top:2px;"><span>'+esc(DOC_NAMES[k])+(tag?' <span style="font-size:11px;">('+tag+')</span>':'')+'</span></label>';}).join('')+'</div>'+
     '<textarea id="rqn_'+i+'" rows="2" aria-label="Note to the developer" placeholder="Note to the developer (optional)" style="width:100%;margin-top:8px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;font-family:inherit;box-sizing:border-box;"></textarea>'+
@@ -1249,7 +1265,7 @@ function jcDesc(x){                                   /* the card in words, from
   if(x.a==='admin_doc_review'&&x.verdict==='ok'){var l=jcFiles(a,x.files||[]);if(!l.length)return null;o.t='Accept '+nW(l.length,'document')+' of '+n;o.lines=l.map(function(d){return esc(d.label)+' ('+bd(d.name)+')';});o.after='Accepting does not change the score: the points come from the answers.';return o;}
   if(x.a==='admin_doc_review'&&x.verdict==='no'){var d=jcFiles(a,[x.fileId])[0];if(!d)return null;o.t='Mark a document of '+n+' Not acceptable';o.lines=[esc(d.label)+' ('+bd(d.name)+')','The asset is scored again. A required document takes it to Tier D until a new file arrives.'];o.reason='Reason (seen only by Renewables Vault)';return o;}
   if(x.a==='admin_set_status'){if(ADATA.statuses.indexOf(x.status)<0)return null;o.t='Change the status of '+n+' to '+esc(x.status);o.lines=['Now: '+esc(a.status)+'.'];if(x.status==='More information needed')o.lines.push('The developer can then update his answers once.');o.note='Note to the developer (optional)';o.mail='Email '+a.email;return o;}
-  if(x.a==='admin_request_docs'){var s=(x.slots||[]).filter(function(k){return Object.prototype.hasOwnProperty.call(DOC_NAMES,k);});if(!s.length||s.length!==x.slots.length)return null;o.t='Ask the developer of '+n+' for '+nW(s.length,'document');o.lines=s.map(function(k){return esc(DOC_NAMES[k]);});o.after='One email goes to '+mail(a.email)+' and the status changes to More information needed.';o.note='Note to the developer (optional)';return o;}
+  if(x.a==='admin_request_docs'){var s=stillAsked(x.slots).filter(function(k){return Object.prototype.hasOwnProperty.call(DOC_NAMES,k);});if(!s.length||s.length!==x.slots.length)return null;o.t='Ask the developer of '+n+' for '+nW(s.length,'document');o.lines=s.map(function(k){return esc(DOC_NAMES[k]);});o.after='One email goes to '+mail(a.email)+' and the status changes to More information needed.';o.note='Note to the developer (optional)';return o;}
   if(x.a==='admin_fix_answer'){var w=x.show||{};if(!w.q)return null;o.t=(x.undo?'Undo a correction of ':'Correct an answer of ')+n;var pd=x.fileId?jcFiles(a,[x.fileId])[0]:null;
     o.lines=[qCol(w.q),(x.undo?'The correction said: ':'Counted until now: ')+esc(w.was),(x.undo?'The developer\'s own answer counts again: ':'New answer: ')+'<b>'+esc(w.now)+'</b>'];if(!x.undo)o.lines.push('Proof: '+(pd?esc(pd.label)+' ('+bd(pd.name)+')':'')+(pd&&x.proof?', ':'')+(x.proof?esc(x.proof):''));o.after='The asset is scored again at once. The developer does not see this.';return o;}
   return null;}
@@ -1315,7 +1331,14 @@ function jcWhy(a){JC.on=a.id;var d=a.decides,n='<b>'+bd(a.name)+'</b>',bs=[],l;
   l=(d.lines||[]).map(function(x){return P(esc(x));}).join('');
   if((a.stops||[]).length){l+=P(a.stops.length>1?'The answers that hold it:':'The answer that holds it:')+LI(a.stops.map(function(s){return qCol(s.q)+'"'+esc(s.a)+'"';}));a.stops.slice(0,3).forEach(function(s){bs.push(bFix(a,s.k,jcPlain(s.q)));});}
   var c=(a.clash||[]).filter(function(x){return !(a.stops||[]).some(function(s){return s.k===x.k;});});if(c.length){l+=P('Please look at this too, because a document may say otherwise:')+LI(c.map(function(s){return qCol(s.q)+'"'+esc(s.a)+'", but '+esc(s.doc)+' is on this asset';}));bs.push(bFix(a,c[0].k,jcPlain(c[0].q)));}
+  if((a.before||[]).length)l+=P('Before funding:')+LI(a.before.map(esc));
   if(srvNum()>=77)bs.push(bCmd('What could raise '+jcPlain(a.name)+'?',function(){jcRaise(a);}));bs.push(bOpen(a));jcSay(P(n)+l,bs);}
+function jcNo80(){if(srvNum()>=80)return false;jcSay(P('The list of what must be signed before funding needs server v80. Paste the latest script in Apps Script and deploy it.'));return true;}
+function jcFund(a){JC.on=a.id;if(jcNo80())return;
+  jcSay((a.before||[]).length?P('Before any money goes to <b>'+bd(a.name)+'</b>:')+LI(a.before.map(esc))+P('This is only for you. The developer does not see it.'):P('The answers of <b>'+bd(a.name)+'</b> declare no guarantee, credit insurance or currency link, so nothing special is listed before funding.'),[bOpen(a)]);}
+function jcFundAll(){var A=((ADATA&&ADATA.assessments)||[]).filter(function(a){return (a.before||[]).length;});if(jcNo80())return;if(!A.length){jcSay(P('No asset has anything listed before funding.'));return;}
+  jcSay(A.slice(0,12).map(function(a){return P('<b>'+bd(a.name)+'</b>')+LI(a.before.map(esc));}).join('')+(A.length>12?P('The other '+(A.length-12)+' are on their cards.'):'')+P('This is only for you. The developers do not see it.'),A.slice(0,4).map(bOpen));}
+function jcOldDocs(o){return 'Renewables Vault no longer asks developers for '+o.map(function(k){return esc(DOC_NAMES[k]).toLowerCase();}).join(' or ')+'.';}
 function jcWhyAll(){var A=(ADATA&&ADATA.assessments)||[];if(!A.length){jcSay(P('There is no asset yet.'));return;}if(A.length===1){jcWhy(A[0]);return;}
   var s=A.slice().sort(function(x,y){return (y.tier==='D')-(x.tier==='D')||y.score-x.score;}).slice(0,12);
   jcSay(LI(s.map(function(a){return '<b>'+bd(a.name)+'</b>, '+esc(a.score)+' points, Tier '+esc(a.tier)+': '+(a.older||!a.decides?'older form, documents do not count':a.stops&&a.stops.length?'held by '+a.stops.map(function(x){return esc(x.q)+' "'+esc(x.a)+'"';}).join(' and '):a.decides.stop?'held by a required document':esc((a.decides.lines||[])[1]||''))+'.';}))+(A.length>12?P('The other '+(A.length-12)+' are in the list.'):''),s.slice(0,4).map(function(a){return bCmd('Why is '+jcPlain(a.name)+' at Tier '+a.tier+'?',function(){jcWhy(a);});}));}
@@ -1328,8 +1351,8 @@ function jcRaise(a){JC.on=a.id;if(a.older||!a.decides){jcWhy(a);return;}var w=jc
   }).catch(function(){w();jcSay(P('Could not reach the assessments service.'),null,{err:1});});}
 function jcAccept(a){JC.on=a.id;var l=leftDocs(a);if(!l.length){jcSay(P('Every document of <b>'+bd(a.name)+'</b> has been reviewed already.')+(a.decides&&a.decides.stop?P('Its tier is held by something else.'):''),a.decides&&a.decides.stop?[bCmd('Why is '+jcPlain(a.name)+' at Tier D?',function(){jcWhy(a);})]:null);return;}
   jcSay(P('I prepared it. Please look at the list before you confirm.'));jcOffer({a:'admin_doc_review',id:a.id,verdict:'ok',files:l.map(function(x){return x.fid;})});}
-function jcAskDocs(a,sl){JC.on=a.id;var have={};(a.docs||[]).forEach(function(x){var k=slotOfLabel(x.label),r=revOf(a,x);if(k&&!(r&&r.s==='no'))have[k]=1;});sl=(sl||[]).filter(function(k,i){return sl.indexOf(k)===i;});
-  if(!sl.length)sl=(a.due||[]).map(function(d){return d.k;});if(!sl.length)sl=((a.detail&&a.detail.evidence)||[]).filter(function(e){return e.tier!=='opt'&&!have[e.k];}).map(function(e){return e.k;});
+function jcAskDocs(a,sl){JC.on=a.id;var have={};(a.docs||[]).forEach(function(x){var k=slotOfLabel(x.label),r=revOf(a,x);if(k&&!(r&&r.s==='no'))have[k]=1;});sl=stillAsked(sl).filter(function(k,i,l){return l.indexOf(k)===i;});
+  if(!sl.length)sl=(a.due||[]).map(function(d){return d.k;});if(!sl.length)sl=stillAsked((a.detail&&a.detail.evidence)||[]).filter(function(e){return e.tier!=='opt'&&!have[e.k];}).map(function(e){return e.k;});
   if(!sl.length){jcSay(P('No document is missing on <b>'+bd(a.name)+'</b>. To ask for another one, open its card and use Request missing documents.'),[bOpen(a)]);return;}
   jcSay(P('I prepared the request.'));jcOffer({a:'admin_request_docs',id:a.id,slots:sl,note:''});}
 function jcOverdue(only){var A=(only?[only]:(ADATA&&ADATA.assessments)||[]).filter(function(a){return (a.due||[]).length;});if(!A.length){jcSay(P(only?'Nothing is owed on <b>'+bd(only.name)+'</b>.':'No document is owed on any asset.'));return;}
@@ -1341,7 +1364,7 @@ function jcPerson(v){showTab('kyc');jq('kSearch').value=v.email;jq('kFilter').va
 function jcReport(a){JC.on=a.id;if(srvNum()<79){jcSay(P('The investor report needs server v79. Paste the latest script in Apps Script and deploy it.'));return;}
   jcSay(P('I am writing the RARE Investment Report of <b>'+bd(a.name)+'</b>. It opens on its card as a draft, with a list of what to check before it goes to anyone. I send nothing.'));
   jcCard(a.id,function(){repMake(a.id,jq('rpg_'+idk(a.id)));});}
-function jcHelp(miss){var A=(ADATA&&ADATA.assessments)||[],n=A.length?jcPlain(A[0].name):'(asset)';jcSay((miss?P('I did not understand this one.'):'')+P(jcOn()?'Write to me as you would to a colleague, in English or Arabic. For example:':'I know these without the free conversation:')+LI(['What needs me today?','Why is '+n+' at its tier?','What could raise '+n+'?','Accept all documents of '+n,'Recalculate '+n,'Make the investor report of '+n,'Ask '+n+' for the insurance certificate','Set '+n+' to Under review','Approve the investor (name)','Which documents are overdue?'].map(function(x){return esc(x);}))+
+function jcHelp(miss){var A=(ADATA&&ADATA.assessments)||[],n=A.length?jcPlain(A[0].name):'(asset)';jcSay((miss?P('I did not understand this one.'):'')+P(jcOn()?'Write to me as you would to a colleague, in English or Arabic. For example:':'I know these without the free conversation:')+LI(['What needs me today?','Why is '+n+' at its tier?','What could raise '+n+'?','Accept all documents of '+n,'Recalculate '+n,'Make the investor report of '+n,'Ask '+n+' for the insurance certificate','Set '+n+' to Under review','Approve the investor (name)','Which documents are overdue?'].concat(srvNum()>=80?['What must be signed before funding?']:[]).map(function(x){return esc(x);}))+
   (jcOn()?'':P(srvNum()<78?'Free conversation needs server v78 and an Anthropic key.':'For free conversation, add your Anthropic key in Apps Script: Project Settings, Script Properties, RV_ANTHROPIC_KEY. Then run testJacob and press Refresh here.')));}
 /* ---- simple commands ---- */
 var JCW='solar wind biofuel biodiesel biogas biomass waste recycling plant plants facility factory project projects station farm park power energy green renewable egypt cairo alexandria company group holding international trading industries industrial services solutions systems development capital investment fund partners bank document documents tier score rate status under review accept approve request recalculate open show what which with from this that the and for all needs today please insurance certificate contract payment payments legal opinion financial statements report more information needed'.split(' ');
@@ -1361,13 +1384,15 @@ function jcLocal(q){                                  /* true when the command w
   if(has(/^ (yes|yes please|ok|okay|do it|go|go ahead|confirm)[ .!]*$/)){var g=[].slice.call(document.querySelectorAll('#jcLog .jcg .jcgo')).pop();if(g){jcSay(P('Please press Do it on the card: only you can confirm it.'));g.focus();}else jcSay(P('Nothing is waiting for you to confirm. Tell me what you need.'));return true;}
   if(has(/\b(investor|investment|rare|due diligence)\b.{0,20}\b(report|paper|memo)\b/)||has(/\b(make|write|create|prepare|do|generate|need|want)\b.{0,30}\breport\b/)||has(/^ report\b/)||/(\u062a\u0642\u0631\u064a\u0631|\u0631\u064a\u0628\u0648\u0631\u062a)/.test(t)){jcPick(q,jcReport,'the investor report');return true;}
   if(srvNum()>=79&&!named&&(has(/\b(to ?do (list|tab)|checklist|still open|what is left|open points|open items)\b/)||/(\u0627\u0644\u0645\u0637\u0644\u0648\u0628|\u0646\u0627\u0642\u0635)/.test(t))){jcTab('todo');jcSay(P('Here is everything that is still open. What I can check by myself is ticked already.'));return true;}
+  if(has(/\b(before|until) (the |any |we |i )?(fund|funding|financing|money|pay|paying|payment|close|closing)\b/)||has(/\bconditions?\b/)||has(/\b(must|has to|have to|needs? to) be signed\b/)||/(\u0642\u0628\u0644 (\u0627\u0644)?(\u062a\u0645\u0648\u064a\u0644|\u062f\u0641\u0639|\u0635\u0631\u0641)|\u0634\u0631\u0648\u0637)/.test(t)){if(!named&&((ADATA.assessments||[]).length>1)&&!(has(/\b(it|this|that)\b/)&&JC.on))jcFundAll();else jcPick(q,jcFund,'what must be signed before funding');return true;}
   if(has(/ (publish|unpublish|delete|erase|remove) /)){jcSay(P('This one I leave to you, on the card itself: publishing, deleting and removing are not possible from the chat.'),named?jcFind(q,A,['name','company','developer']).slice(0,4).map(function(a){return bOpen(a);}):null);return true;}
   if(has(/\b(recalculate|re-?scor(e|ing)|recompute)\b/)){if(has(/\b(all|every|everything|each|scores|rates|assets|projects)\b/)&&!named){jcSay(P('I prepared it.'));jcOffer({a:'admin_rescore',all:true});}else jcPick(q,function(a){JC.on=a.id;if(a.older){jcWhy(a);return;}jcSay(P('I prepared it.'));jcOffer({a:'admin_rescore',id:a.id});},'recalculate');return true;}
   if(has(/\b(raise|improve|increase|lift|upgrade|better)\b/)||has(/\bget (it )?to tier\b/)||has(/\bchange (the |its |his )?(rate|score|tier)\b/)){jcPick(q,jcRaise,'what could raise its score');return true;}
   if(has(/\b(why|what holds|what decides|explain|reason)\b/)||has(/still the same|unchanged|n't change|not changed?\b|nothing changed|same (rate|score|tier)/)){if(!named&&(has(/\b(each|all|every|assets|rates|tiers|still|nothing|same)\b/)))jcWhyAll();else jcPick(q,jcWhy,'why it has its tier');return true;}
   if(has(/\b(accept|approve)\b/)&&has(/\b(docs?|documents?|files?|papers?|data|everything)\b/)){jcPick(q,jcAccept,'accept its documents');return true;}
   var sl=[];JCD.forEach(function(d){if(d[1].test(t))sl.push(d[0]);});if(sl.indexOf('d_ce')>=0&&/credit insurance/.test(t))sl=sl.filter(function(k){return k!=='d_ins';});if(sl.indexOf('d_offfin')>=0)sl=sl.filter(function(k){return k!=='d_fs';});
-  if(has(/\b(request|ask|send me|chase|remind)\b/)&&(sl.length||has(/\b(missing|overdue|owed|documents?|docs?)\b/))){jcPick(q,function(a){jcAskDocs(a,sl);},'request documents');return true;}
+  if(has(/\b(request|ask|send me|chase|remind)\b/)&&(sl.length||has(/\b(missing|overdue|owed|documents?|docs?)\b/))){var od=sl.filter(isOldDoc);sl=stillAsked(sl);if(od.length){jcSay(P(jcOldDocs(od)+' What must be signed or checked instead is under Before funding.'),sl.length?null:[bCmd('What must be signed before funding?',jcFundAll)]);if(!sl.length)return true;}
+    jcPick(q,function(a){jcAskDocs(a,sl);},'request documents');return true;}
   var st=(ADATA.statuses||[]).filter(function(s){return t.indexOf(' '+s.toLowerCase()+' ')>=0||t.indexOf(s.toLowerCase()+'.')>=0;})[0],V=(ADATA.investors||[]),iv=jcFind(q,V,['name','org','email']);
   if(iv.length&&!named){var to=has(/\b(approve|accept)\b/)?'Approved':has(/\b(decline|reject|refuse|not approved)\b/)?'Not approved':has(/\bmore information\b/)?'More information needed':has(/\bunder review\b/)?'Under review':'';
     if(iv.length>1){jcSay(P('Which investor?'),iv.slice(0,8).map(function(v){return bCmd(jcPlain(v.name),function(){if(to)jcOffer({a:'admin_set_investor',email:v.email,status:to,note:'',notify:true});else jcPerson(v);});}));return true;}

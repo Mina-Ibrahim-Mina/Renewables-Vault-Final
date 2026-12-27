@@ -301,7 +301,7 @@ body.rv-menu-open .rv-burger span:nth-child(3){transform:translateY(-7px) rotate
       <p style="font-size:14px;color:#566070;margin:0 0 18px;">We currently finance operating assets in Egypt in these three sectors.</p>
       <div class="prep"><b><i class="fa-solid fa-paperclip"></i> Before you start, have these documents ready to upload</b> (PDF, Word, Excel or clear photos, up to 10 MB each):
         <ul><li>Commercial register extract</li><li>Signed contract with your buyer</li><li>12 to 24 months of bank statements showing the buyer&#8217;s payments</li><li>Commissioning certificate</li></ul>
-        <div style="margin-top:8px;">If you have them, also: the buyer&#8217;s financial statements, a production report, your insurance certificate, your company&#8217;s financial statements, management CVs and tax clearance, a legal opinion or title document, and a valuation report. If a document is not ready yet, you can send it within 30 days from your dashboard.</div>
+        <div style="margin-top:8px;">If you have them, also: a production report, your insurance certificate, your company&#8217;s financial statements, management CVs and tax clearance, a legal opinion or title document, and a valuation report. If a document is not ready yet, you can send it within 30 days from your dashboard.</div>
         <div style="margin-top:8px;">The profile has 7 short steps and takes about 20 minutes. You can save and continue later at any time.</div></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" id="typeCards"></div>
     </div>
@@ -387,7 +387,7 @@ body.rv-menu-open .rv-burger span:nth-child(3){transform:translateY(-7px) rotate
 
 <script src="rv-config.js?v=65"></script>
 <script src="rv-auth.js?v=73"></script>
-<script src="rv-assets.js?v=71"></script>
+<script src="rv-assets.js?v=87"></script>
 <script>
 var API=(typeof RV_API==='string'&&/^https:\/\//.test(RV_API))?RV_API:'';
 var RVAuth={
@@ -598,7 +598,7 @@ function loadAssetDocs(){
     if(r&&r.error==='auth'){authEnded();return;}
     if(!r||!r.ok||!r.assets)return;
     var L=lsGet(kA(),[]),ids={},added=false;L.forEach(function(a){ids[a.id]=1;});
-    r.assets.forEach(function(a){ADOCS[a.id]=a;
+    r.assets.forEach(function(a){ADOCS[a.id]=a;a.missing=stillAsked(a.missing);a.requested=stillAsked(a.requested);a.due=stillAsked(a.due);
       if(!ids[a.id]){L.push({id:a.id,type:a.type,name:a.name,location:a.location,submitted:a.submitted,status:a.status,note:a.note,synced:true});added=true;}});
     if(added)lsSet(kA(),L);
     if(document.getElementById('vMain').classList.contains('on')){if(added)goMain();else renderAssets(L);}
@@ -627,7 +627,7 @@ function renderLate(){
       (busy?'<div class="dbusy"><i class="fa-solid fa-spinner fa-spin"></i> Uploading '+esc(busy)+'...</div>':'')+
       '<label class="dpick'+(busy?' dis':'')+'"><input type="file" multiple accept="'+DOC_ACCEPT+'" onchange="pickLate(\''+d.k+'\',this)"'+(busy?' disabled':'')+'><i class="fa-solid fa-upload"></i> '+(f.length?'Add another file':'Upload file')+'</label>'+
       (DERR[d.k]?'<div class="derr">'+esc(DERR[d.k])+'</div>':'')+'</div>';
-  }).join('')+'<div class="dnote">PDF, Word, Excel or clear photos, up to 10 MB each.</div>';
+  }).join('')+Object.keys(OLD_DOCS).map(function(k){return oldFiles(k,LD.docs.filter(function(x){return x.slot===k;}),false);}).join('')+'<div class="dnote">PDF, Word, Excel or clear photos, up to 10 MB each.</div>';
 }
 function pickLate(k,inp){
   var files=Array.prototype.slice.call(inp.files||[]).slice(0,DOC_PER_SLOT);inp.value='';if(!files.length)return;DERR[k]='';
@@ -702,7 +702,7 @@ function renderStep(){
   document.getElementById('fErr').style.display='none';
   document.getElementById('qBox').innerHTML=s.qs.map(function(q){
     var lab='<label class="qlab"'+(q.t==='radio'?' id="lb_'+q.k+'"':' for="'+q.k+'"')+'>'+esc(q.q)+(q.req&&q.t!=='check'?' <span style="color:#dc2626">*</span>':'')+'</label>'+(q.hint?'<div class="qhint">'+esc(q.hint)+'</div>':'');
-    var slot=q.doc?'<div id="slot_'+q.doc+'"></div>':'',h;
+    var slot=(q.doc?'<div id="slot_'+q.doc+'"></div>':'')+'<div data-old="'+q.k+'"></div>',h;
     if(q.t==='text')h='<div class="qrow" id="row_'+q.k+'">'+lab+'<input class="field" id="'+q.k+'" type="text" maxlength="200" placeholder="'+esc(q.ph||'')+'" value="'+esc(a[q.k]||'')+'" oninput="clr(this);autosave()"></div>';
     else if(q.t==='num')h='<div class="qrow" id="row_'+q.k+'">'+lab+'<input class="field" id="'+q.k+'" type="text" inputmode="decimal" maxlength="60" placeholder="'+esc(q.ph||'')+'" value="'+esc(a[q.k]||'')+'" oninput="clr(this);amtNote(this);autosave()" aria-describedby="pv_'+q.k+'"><div class="amt" id="pv_'+q.k+'">'+esc(amountNote(a[q.k]))+'</div></div>';
     else if(q.t==='area')h='<div class="qrow" id="row_'+q.k+'">'+lab+'<textarea class="field" id="'+q.k+'" rows="3" maxlength="2000" placeholder="'+esc(q.ph||'')+'" oninput="clr(this);autosave()">'+esc(a[q.k]||'')+'</textarea></div>';
@@ -758,7 +758,10 @@ function renderDocs(){
     box.innerHTML=h;
   });
   document.querySelectorAll('#qBox [id^="slot_"]').forEach(function(b){if(!on[b.id.slice(5)])b.innerHTML='';});
-}
+  document.querySelectorAll('#qBox [data-old]').forEach(function(b){b.innerHTML=Object.keys(OLD_DOCS).filter(function(k){return OLD_DOCS[k]===b.getAttribute('data-old');}).map(function(k){return oldFiles(k,DRAFT.docs[k],!DRAFT.edit);}).join('');});}
+/* v87: a file sent earlier for a document we no longer ask for: shown as received, without an upload button */
+function oldFiles(k,f,mayRemove){return f&&f.length?'<div class="qrow docrow"><div class="dtop"><i class="fa-solid fa-paperclip"></i><span class="dlab">'+esc(DOC_NAMES[k])+'</span></div><div class="dhint">You already sent this one and it stays with your asset. Nothing more is needed here.</div>'+
+  f.map(function(x){return '<div class="dfile"><span class="dname"><i class="fa-solid fa-circle-check" style="color:#16a34a;"></i><span class="t">'+esc(x.name)+'</span></span>'+(mayRemove&&x.id&&!x.received?'<button type="button" class="dx" onclick="removeDoc(\''+k+'\','+jsa(x.id)+')">Remove</button>':'<span class="dsz">Received</span>')+'</div>';}).join('')+'</div>':'';}
 function setDocMode(k,mode){DRAFT.modes=DRAFT.modes||{};var m=DRAFT.modes[k]||{};m.mode=mode;DRAFT.modes[k]=m;lsSet(kD(),DRAFT);
   var r=document.getElementById('row_'+k);if(r)r.classList.remove('bad');renderDocs();clearDocErr();}
 function setDocWhy(k){var m=dmode(k);m.reason=(document.getElementById('dr_'+k)||{}).value||'';m.note=(document.getElementById('dn_'+k)||{}).value||'';DRAFT.modes[k]=m;lsSet(kD(),DRAFT);
@@ -808,7 +811,8 @@ function dropDraftDocs(d){
   if(ids.length)RV.userKey(U).then(function(key){ids.forEach(function(id){post({action:'delete_doc',email:U.email,key:key,fileId:id}).catch(function(){});});});
 }
 function allDocs(){var out=[];if(DRAFT&&DRAFT.docs)Object.keys(DRAFT.docs).forEach(function(k){(DRAFT.docs[k]||[]).forEach(function(x){out.push({slot:k,id:x.id,name:x.name});});});return out;}
-function draftModes(){var out={};Object.keys(DRAFT.modes||{}).forEach(function(k){var m=DRAFT.modes[k];if(m&&(m.mode==='later'||m.mode==='na')&&!((DRAFT.docs||{})[k]||[]).length)out[k]={mode:m.mode,reason:m.reason||'',note:m.note||''};});return out;}
+function draftModes(){var out={};if(!((DRAFT.docs||{}).d_offfin||[]).length)out.d_offfin={mode:'na',reason:NA_REASONS[3],note:''};   /* only servers before v80 still expect a word about this one; newer ones drop it */
+  Object.keys(DRAFT.modes||{}).forEach(function(k){var m=DRAFT.modes[k];if(m&&!isOldDoc(k)&&(m.mode==='later'||m.mode==='na')&&!((DRAFT.docs||{})[k]||[]).length)out[k]={mode:m.mode,reason:m.reason||'',note:m.note||''};});return out;}
 function collect(){
   if(!DRAFT)return;var s=steps(DRAFT.type)[S];
   s.qs.forEach(function(q){

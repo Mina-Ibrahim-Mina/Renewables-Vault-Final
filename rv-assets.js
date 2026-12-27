@@ -20,7 +20,6 @@ var CAPACITY={
 var DOCS={
   d_cr:{l:'Commercial register extract',h:'Confirms the legal entity, ownership and registration date.',tier:'mand'},
   d_contract:{l:'Signed contract with the buyer',h:'All pages, including the signature page. Our team checks the contract type, term and pricing.',tier:'mand',when:function(a){return a.rq1!=='none';}},
-  d_offfin:{l:'Buyer’s financial statements or credit rating',h:'The buyer’s latest audited financial statements or a credit rating certificate. For multinationals, the public annual report is fine.',tier:'expl'},
   d_payments:{l:'Bank statements showing the buyer’s payments',h:'12 to 24 months of bank statements showing payments received from the buyer, or a certified payment register.',tier:'mand',when:function(a){return a.history!=='lt6';}},
   d_cod:{l:'Commissioning certificate',h:'Commercial operation date certificate, commissioning report or grid connection certificate confirming the asset is operating.',tier:'mand',when:function(a){return a.ap1!=='pre';}},
   d_scada:{l:'Production report for the last 12 months',h:'A monitoring (SCADA) export or production report showing monthly output and availability. PDF, Excel or CSV.',tier:'expl'},
@@ -28,9 +27,7 @@ var DOCS={
   d_fs:{l:'Company financial statements (last 2 years)',h:'Audited income statement, balance sheet and cash flow. If they are not audited, the last 12 months of management accounts signed by your finance lead.',tier:'expl'},
   d_mgmt:{l:'Management CVs, tax clearance and legal declaration',h:'CVs of your CEO, finance lead and technical lead in one file, your current tax clearance certificate, and a litigation search or a signed declaration that there is no material legal action.',tier:'expl'},
   d_legal:{l:'Legal opinion or title document',h:'A legal opinion from licensed local counsel confirming the revenue can be assigned, or a title search or ownership certificate showing clear title to the asset and the right to assign its revenue.',tier:'expl'},
-  d_val:{l:'Asset valuation report',h:'An independent valuation or bank appraisal of the asset, dated within the last 24 months and issued by a certified valuer.',tier:'expl'},
-  d_fx:{l:'Currency indexation clause',h:'If your revenue is indexed to US dollars or euros: the contract clause or agreement showing the reference rate (for example the Central Bank of Egypt rate) and how it is converted.',tier:'opt'},
-  d_ce:{l:'Guarantee or credit insurance policy',h:'A trade credit insurance schedule (Euler Hermes, Atradius, Coface or ATI), a bank guarantee letter, or a signed parent company guarantee.',tier:'opt'}
+  d_val:{l:'Asset valuation report',h:'An independent valuation or bank appraisal of the asset, dated within the last 24 months and issued by a certified valuer.',tier:'expl'}
 };
 var NA_REASONS=['The document does not exist','Confidential, we will share it under an NDA','Being prepared by a third party','Not applicable to this asset','Other'];
 function steps(type){return [
@@ -45,7 +42,7 @@ function steps(type){return [
   ]},
   {title:'Contracts & revenue',desc:'How the asset earns its revenue, and who pays it.',qs:[
     {k:'rq1',t:'radio',q:'What kind of contract covers the revenue?',req:1,doc:'d_contract',o:O([['lt_ig','Long-term power purchase or fuel supply contract with a government or investment-grade buyer (20 years or more)'],['mt_priv','Medium-term contract with an established private buyer (5 to 20 years, fixed price)'],['short','Short-term or rolling contracts (under 5 years)'],['none','No signed contract (spot or merchant sales)']])},
-    {k:'rq2',t:'radio',q:'Credit quality of the buyer',req:1,doc:'d_offfin',o:O([['ig','Multinational or rated company (investment grade)'],['local','Established local company with audited accounts and a clean payment record'],['sme','Small or private company with limited financial information'],['weak','Unrated, behind on payments, or not enough information']])},
+    {k:'rq2',t:'radio',q:'Credit quality of the buyer',req:1,o:O([['ig','Multinational or rated company (investment grade)'],['local','Established local company with audited accounts and a clean payment record'],['sme','Small or private company with limited financial information'],['weak','Unrated, behind on payments, or not enough information']])},
     {k:'currency',t:'radio',q:'Currency of the revenue',req:1,o:O([['usd','US dollars or euros'],['idx','Egyptian pounds indexed to the US dollar or euro'],['local','Local currency only']])},
     {k:'history',t:'radio',q:'Months of actual payment history',req:1,doc:'d_payments',o:O([['m24','More than 24 months, verifiable'],['m12','12 to 24 months'],['m6','6 to 12 months'],['lt6','Less than 6 months, or not yet operating']])},
     {k:'concentration',t:'radio',q:'Share of revenue from your largest buyer',req:1,o:O([['multi','Several buyers, none above 50%'],['p50','One main buyer, 50% to 80%'],['p80','One buyer above 80%, with strong credit'],['single','One buyer at 100%, small or weak credit']])}
@@ -72,7 +69,7 @@ function steps(type){return [
     {k:'govlaw',t:'radio',q:'Preferred way to resolve disputes',req:1,o:O([['intl','International arbitration (for example ADGM, LCIA, ICC or DIAC)'],['mixed','Local courts with an arbitration clause'],['local','Local courts only']])}
   ]},
   {title:'Market',desc:'Currency, regulatory and market exposure.',qs:[
-    {k:'mm1',t:'radio',q:'Currency exposure',req:1,doc:'d_fx',o:O([['indexed','Revenue in, or indexed to, US dollars or euros'],['partial','Local currency with partial protection'],['none','Local currency only, with no indexation or protection']])},
+    {k:'mm1',t:'radio',q:'Currency exposure',req:1,o:O([['indexed','Revenue in, or indexed to, US dollars or euros'],['partial','Local currency with partial protection'],['none','Local currency only, with no indexation or protection']])},
     {k:'reg',t:'radio',q:'Stability of the regulations for your sector',req:1,o:O([['stable','Stable: clear licensing and no retroactive changes'],['review','Some uncertainty, policy under review'],['risky','A history of retroactive changes']])},
     {k:'sector',t:'radio',q:'Your buyer’s sector',req:1,o:O([['low','Stable sectors such as pharmaceuticals, food or utilities'],['mid','Industrial sectors such as cement or manufacturing'],['high','Cyclical or commodity-linked sectors']])},
     {k:'political',t:'radio',q:'Country and political risk',req:1,o:O([['low','Low: stable government and strong rule of law'],['mid','Moderate: some instability, but manageable'],['high','High: conflict, sanctions or a history of expropriation']])},
@@ -81,7 +78,7 @@ function steps(type){return [
   {title:'Guarantees & recovery',desc:'Your payment track record and any extra protection you can offer.',qs:[
     {k:'dr1',t:'radio',q:'Your company’s payment track record',req:1,o:O([['low','Strong cash flow, no past defaults, low debt'],['mod','Adequate cash flow, some debt, clean record'],['elev','Thin cash flow, or a past restructuring'],['high','Past defaults, insolvency risk, or no data']])},
     {k:'asset_val',t:'num',q:'Estimated value of the asset (USD equivalent)',ph:'e.g. 2,000,000',hint:'The value in your valuation report, if you have one.',req:1},
-    {k:'enhancement',t:'radio',q:'Extra protection you can offer',req:1,doc:'d_ce',o:O([['bank','Bank guarantee or an active trade credit insurance policy'],['corp','Company or shareholder guarantee'],['disc','In discussion, not yet confirmed'],['none','None available']])},
+    {k:'enhancement',t:'radio',q:'Extra protection you can offer',req:1,o:O([['bank','Bank guarantee or an active trade credit insurance policy'],['corp','Company or shareholder guarantee'],['disc','In discussion, not yet confirmed'],['none','None available']])},
     {k:'tci',t:'radio',q:'Trade credit insurance',req:1,o:O([['active','Active policy (Euler Hermes, Atradius, Coface or ATI)'],['applying','Application in progress'],['none','None arranged']])},
     {k:'enforcement',t:'radio',q:'If a payment dispute had to be enforced, how long would it likely take?',req:1,o:O([['lt6','Under 6 months'],['m18','6 to 18 months'],['gt18','Over 18 months']])},
     {k:'q66',t:'area',q:'Anything else we should know? (optional)',ph:'e.g. expansion plans, key contracts, timing',req:0},
@@ -97,6 +94,11 @@ function docSlots(type,a,step){a=a||{};var out=[];
     out.push({k:k,l:d.l,h:d.h,tier:d.tier,req:d.tier==='mand'?1:0,after:q.k});});
   return out;}
 function allDocSlots(type,a){var out=[];for(var i=0;i<7;i++)out=out.concat(docSlots(type,a,i).map(function(d){d.step=i;return d;}));return out;}
+/* v87: three documents are not asked for any more. Each stands here with the question it used to follow: the questions
+   stay, a file already sent stays with its asset, and nobody is asked for a new one (not even when an older server says so). */
+var OLD_DOCS={d_offfin:'rq2',d_fx:'mm1',d_ce:'enhancement'};
+function isOldDoc(k){return Object.prototype.hasOwnProperty.call(OLD_DOCS,k);}
+function stillAsked(l){return (Array.isArray(l)?l:[]).filter(function(x){return !isOldDoc(x&&typeof x==='object'?x.k:x);});}
 /* For assets submitted before the current form: the usual documents */
 var CORE_DOCS=['d_cr','d_contract','d_payments','d_fs','d_lic'];
 var DOC_NAMES={d_photos:'Photos or company presentation',d_contract:'Signed main contract',d_payments:'Proof of buyer payments (last 12 months)',d_cr:'Commercial register and tax card',d_fs:'Audited financial statements',d_lic:'Licence and permits',d_loan:'Existing loan agreement or lender letter',d_val:'Valuation report',

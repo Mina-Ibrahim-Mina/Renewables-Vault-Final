@@ -370,7 +370,7 @@ body.rv-menu-open .rv-burger span:nth-child(3){transform:translateY(-7px) rotate
 
 <script src="rv-config.js?v=65"></script>
 <script src="rv-auth.js?v=73"></script>
-<script src="rv-assets.js?v=87"></script>
+<script src="rv-assets.js?v=90"></script>
 <script>
 var API=(typeof RV_API==='string'&&/^https:\/\//.test(RV_API))?RV_API:'';
 var RVAuth={
@@ -559,7 +559,7 @@ function docLine(a){var d=ADOCS[a.id];if(!d)return '';
     :'<div class="adoc okd"><i class="fa-solid fa-circle-check"></i> '+d.docs.length+' document'+(d.docs.length===1?'':'s')+' received</div>')+
     '<button class="btn-out adoc-btn" onclick="openDocs('+jsa(a.id)+')"><i class="fa-solid fa-upload"></i> '+(d.missing.length?'Upload documents':'Add more documents')+'</button>'+
     (d.known&&!d.published&&d.open!==false?' <button class="btn-out adoc-btn" onclick="editAsset('+jsa(a.id)+')"><i class="fa-solid fa-sliders"></i> Update information</button>'+
-        (d.open===true?'<div style="font-size:11.5px;color:#92400e;margin-top:6px;">Our team has asked for more information: you can update this asset until you send the changes.</div>':'')
+        (d.open===true?'<div style="font-size:11.5px;color:#92400e;margin-top:6px;">'+(d.again?'We now use a more complete form. Please complete it for this asset: what you already told us is filled in where the question is the same.':'Our team has asked for more information: you can update this asset until you send the changes.')+'</div>':'')
       :d.published?'<div style="font-size:11.5px;color:#646c78;margin-top:6px;">Published to investors: to change the information, please contact our team.</div>'
       :d.known?'<div style="font-size:11.5px;color:#646c78;margin-top:6px;"><i class="fa-solid fa-lock"></i> Locked while our team reviews it. If something needs to change, email contact@renewablesvault.com and we will open it for you.</div>':'');}
 
@@ -616,7 +616,7 @@ function pickLate(k,inp){
     UPL[k]=f.name;renderLate();
     var rd=new FileReader();
     rd.onload=function(){var data=String(rd.result||'').split(',')[1]||'';
-      RV.userKey(U).then(function(key){return post({action:'upload_doc',email:U.email,key:key,assetId:LD.id,slot:k,name:f.name,data:data});})
+      RV.userKey(U).then(function(key){return upSlot({action:'upload_doc',email:U.email,key:key,assetId:LD.id,slot:k,name:f.name,data:data});})
         .then(function(r){if(r&&r.ok&&r.file){LD.docs.push({slot:k,label:DOC_NAMES[k],name:r.file.name});LD.missing=LD.missing.filter(function(x){return x!==k;});LDNEW.push(r.file.name);}
           else DERR[k]=f.name+': '+upErr(r&&r.error,r&&r.reason);})
         .catch(function(){DERR[k]=f.name+': '+upErr('');}).then(next);};
@@ -742,6 +742,7 @@ function setDocMode(k,mode){DRAFT.modes=DRAFT.modes||{};var m=DRAFT.modes[k]||{}
 function setDocWhy(k){var m=dmode(k);m.reason=(document.getElementById('dr_'+k)||{}).value||'';m.note=(document.getElementById('dn_'+k)||{}).value||'';DRAFT.modes[k]=m;lsSet(kD(),DRAFT);
   if(m.reason){var r=document.getElementById('row_'+k);if(r)r.classList.remove('bad');clearDocErr();}}
 function clearDocErr(){var e=document.getElementById('fErr');if(e&&/document/.test(e.textContent)&&docSlots(DRAFT.type,DRAFT.ans,S).every(docOk))e.style.display='none';}
+function upSlot(p){return post(p).then(function(r){if(p.slot!=='d_title'||!r||r.ok||r.error!=='bad_request')return r;p.slot='d_legal';return post(p).then(function(z){if(z&&z.ok)z.as='d_legal';return z;});});}
 function upErr(e,why){return e==='too_big'?'This file is larger than 10 MB. Please upload a smaller copy.':
   e==='bad_type'&&why==='macros'?'This file contains macros or embedded objects, which we do not accept for safety. Please save it as PDF (or as a normal .xlsx or .docx without macros) and upload again.':
   e==='bad_type'&&why==='pdf_active'?'This PDF contains scripts or attached files, which we do not accept for safety. Please open it and print it to a new PDF, then upload that copy.':
@@ -765,9 +766,9 @@ function pickDocs(k,inp){
     var rd=new FileReader();
     rd.onload=function(){
       var data=String(rd.result||'').split(',')[1]||'';
-      RV.userKey(U).then(function(key){return post({action:'upload_doc',email:U.email,key:key,assetId:DRAFT.id,slot:k,name:f.name,data:data});})
+      RV.userKey(U).then(function(key){return upSlot({action:'upload_doc',email:U.email,key:key,assetId:DRAFT.id,slot:k,name:f.name,data:data});})
         .then(function(r){
-          if(r&&r.ok&&r.file){(DRAFT.docs[k]=DRAFT.docs[k]||[]).push(r.file);DRAFT.modes=DRAFT.modes||{};DRAFT.modes[k]={mode:'upload'};lsSet(kD(),DRAFT);
+          if(r&&r.ok&&r.file){var to=r.as||k;(DRAFT.docs[to]=DRAFT.docs[to]||[]).push(r.file);DRAFT.modes=DRAFT.modes||{};DRAFT.modes[k]={mode:'upload'};lsSet(kD(),DRAFT);
             var row=document.getElementById('row_'+k);if(row)row.classList.remove('bad');clearDocErr();}
           else DERR[k]=f.name+': '+upErr(r&&r.error,r&&r.reason);
         }).catch(function(){DERR[k]=f.name+': '+upErr('');}).then(next);

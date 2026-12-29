@@ -22,7 +22,8 @@ var DOCS={
   d_ins:{l:'Insurance certificate',h:'Your current all-risk policy certificate showing cover limits, expiry date and the insured party. Include business interruption cover if you have it.',tier:'expl'},
   d_fs:{l:'Company financial statements (last 2 years)',h:'Audited income statement, balance sheet and cash flow. If they are not audited, the last 12 months of management accounts signed by your finance lead.',tier:'expl'},
   d_mgmt:{l:'Management CVs, tax clearance and legal declaration',h:'CVs of your CEO, finance lead and technical lead in one file, your current tax clearance certificate, and a litigation search or a signed declaration that there is no material legal action.',tier:'expl'},
-  d_legal:{l:'Legal opinion or title document',h:'A legal opinion from licensed local counsel confirming the revenue can be assigned, or a title search or ownership certificate showing clear title to the asset and the right to assign its revenue.',tier:'expl'},
+  d_legal:{l:'Legal opinion',h:'A legal opinion from licensed local counsel confirming that the revenue can be assigned.',tier:'expl'},
+  d_title:{l:'Title document',h:'A title search or an ownership certificate showing clear title to the asset.',tier:'opt'},
   d_val:{l:'Asset valuation report',h:'An independent valuation or bank appraisal of the asset, dated within the last 24 months and issued by a certified valuer.',tier:'expl'}
 };
 var NA_REASONS=['The document does not exist','Confidential, we will share it under an NDA','Being prepared by a third party','Not applicable to this asset','Other'];
@@ -59,7 +60,7 @@ function steps(type){return [
   ]},
   {title:'Legal & security',desc:'How the financing would be secured.',qs:[
     {k:'le1',t:'radio',q:'Can the contract revenue be formally assigned to a Renewables Vault financing vehicle?',req:1,doc:'d_legal',o:O([['yes','Yes, confirmed by a legal opinion'],['likely','Likely: no legal opinion yet, but no known obstacles'],['blocked','Uncertain, or blocked by existing lenders or contract terms']])},
-    {k:'pledge',t:'radio',q:'Can a registered pledge over the asset be created?',req:1,o:O([['free','Yes, the asset is free of charges'],['partial','Partly: there is an existing charge, with value remaining'],['no','No, it is fully charged or legally blocked']])},
+    {k:'pledge',t:'radio',q:'Can a registered pledge over the asset be created?',req:1,doc:'d_title',o:O([['free','Yes, the asset is free of charges'],['partial','Partly: there is an existing charge, with value remaining'],['no','No, it is fully charged or legally blocked']])},
     {k:'escrow',t:'radio',q:'Would you open a controlled collection (escrow) account?',req:1,doc:'d_val',o:O([['yes','Yes, with no restrictions'],['bank','Yes, subject to bank confirmation'],['no','No, or restricted by existing arrangements']])},
     {k:'lender',t:'radio',q:'Bank loans on this asset',req:1,o:O([['none','No bank debt on this asset'],['likely','Yes, and the lender is likely to consent'],['refused','Yes, and the lender has not been approached or has refused']])},
     {k:'govlaw',t:'radio',q:'Preferred way to resolve disputes',req:1,o:O([['intl','International arbitration (for example ADGM, LCIA, ICC or DIAC)'],['mixed','Local courts with an arbitration clause'],['local','Local courts only']])}
@@ -97,7 +98,7 @@ function stillAsked(l){return (Array.isArray(l)?l:[]).filter(function(x){return 
 
 var CORE_DOCS=['d_cr','d_contract','d_payments','d_fs','d_lic'];
 var DOC_NAMES={d_photos:'Photos or company presentation',d_contract:'Signed main contract',d_payments:'Proof of buyer payments (last 12 months)',d_cr:'Commercial register and tax card',d_fs:'Audited financial statements',d_lic:'Licence and permits',d_loan:'Existing loan agreement or lender letter',d_val:'Valuation report',
-  d_offfin:'Buyer financial statements or credit rating',d_cod:'Commissioning certificate',d_scada:'Production report (12 months)',d_ins:'Insurance certificate',d_mgmt:'Management CVs, tax clearance and legal declaration',d_legal:'Legal opinion or title document',d_fx:'Currency indexation clause',d_ce:'Guarantee or credit insurance policy'};
+  d_offfin:'Buyer financial statements or credit rating',d_cod:'Commissioning certificate',d_scada:'Production report (12 months)',d_ins:'Insurance certificate',d_mgmt:'Management CVs, tax clearance and legal declaration',d_legal:'Legal opinion',d_title:'Title document',d_other:'Other document',d_fx:'Currency indexation clause',d_ce:'Guarantee or credit insurance policy'};
 
 function parseAmount(s){
   var t=String(s==null?'':s).slice(0,100).replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-0x0660);}).replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x06F0);}).replace(/\u066C/g,',').replace(/\u066B/g,'.').toLowerCase().replace(/ /g,' '),prev;

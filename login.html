@@ -25,7 +25,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;}
 body{font-family:'Inter',sans-serif;margin:0;padding:0;}
-/* NAV */
+
 .nav-wrap{position:fixed;top:0;width:100%;z-index:50;background:rgba(7,23,12,.93);
   backdrop-filter:blur(12px);border-bottom:1px solid rgba(74,222,128,0.12);}
 .nav-inner{max-width:1200px;margin:0 auto;padding:0 48px;height:68px;
@@ -39,13 +39,13 @@ body{font-family:'Inter',sans-serif;margin:0;padding:0;}
   border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;
   font-family:'Inter',sans-serif;transition:background .15s;}
 .btn-nav:hover{background:rgba(74,222,128,0.10);}
-/* FOOTER */
+
 .footer{background:#031107;border-top:1px solid rgba(74,222,128,0.08);padding:48px;}
 .footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;
   align-items:flex-start;flex-wrap:wrap;gap:24px;}
 .footer a{font-size:12px;color:#bccabb;text-decoration:none;margin-left:18px;}
 .footer a:hover{color:#4ADE80;}
-/* SECTIONS */
+
 .s-hero{background:linear-gradient(150deg,#07170c 0%,#1A472A 100%);color:#fff;
   position:relative;overflow:hidden;}
 .s-hero::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;
@@ -54,12 +54,12 @@ body{font-family:'Inter',sans-serif;margin:0;padding:0;}
 .s-card{background:#111d15;color:#d4e8d6;}
 .s-light{background:#f0f5f2;color:#1c2b1f;}
 .s-white{background:#ffffff;color:#1c2b1f;}
-/* CARDS */
+
 .card{background:#fff;border-radius:12px;border:1px solid #d1e8d8;padding:28px;}
 .card-dark{background:#162a1d;border:1px solid rgba(74,222,128,0.12);border-radius:10px;}
 .card-dark.lt{border-top:2px solid #4ADE80;}
 .card.lt{border-top:3px solid #2C7C3B;}
-/* BUTTONS */
+
 .btn-lime{background:#4ADE80;color:#0f1f14;font-weight:700;border-radius:6px;padding:12px 28px;
   border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;
   text-decoration:none;display:inline-block;transition:opacity .15s;}
@@ -75,7 +75,7 @@ body{font-family:'Inter',sans-serif;margin:0;padding:0;}
 .btn-green:hover{background:#2C7C3B;}
 .btn-red{background:#fff;color:#dc2626;border:1px solid #fca5a5;border-radius:6px;
   padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;}
-/* FORMS */
+
 .field{width:100%;background:#fff;border:1px solid #c8ddd0;border-radius:6px;
   padding:12px 14px;color:#1c2b1f;font-size:14px;outline:none;
   font-family:'Inter',sans-serif;transition:border .15s;}
@@ -89,7 +89,7 @@ body{font-family:'Inter',sans-serif;margin:0;padding:0;}
   color:#4ADE80;display:block;margin-bottom:6px;}
 .err{background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:12px;
   font-size:13px;color:#dc2626;display:none;margin-top:10px;}
-/* MISC */
+
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
   color:#4ADE80;display:block;margin-bottom:12px;}
 .eyebrow-g{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
@@ -105,7 +105,7 @@ body{font-family:'Inter',sans-serif;margin:0;padding:0;}
   padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;}
 .view{display:none;}
 .view.on{display:block;}
-/* ENERGY TILES */
+
 .etile{background:#162a1d;border:1px solid rgba(74,222,128,.12);border-radius:10px;
   padding:20px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;
   cursor:pointer;transition:all .15s;text-align:center;width:100%;border:none;}
@@ -114,24 +114,24 @@ body{font-family:'Inter',sans-serif;margin:0;padding:0;}
 .etile i{color:#bccabb;font-size:26px;}
 .etile.sel i{color:#4ADE80;}
 .etile span{font-size:12px;font-weight:600;color:#d4e8d6;}
-/* INVESTOR TILES */
+
 .inv-tile{background:#162a1d;border:1px solid rgba(74,222,128,.12);border-radius:10px;
   padding:20px;position:relative;overflow:hidden;text-align:center;}
 .inv-lock{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(15,31,20,.75);backdrop-filter:blur(4px);
   display:flex;align-items:center;justify-content:center;border-radius:10px;}
-/* SDG */
+
 .sdg{background:#fff;border-radius:10px;padding:24px;border-left:3px solid #2C7C3B;}
 .sdg-n{font-size:26px;font-weight:700;color:#1A472A;}
 .sdg-t{font-size:14px;font-weight:600;color:#1c2b1f;margin:4px 0 8px;}
 .sdg-d{font-size:13px;color:#566070;line-height:1.5;}
-/* ADMIN */
+
 .tbl-row{border-bottom:1px solid #f0f5f2;padding:16px 20px;}
 .tbl-row:hover{background:#f8faf8;}
 .tbl-row:last-child{border-bottom:none;}
 .stat{background:#fff;border-radius:10px;border:1px solid #d1e8d8;padding:20px;text-align:center;}
 .stat-n{font-size:32px;font-weight:700;color:#1A472A;line-height:1;}
 .stat-l{font-size:11px;color:#646c78;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;}
-/* STEP */
+
 .step-done{background:#dcfce7;color:#166534;width:30px;height:30px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:12px;}
 .step-next{background:#dbeafe;color:#1d4ed8;width:30px;height:30px;border-radius:50%;
@@ -144,7 +144,6 @@ body{font-family:'Inter',sans-serif;margin:0;padding:0;}
   .footer{padding:40px 20px;}
 }
 
-/* RV mobile fix v10 */
 @media(max-width:768px){
   html,body{overflow-x:hidden;}
   [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr) !important;}
@@ -157,7 +156,6 @@ body{font-family:'Inter',sans-serif;margin:0;padding:0;}
   .footer a{margin-left:0 !important;margin-right:14px;display:inline-block;margin-bottom:6px;}
 }
 
-/* RV mobile menu */
 .rv-burger{display:none;background:none;border:1px solid rgba(74,222,128,.35);border-radius:6px;width:38px;height:34px;padding:8px 9px;cursor:pointer;flex-direction:column;justify-content:space-between;flex-shrink:0;}
 .rv-burger span{display:block;height:2px;background:#4ADE80;border-radius:2px;transition:transform .2s,opacity .2s;}
 body.rv-menu-open .rv-burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
@@ -235,8 +233,7 @@ var RVAuth={
 <script src="rv-config.js?v=65"></script>
 <script src="rv-auth.js?v=72"></script>
 <script>
-/* v78: Logout from a page that cannot reach the server comes here: the pass is ended on the server too, so a copy taken
-   earlier stops working (with server v71) */
+
 (function(){if(!/[?&]logout=1(&|$)/.test(location.search))return;var u=RVAuth.get(),done=false,go=function(){if(done)return;done=true;location.replace('login.html');};
   RVAuth.forget(u);try{if(u&&u.k&&RV.api()&&window.fetch){setTimeout(go,1500);fetch(RV.api(),{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',email:u.email,key:u.k})}).then(go,go);return;}}catch(e){}go();})();
 document.getElementById('loginBtn').addEventListener('click',doLogin);
@@ -258,7 +255,7 @@ function doLogin(){
     else if(e==='locked')fail('Too many attempts. Use "Forgot password?" to sign in now, or try again later.');
     else if(e==='server_busy')fail(RV.busyMsg);
     else if(e==='bad_request')fail('Please check the email address and try again.');
-    else fail('We could not log you in just now. Please try again in a minute. If it keeps happening, email contact@renewablesvault.com.');   // not a wrong password: do not send people to reset it
+    else fail('We could not log you in just now. Please try again in a minute. If it keeps happening, email contact@renewablesvault.com.');
   }).catch(function(){fail('Could not connect. Please check your internet connection and try again.');});
 }
 </script></div>

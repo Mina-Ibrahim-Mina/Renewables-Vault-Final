@@ -225,9 +225,9 @@ var RVAuth={
     <div><label class="lbl" for="i_last">Last Name *</label><input class="field" id="i_last" type="text" placeholder="Last name" autocomplete="family-name"></div>
     <div style="grid-column:1/-1;"><label class="lbl" for="i_email">Email Address *</label><input class="field" id="i_email" type="email" placeholder="you@company.com" autocomplete="email"></div>
     <div style="grid-column:1/-1;"><label class="lbl" for="i_phone">Mobile or WhatsApp *</label><input class="field" id="i_phone" type="tel" placeholder="+20 10 1234 5678" autocomplete="tel"></div>
-    <div style="grid-column:1/-1;"><label class="lbl" for="i_pass">Password *</label><input class="field" id="i_pass" type="password" placeholder="Create a password (min 8 characters)" autocomplete="new-password"></div>
+    <div style="grid-column:1/-1;"><label class="lbl" for="i_pass">Password *</label><input class="field" id="i_pass" type="password" placeholder="At least 8 characters" autocomplete="new-password"></div>
     <div style="grid-column:1/-1;"><label class="lbl" for="i_li">LinkedIn Profile (optional)</label><input class="field" id="i_li" type="url" placeholder="linkedin.com/in/yourname" autocomplete="url"><div style="font-size:12px;color:#646c78;margin:6px 0 0;">Optional. It helps us approve your access faster.</div></div>
-    <div style="grid-column:1/-1;"><label class="lbl" for="i_org">Organisation</label><input class="field" id="i_org" type="text" placeholder="Company or fund name (leave blank if investing personally)" autocomplete="organization"></div>
+    <div style="grid-column:1/-1;"><label class="lbl" for="i_org">Organisation</label><input class="field" id="i_org" type="text" placeholder="Company or fund name" autocomplete="organization" aria-describedby="i_orgh"><div id="i_orgh" style="font-size:12px;color:#646c78;margin:6px 0 0;">Leave it empty if you invest in your own name.</div></div>
     <div style="grid-column:1/-1;"><label class="lbl" for="i_type">Investor Type *</label>
       <select class="field" id="i_type">
         <option value="" disabled selected>Select type</option>

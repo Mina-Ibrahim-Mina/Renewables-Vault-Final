@@ -68,7 +68,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 .tabs{display:inline-flex;background:#fff;border:1px solid #d1e8d8;border-radius:10px;padding:5px;margin-bottom:24px;}
 .tab{padding:10px 24px;border-radius:7px;font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;color:#566070;font-family:'Inter',sans-serif;}
 .tab.on{background:#1A472A;color:#fff;}
-/* v80: text members typed, characters people cannot see, and text aimed at AI assistants */
+
 .aiflag{display:inline-block;background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;border-radius:10px;font-size:10.5px;font-weight:700;padding:1px 7px;margin-left:6px;white-space:nowrap;vertical-align:middle;letter-spacing:0;text-transform:none;}
 .hidc{background:#fef3c7;color:#92400e;border-radius:4px;padding:0 4px;font-size:11px;font-weight:700;}
 .mlab{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#646c78;margin:10px 0 3px;}
@@ -111,7 +111,6 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
   padding:14px 20px;border-radius:8px;font-size:14px;font-weight:600;
   display:none;z-index:300;border-left:4px solid #4ADE80;box-shadow:0 4px 20px rgba(0,0,0,.2);}
 
-/* RV mobile fix v10 */
 @media(max-width:768px){
   html,body{overflow-x:hidden;}
   [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr) !important;}
@@ -125,7 +124,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 }
 .tdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;margin-left:4px;vertical-align:middle;}
 @media(max-width:768px){.tabs{flex-wrap:wrap;}}
-/* v81: document review and score history (server v74) */
+
 .dctl{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:8px;vertical-align:middle}
 .dchip{font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;background:#eef2f0;color:#4b5563}
 .dchip.ok{background:#dcfce7;color:#166534}.dchip.no{background:#fee2e2;color:#991b1b}
@@ -150,7 +149,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 .fixb .dbtn{margin:8px 6px 0 0;padding:5px 12px}.whyc .dbtn{margin-left:6px}
 @media(max-width:600px){.whyq{grid-template-columns:1fr auto}.whyq>div:first-child{grid-column:1/-1}}.fixe{color:#991b1b;font-weight:600}
 #recalcMsg{font-size:12.5px;line-height:1.6;background:#fff;border:1px solid #cfe0d4;border-left:4px solid #2C7C3B;border-radius:8px;padding:8px 12px;margin:0 0 14px;color:#374151}
-/* v85: Ask Jacob */
+
 #jcBtn{position:fixed;right:24px;bottom:24px;z-index:110;display:inline-flex;align-items:center;gap:10px;background:#1A472A;color:#fff;border:1px solid #4ADE80;border-radius:28px;padding:8px 18px 8px 8px;font:700 14px 'Inter',sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(15,31,20,.28)}
 #jcBtn:hover{background:#235c37}#jcBtn:focus-visible,#jcBox button:focus-visible,#jcBox textarea:focus-visible,#jcLog:focus-visible{outline:2px solid #2C7C3B;outline-offset:2px}#jcBtn[hidden]{display:none}
 .jcav{width:32px;height:32px;border-radius:50%;background:#4ADE80;color:#0f1f14;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
@@ -175,9 +174,9 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 .body{padding-bottom:110px}#toast{top:76px;bottom:auto}
 @media(max-width:600px){#jcBtn{right:14px;bottom:14px}#jcBox{left:0;right:0;top:0;bottom:0;width:auto;max-width:none;height:auto;max-height:none;border:0;border-radius:0}#jcIn{font-size:16px}.jca textarea{font-size:16px}#toast{left:14px;right:14px}}
 .dctl .dchip.wt{background:#fef3c7;color:#92400e}
-/* v85: on a phone the panel uses the whole width and the two buttons at the top fit */
+
 @media(max-width:600px){.topbar{padding:0 14px}.topbar .tbtn,.topbar .lbtn{padding:7px 10px;margin-left:6px;white-space:nowrap}.topbar>div:last-child{flex-shrink:0;white-space:nowrap}.body{padding:78px 14px 110px}.ainote{font-size:11.5px;padding:8px 11px}}
-/* v86: the investor report on a card, and the To do tab */
+
 .rpgo{background:#1A472A;color:#fff;border-color:#1A472A;margin-top:6px;padding:5px 10px;font-weight:600}
 .rpb{margin-top:14px;background:#fffdf7;border:1px solid #e6d9ae;border-left:4px solid #C9A84C;border-radius:8px;padding:12px 14px;font-size:13px;color:#374151;line-height:1.55}
 .rph{font-size:15px;font-weight:700;color:#1A472A;outline:none}.rps{font-size:12.5px;color:#4b5563}
@@ -197,10 +196,10 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 .tdw{margin:6px 0 0 30px}.tdi details,.tdi>.rpg{margin-left:30px}.tdi details{margin-top:6px}.tdi summary{color:#2C7C3B;font-weight:700;cursor:pointer}.tdi ol{margin:6px 0;padding-left:20px}
 .tdc{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0}.tdc code{background:#f1f5f2;border-radius:5px;padding:4px 8px;font-size:12px;overflow-wrap:anywhere;user-select:all}
 @media(max-width:600px){.tdw,.tdi details,.tdi>.rpg{margin-left:0}.rpx{flex-wrap:wrap}}
-/* v86: on a phone the row of buttons above the assets went out of the screen: Recalculate all and the server version could not be seen */
+
 #aTools{flex-wrap:wrap}select[id^="xs_"],#aTools input,#aTools select{max-width:100%;min-width:0}
 #aList a{overflow-wrap:anywhere}
-/* v87 (server v80) */
+
 .bfund{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #b45309;border-radius:6px;padding:9px 12px;font-size:12.5px;color:#7c3a06;line-height:1.6}
 .bfund ul{margin:2px 0 0;padding-left:18px}.bfh{font-size:12px;font-weight:700}.bfn{font-size:11.5px;color:#566070;margin-top:3px}
 .r22{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:8px 12px;font-size:12.5px;color:#065f46;margin-bottom:12px;line-height:1.6}
@@ -258,7 +257,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
     <div id="vd" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
         <h2 style="font-size:18px;font-weight:700;color:#1A472A;margin:0;">Registrations</h2>
-        <input id="rSearch" type="search" aria-label="Search" placeholder="Search name, email or reference" oninput="renderR()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;min-width:200px;flex:1;max-width:280px;">
+        <input id="rSearch" type="search" aria-label="Search" placeholder="Name, email, ref." oninput="renderR()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;min-width:200px;flex:1;max-width:280px;">
           <select id="rFilter" aria-label="Filter registrations" onchange="renderR()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;"><option value="">Developers and investors</option><option value="developer">Developers only</option><option value="investor">Investors only</option></select>
       </div>
       <div id="rList"></div>
@@ -268,7 +267,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
         <h2 style="font-size:18px;font-weight:700;color:#1A472A;margin:0;">Asset Assessments <span style="font-size:12px;color:#646c78;font-weight:600;">(RARE™, internal only)</span></h2>
         <div id="aTools" style="display:none;gap:8px;align-items:center;">
-          <input id="aSearch" type="search" aria-label="Search" placeholder="Search name, email or reference" oninput="renderA()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;min-width:200px;flex:1;max-width:280px;">
+          <input id="aSearch" type="search" aria-label="Search" placeholder="Name, email, ref." oninput="renderA()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;min-width:200px;flex:1;max-width:280px;">
           <select id="aFilter" aria-label="Filter by status" onchange="renderA()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;">
             <option value="">All statuses</option></select>
           <button class="tbtn" onclick="loadA()" style="background:#1A472A;color:#fff;"><i class="fa-solid fa-rotate"></i> Refresh</button>
@@ -285,7 +284,7 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
         <h2 style="font-size:18px;font-weight:700;color:#1A472A;margin:0;">Investors: access and KYC</h2>
         <div style="display:flex;gap:8px;align-items:center;">
-          <input id="kSearch" type="search" aria-label="Search" placeholder="Search name, email or reference" oninput="renderK()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;min-width:200px;flex:1;max-width:280px;">
+          <input id="kSearch" type="search" aria-label="Search" placeholder="Name, email, ref." oninput="renderK()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;min-width:200px;flex:1;max-width:280px;">
           <select id="kFilter" aria-label="Filter investors" onchange="renderK()" style="padding:7px 10px;border:1px solid #d1e8d8;border-radius:6px;font-size:13px;"><option value="">All statuses</option></select>
           <button class="tbtn" onclick="loadA()" style="background:#1A472A;color:#fff;"><i class="fa-solid fa-rotate"></i> Refresh</button>
         </div>
@@ -340,13 +339,9 @@ body{font-family:'Inter',sans-serif;margin:0;background:#f0f5f2;}
 <script src="rv-config.js?v=65"></script>
 <script src="rv-auth.js?v=73"></script>
 <script src="rv-assets.js?v=87"></script>
-<script>/* v74: this site has no service worker; one planted by someone else (after a break-in on GitHub) is removed */try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}</script><script>
+<script>try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});});}catch(e){}</script><script>
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-// v79: a name or company in Arabic next to another one swapped places on screen (the company showed first). Each value
-// a member typed is now shown in its own direction box, and text boxes follow the direction of what is typed.
-/* v80: text that members typed can speak to AI assistants: an AI browser or assistant reading this panel can take it as
-   instructions. Each such value is marked as written by the member (data-member), characters people cannot see are
-   shown (Unicode tag letters are spelled out), and text aimed at AI assistants gets a red mark. Same patterns as server v73. */
+
 var HIDC=/(?:[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u00AD\u034F\u115F\u1160\u17B4\u17B5\u180E\u200B\u202A-\u202E\u2060-\u2064\u2066-\u2069\u3164\uFEFF\uFFA0\uFFF9-\uFFFB\uFE00-\uFE0D]|[\uFE0E\uFE0F]{2,}|\uDB40[\uDC00-\uDC7F\uDD00-\uDDEF]|\uD834[\uDD73-\uDD7A])+/g;
 function tagTxt(r){var t='';for(var i=0;i+1<r.length;i++){if(r.charCodeAt(i)===0xDB40){var c=r.charCodeAt(i+1)-0xDC00;if(c>=32&&c<127)t+=String.fromCharCode(c);i++;}}return t;}
 function vis(s){s=String(s==null?'':s);var o='',l=0,m;HIDC.lastIndex=0;while((m=HIDC.exec(s))){o+=esc(s.slice(l,m.index));var t=tagTxt(m[0]);o+='<span class="hidc" title="Characters people cannot see">['+(t?'hidden text: '+esc(t):'hidden characters')+']</span>';l=m.index+m[0].length;}return o+esc(s.slice(l));}
@@ -366,14 +361,13 @@ function aiBadge(s){return aiLike(s)?' <span class="aiflag" title="This text spe
 function bd(s){return '<bdi class="mt" data-member="1">'+vis(s)+'</bdi>'+aiBadge(s);}
 function mark(el,text){var sm=el&&el.querySelector('summary');if(sm&&!sm.querySelector('.aiflag'))sm.insertAdjacentHTML('beforeend',aiBadge(text));}
 (function(){try{var fix=function(root){if(!root||!root.querySelectorAll)return;var l=root.querySelectorAll('textarea:not([dir]),input:not([dir])');for(var i=0;i<l.length;i++){var y=(l[i].getAttribute('type')||'text').toLowerCase();if(l[i].tagName==='TEXTAREA'||y==='text'||y==='search')l[i].setAttribute('dir','auto');}};var go=function(){fix(document);if(window.MutationObserver&&document.body)new MutationObserver(function(m){for(var i=0;i<m.length;i++)for(var j=0;j<m[i].addedNodes.length;j++){var n=m[i].addedNodes[j];if(n.nodeType===1)fix(/^(INPUT|TEXTAREA)$/.test(n.tagName)?n.parentNode:n);}}).observe(document.body,{childList:true,subtree:true});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();}catch(e){}})();
-/* A value placed inside an onclick: quoted for script first, then for the page, so no stored text can end the string and run */
+
 function jsa(s){return esc(JSON.stringify(String(s==null?'':s)));}
-/* Only https links are ever built from stored data */
-/* Why the server refused an upload, in words */
+
 function whyFile(r){var w=r&&r.reason;return w==='macros'?'it contains macros or embedded objects. Ask for a PDF or a normal .xlsx or .docx.':w==='pdf_active'?'this PDF contains scripts or attached files. Print it to a new PDF first.':w==='csv_formula'?'this CSV contains formulas. Save it as .xlsx or PDF.':w==='content'?'the file is not what its name says.':w==='links_out'?'it makes Office fetch something from outside or run a command when opened. Ask for a PDF.':w==='unreadable'?'the file could not be opened to check it. Ask for a fresh copy or a PDF.':w==='pdf_locked'?'this PDF is protected or packed so that it cannot be checked. Print it to a new PDF first.':'';}
 function safeUrl(u){u=String(u||'').trim();return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';}
-/* v74: document and folder links open only Google Drive (a document name could carry a link to any website before server v66) */
-function safeDoc(u){u=String(u||'').trim();return /^https:\/\/(drive\.google\.com\/(file\/d\/[A-Za-z0-9_-]+(\/[a-z]+)?|drive\/folders\/[A-Za-z0-9_-]+|open\?id=[A-Za-z0-9_-]+)|docs\.google\.com\/(document|spreadsheets|presentation)\/d\/[A-Za-z0-9_-]+(\/[a-z]+)?)(\?[A-Za-z0-9_=&.%-]*)?$/.test(u)?u:'';}   /* v75: Google's redirect (docs.google.com/url?q=) is not a document */
+
+function safeDoc(u){u=String(u||'').trim();return /^https:\/\/(drive\.google\.com\/(file\/d\/[A-Za-z0-9_-]+(\/[a-z]+)?|drive\/folders\/[A-Za-z0-9_-]+|open\?id=[A-Za-z0-9_-]+)|docs\.google\.com\/(document|spreadsheets|presentation)\/d\/[A-Za-z0-9_-]+(\/[a-z]+)?)(\?[A-Za-z0-9_=&.%-]*)?$/.test(u)?u:'';}
 
 document.getElementById('loginBtn').addEventListener('click',doLogin);
 document.getElementById('passIn').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
@@ -381,7 +375,6 @@ document.getElementById('codeIn').addEventListener('keydown',function(e){if(e.ke
 document.getElementById('logoutBtn').addEventListener('click',doLogout);
 document.getElementById('refreshBtn').addEventListener('click',function(){loadA();});
 
-/* Two step login: password, then the 6 digit code emailed to you. The browser keeps only a temporary session pass. */
 var PW='';
 function resetLogin(){PW='';var p=document.getElementById('passIn');p.style.display='';p.value='';document.getElementById('codeBox').style.display='none';document.getElementById('codeIn').value='';document.getElementById('loginBtn').textContent='Login';}
 function doLogin(){
@@ -416,59 +409,55 @@ function showTab(t){
   for(var k in map){if(!document.getElementById(map[k][0]))continue;document.getElementById(map[k][0]).style.display=k===t?'block':'none';document.getElementById(map[k][1]).className='tab'+(k===t?' on':'');}
 }
 
-/* ── ASSET ASSESSMENTS (RV Assessments service) ── */
 var AAPI=(typeof RV_API==='string'&&/^https:\/\//.test(RV_API))?RV_API:'',ADATA=null;
 function aMsg(m){var e=document.getElementById('aMsg');e.textContent=m;e.style.color=/^(Loading|Refreshing)/.test(m)?'#566070':'#dc2626';}
-/* v85 (server v78): a quicker panel. Each click used to make the server open every file of the asset, and then this page
-   asked for every list again. Now the assets come first and the other lists beside them; an action answers with the one
-   card it changed, and only the parts of that card that differ are drawn again, so what is open or typed stays. With an
-   older server everything still comes in one answer, as before. */
+
 var LOADN=0;
 function loadA(only){
   if(!AAPI){aMsg('The assessments service is not connected yet. Add its URL to rv-config.js (see the setup guide).');return;}
   var n=++LOADN,P={},tries=0,quick=Number(sessionStorage.getItem('rva_sv')||0)>=78,more=only!=='assets';aMsg(ADATA?'Refreshing...':'Loading the assets...');
   var again=function(){doLogout();var e=document.getElementById('loginErr');e.textContent='Please log in again.';e.style.display='block';};
   var ask=function(part){apost({action:'admin_list',password:adminPw(),lite:1,part:part}).then(function(r){
-      if(n!==LOADN||!adminPw())return;                      /* a newer load is under way, or you have logged out */
+      if(n!==LOADN||!adminPw())return;
       if(!r||!r.ok){var er=String(r&&r.error||'');
         if(er==='server_busy'&&!r.paused&&tries++<4){setTimeout(function(){if(n===LOADN)ask(part);},2500);return;}
         if(/log in again|Incorrect password|refresh the admin/i.test(er)){again();return;}
         if(part!=='health')aMsg((part==='rest'?'The investor and registration lists could not be loaded.':er==='server_busy'||!er?'The server is busy.':er)+' Click Refresh to try again.');return;}
       P[part]=r;
       if(part==='assets'){var v=/v(\d+)/.exec(String(r.version||''));sessionStorage.setItem('rva_sv',v?v[1]:'0');
-        if(r.part!=='assets'){useData(r);return;}            /* server v77 or older: everything came in this answer */
+        if(r.part!=='assets'){useData(r);return;}
         useAssets(r);if(!quick&&more){ask('rest');ask('health');}}
       if(ADATA&&P.assets){if(P.rest){useRest(P.rest);P.rest=null;}if(P.health){useHealth(P.health.health);P.health=null;}}
     }).catch(function(){if(n===LOADN&&part==='assets')aMsg('Could not reach the assessments service. Click Refresh to try again.');});};
   ask('assets');if(quick&&more){ask('rest');ask('health');}
 }
-/* Written answers load when you open them (they are most of the list's size) */
+
 document.addEventListener('toggle',function(e){var d=e.target;if(!d||!d.open||!d.getAttribute||!d.getAttribute('data-ans')||d.getAttribute('data-got'))return;
   var pre=d.querySelector('pre'),pw=sessionStorage.getItem('rva_ap')||'';d.setAttribute('data-got','1');
   fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_answers',password:pw,id:d.getAttribute('data-ans')})}).then(function(r){return r.json();}).then(function(r){
     if(r&&r.ok){if(r.answers){pre.innerHTML=vis(r.answers);mark(d,r.answers);}else pre.textContent='No answers saved.';}else{d.removeAttribute('data-got');pre.textContent='Could not load the answers. Close and open again to retry.';}
   }).catch(function(){d.removeAttribute('data-got');pre.textContent='Could not load the answers. Close and open again to retry.';});},true);
-/* Photos come in groups after the list (the server no longer sends them all at once) */
+
 function fillPhotos(){document.querySelectorAll('[data-ph]').forEach(function(d){var src=(ADATA&&ADATA.photos||{})[d.getAttribute('data-ph')];
   if(photoOk(src)){var im=document.createElement('img');im.src=src;im.alt='';im.style.cssText=d.style.cssText;im.style.objectFit='cover';im.style.border='1px solid #d1e8d8';im.style.background='#fff';d.replaceWith(im);}});}
 function loadPhotos(list){var pw=sessionStorage.getItem('rva_ap')||'';if(!list||!list.length||!AAPI)return;var chunk=list.slice(0,100),rest=list.slice(100);
   fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_photos',password:pw,emails:chunk})}).then(function(r){return r.json();}).then(function(r){
     if(r&&r.ok&&ADATA){for(var k in r.photos)ADATA.photos[k]=r.photos[k];fillPhotos();loadPhotos(rest);}}).catch(function(){});}
-/* Health line: schedules, backups, emails waiting and recent server errors (from server v53) */
+
 function showHealth(H){var hb=document.getElementById('healthBar');if(!hb)return;if(!H){hb.style.display='none';return;}
   var w=[],i=[];
   if(H.known){if(!H.reminders)w.push('The hourly job is not scheduled, so the website check, the storage alert, reminders and the email queue are not running properly. In Apps Script, run setupReminders once');if(!H.backups)w.push('The nightly backup is not scheduled. In Apps Script, run setupBackups once');}
   if(H.backupAgeHours<0)w.push('No backup has been made yet');else if(H.backupAgeHours>50)w.push('The last backup is '+Math.round(H.backupAgeHours/24)+' days old. In Apps Script, run setupBackups; if it shows an error, keep the message');
-  if(!H.brevo)w.push('No Brevo key saved, so emails go through Gmail (about 100 a day)');
-  if(H.brevoFailing)w.push('Brevo is refusing emails ('+String(H.brevoFailing).slice(0,60)+'), so they go through Gmail (about 100 a day). Check the Brevo key and plan, then run testEmail');
+  if(!H.brevo)w.push('No Brevo key saved, so emails go through Gmail, which sends far fewer a day');
+  if(H.brevoFailing)w.push('Brevo is refusing emails ('+String(H.brevoFailing).slice(0,60)+'), so they go through Gmail, which sends far fewer a day. Check the Brevo key and plan, then run testEmail');
   if(H.mailLost)w.push(H.mailLost+' email'+(H.mailLost>1?'s':'')+' could not be sent at all in the last 6 hours (sign-up codes or resets may be missing)');
   if(H.unsent&&H.unsent.old)w.push(H.unsent.old+' folder'+(H.unsent.old>1?'s':'')+' of documents from asset profiles never sent '+(H.unsent.old>1?'are':'is')+' older than '+H.unsent.keepDays+' days. To remove them, run cleanUnsentDocuments in Apps Script (they stay in the Drive bin for 30 days)');
   if(H.errors24h)w.push(H.errors24h+' server error'+(H.errors24h>1?'s':'')+' in the last 24 hours (see the Errors tab of the Sheet)');
   if(H.siteDown>=2)w.push('The website did not answer the last hourly checks. Open renewablesvault.com and check GitHub Pages and the domain');
   if(H.siteChecked&&Date.now()-H.siteChecked>3*3600000)w.push('The hourly website check has not run for over 3 hours. Run setupReminders in Apps Script');
-  if(H.brevoPaused>=1)w.push('Brevo was too slow or unreachable '+H.brevoPaused+(H.brevoPaused===1?' time':' times')+' in the last 6 hours, so emails went through Gmail for a few minutes (about 100 a day). Check status.brevo.com');
+  if(H.brevoPaused>=1)w.push('Brevo was too slow or unreachable '+H.brevoPaused+(H.brevoPaused===1?' time':' times')+' in the last 6 hours, so emails went through Gmail for a few minutes. Check status.brevo.com');
   if(H.permissions===false)w.push('Some Google permissions are missing, so uploads, emails or backups may fail. Open Apps Script, run setupDocuments and tick every box on the permission screen');
-  if(H.slow>=1)w.push(H.slow+(H.slow===1?' account':' accounts')+' in the last 6 hours asked for data more than 60 times a minute and were slowed down for a minute. This usually means a script is using the login of one member');
+  if(H.slow>=1)w.push(H.slow+(H.slow===1?' account':' accounts')+' in the last 6 hours asked for data far too often and were slowed down for a minute. This usually means a script is using the login of one member');
   if(H.busy>=20)w.push(H.busy+' requests in the last 6 hours had to wait too long and the visitor was asked to try again (the website does this automatically). If you see this often, the site has outgrown Google Apps Script');
   if(H.overdue)w.push(H.overdue+' asset'+(H.overdue>1?'s have':' has')+' required or requested documents overdue. See "Documents still owed" on the asset cards');
   if(H.ghFail&&(!H.ghOk||Date.now()-H.ghOk>48*3600000))w.push('The check of who uploads to GitHub has not worked for over 2 days ('+String(H.ghFail).slice(0,70)+'). The website files themselves are still checked every hour');
@@ -479,12 +468,12 @@ function showHealth(H){var hb=document.getElementById('healthBar');if(!hb)return
   if(H.sheetProblems&&H.sheetProblems.length)w.push((H.sheetPaused?'The website is paused (this panel works) because columns in the Sheet were changed by hand: ':'Column titles to check in the Sheet (the website works): ')+H.sheetProblems.slice(0,3).join('; ')+(H.sheetPaused?'. Undo the change (Edit, Undo, or File, Version history), then run checkSheets in Apps Script':'. Rename each title as shown, then run checkSheets in Apps Script'));
   if(H.missingTabs&&H.missingTabs.length)w.push('The website is paused (this panel works) because these tabs of the Sheet are missing or were renamed: '+H.missingTabs.join(', ')+'. Rename them back, or use Edit, Undo. If you deleted one on purpose, run acceptMissingTabs in Apps Script');
   if(H.mailBrake){var ms=String(H.mailStats||'').split('|');w.push('Many emails bounced today'+(ms.length>=3?' ('+ms[2]+' of '+ms[1]+' at '+ms[0]+')':'')+', and Brevo suspends senders whose emails bounce. Emails that anyone can trigger (sign-up codes, contact form) are slowed to a quarter until '+new Date(H.mailBrake).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'. If this looks like a bot, press the lockdown button below');}
-  if(H.storagePct>=75)w.push('Google storage is '+H.storagePct+'% full (Drive, Gmail and Photos share it). Uploads stop at 85% so your email keeps working. Empty the Drive bin, remove old files or add storage');
+  if(H.storagePct>=75)w.push('Google storage is '+H.storagePct+'% full (Drive, Gmail and Photos share it). Uploads stop before it is full, so your email keeps working. Empty the Drive bin, remove old files or add storage');
   i.push('Last backup: '+(H.lastBackup||'none'));if(H.mailsAllowance)i.push('Emails today: '+(H.mailsToday||0)+' of about '+H.mailsAllowance);if(H.storagePct>=0)i.push('Storage: '+H.storagePct+'% used');if(H.queue)i.push(H.queue+' email'+(H.queue>1?'s':'')+' waiting to be sent');
   hb.innerHTML=(w.length?'<div style="color:#b45309;font-weight:600;">Needs attention</div><ul style="margin:2px 0 6px 18px;padding:0;color:#7c4a03;">'+w.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'<span style="color:#1A472A;font-weight:600;">All systems running</span> · ')+'<span style="color:#646c78;">'+esc(i.join(' · '))+'</span>'+'<div style="margin-top:6px;"><button id="ldBtn" type="button" style="background:#fff;border:1px solid '+(H.lockdown?'#1A472A;color:#1A472A':'#b45309;color:#7c4a03')+';border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;">'+(H.lockdown?'End lockdown':'Lockdown: pause sign-ups, contact, resets and uploads')+'</button></div>';
   hb.style.display='block';
   document.getElementById('ldBtn').onclick=function(){toggleLockdown(H,this);};}
-/* Lockdown during an attack (server v61): pauses sign-ups, contact, resets, new assets and uploads for 24 hours */
+
 function toggleLockdown(H,btn){var on=!H.lockdown;if(on&&!confirm('Pause sign-ups, the contact form, password resets, new assets and uploads for 24 hours? Logins, dashboards and this panel keep working.'))return;
   var pw=sessionStorage.getItem('rva_ap')||'';btn.disabled=true;
   fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_lockdown',password:pw,on:on})}).then(function(r){return r.json();}).then(function(r){btn.disabled=false;
@@ -492,7 +481,7 @@ function toggleLockdown(H,btn){var on=!H.lockdown;if(on&&!confirm('Pause sign-up
     else aMsg(r&&r.error==='Unknown action'?'The lockdown needs server v61. Paste the latest script and deploy.':(r&&r.error)||'Could not change the lockdown.');
   }).catch(function(){btn.disabled=false;aMsg('Connection problem. Please try again.');});}
 function useData(r){useAssets(r);useRest(r);if(r.health)useHealth(r.health);}
-function asked22(a){if(a){a.due=stillAsked(a.due);a.requested=stillAsked(a.requested);}return a;}   /* v87: an older server may still list the three documents nobody asks for */
+function asked22(a){if(a){a.due=stillAsked(a.due);a.requested=stillAsked(a.requested);}return a;}
 function useAssets(r){
     (r.assessments||[]).forEach(asked22);
     var o=ADATA||{};['registrations','investors','interest','reminders','photoEmails','health'].forEach(function(k){if(r[k]===undefined)r[k]=o[k];});r.photos=o.photos||r.photos||{};
@@ -504,7 +493,7 @@ function useAssets(r){
     if(NX&&document.getElementById('vx').style.display==='block')nxRender();
     jcState();
 }
-/* Registrations, investors, interest and reminders: a moment after the assets */
+
 function useRest(r){
     ['registrations','investors','interest','reminders','photoEmails'].forEach(function(k){if(r[k]!==undefined)ADATA[k]=r[k];});LIM_D=null;
     var kf=document.getElementById('kFilter'),kc=kf.value;kf.innerHTML='<option value="">All investors</option><optgroup label="Access">'+ADATA.invStatuses.map(function(x){return '<option value="a:'+esc(x)+'"'+('a:'+x===kc?' selected':'')+'>Access: '+esc(x)+'</option>';}).join('')+'</optgroup><optgroup label="Full KYC">'+(ADATA.kycStatuses||[]).map(function(x){return '<option value="k:'+esc(x)+'"'+('k:'+x===kc?' selected':'')+'>KYC: '+esc(x)+'</option>';}).join('')+'</optgroup>';
@@ -519,8 +508,7 @@ function counts(){
     document.getElementById('s3').textContent=waiting;document.getElementById('s4').textContent=I.filter(function(x){return x.status==='Approved';}).length;
     document.getElementById('t4').innerHTML='<i class="fa-solid fa-id-card"></i> Investors'+(waiting?' <span class="tdot"></span>':'');
 }
-/* The one card an action changed (server v78). Each card is kept as a list of parts: a part that says the same is left
-   alone; in a part that changed, open sections, typed text and the keyboard position are put back. */
+
 var CARDS={},AIX={};
 function cardEl(id){return document.getElementById('card_'+idk(id));}
 function cardHtml(id,parts){return '<div class="tbl" id="card_'+idk(id)+'" tabindex="-1" style="padding:20px 22px;margin-bottom:14px;">'+parts.map(function(h){return '<div class="apart">'+h+'</div>';}).join('')+'</div>';}
@@ -535,7 +523,7 @@ function putPart(p,h){
     if(f.value!==f.defaultValue)val[key(f)]=f.value;});
   [].forEach.call(p.querySelectorAll('.dnobox'),function(b){if(b.style.display!=='none')boxes.push(b.id);});
   p.innerHTML=h;
-  [].forEach.call(p.querySelectorAll('details'),function(d,i){if(open[i]!==undefined&&!d.hasAttribute('data-em'))d.open=open[i];});   /* KYC answers are never opened again by themselves: each opening is written in the Admin log */
+  [].forEach.call(p.querySelectorAll('details'),function(d,i){if(open[i]!==undefined&&!d.hasAttribute('data-em'))d.open=open[i];});
   [].forEach.call(p.querySelectorAll('input,select,textarea'),function(f){var k=key(f);if(!Object.prototype.hasOwnProperty.call(val,k))return;if(f.type==='checkbox')f.checked=val[k];else f.value=val[k];});
   boxes.forEach(function(b){var e=document.getElementById(b);if(e)e.style.display='flex';});
   if(at){var t=(at.id&&document.getElementById(at.id))||null;if(!t&&at.doc)[].forEach.call(p.querySelectorAll('[data-doc]'),function(x){if(!t&&x.getAttribute('data-doc')===at.doc)t=x.querySelector('button')||x;});
@@ -563,14 +551,14 @@ var KIX={};
 function swapK(x){var m=String(x.email).toLowerCase(),i=KIX[m],h=i===undefined?'':cardK(x,i),el=i===undefined?null:document.getElementById('inv_'+i);if(!h)return;if(PG.kList&&PG.kList.items[i]!==undefined)PG.kList.items[i]=h;
   if(el){var t=document.createElement('div');t.innerHTML=h;putPart(el,t.firstChild.innerHTML);fillPhotos();}}
 function waNum(p){var d=String(p||'').replace(/\D/g,'');if(/^00/.test(d))d=d.slice(2);if(/^01\d{9}$/.test(d))d='20'+d.slice(1);return d;}
-function photoOk(v){return typeof v==='string'&&v.length<=45000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);}   /* same rule as the server: nothing in it can end the attribute */
+function photoOk(v){return typeof v==='string'&&v.length<=45000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);}
 function av(email,name,size,square){var em=String(email||'').toLowerCase(),img=(ADATA&&ADATA.photos||{})[em]||'';if(!photoOk(img))img='';
   var ini=String(name||'?').trim().split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();
   var st='width:'+size+'px;height:'+size+'px;border-radius:'+(square?'10px':'50%')+';flex-shrink:0;';
   return img?'<img src="'+img+'" alt="" style="'+st+'object-fit:cover;border:1px solid #d1e8d8;background:#fff;">':'<div data-ph="'+esc(em)+'" style="'+st+'background:#1A472A;color:#4ADE80;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:'+Math.round(size*0.38)+'px;">'+esc(ini)+'</div>';}
 var LIM=null,LIM_D=null;
 function fillLi(){if(ADATA&&ADATA.registrations)[].forEach.call(document.querySelectorAll('[data-li]'),function(e){e.outerHTML=liLink(e.getAttribute('data-li'),e.getAttribute('data-opt')==='1');});}
-function liLink(email,opt){if(ADATA&&!ADATA.registrations)return '<span data-li="'+esc(email)+'"'+(opt?' data-opt="1"':'')+'></span>';   /* v85: the registrations arrive a moment after the assets */
+function liLink(email,opt){if(ADATA&&!ADATA.registrations)return '<span data-li="'+esc(email)+'"'+(opt?' data-opt="1"':'')+'></span>';
   if(LIM_D!==ADATA){LIM={};LIM_D=ADATA;(ADATA&&ADATA.registrations||[]).forEach(function(r){if(r.linkedin)LIM[String(r.email).toLowerCase()]=r.linkedin;});}var m=LIM;
   var u=safeUrl(m[String(email||'').toLowerCase()]);
   return u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:#0a66c2;"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>':(opt?' · <span style="color:#646c78;">No LinkedIn</span>':' · <span style="color:#dc2626;">No LinkedIn yet</span>');}
@@ -583,8 +571,7 @@ function nextStep(x){
     :'<span style="background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;">'+(dev?'No asset yet':'Access not requested yet')+'</span>';
   return '<div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">'+chip+(rem?'<span style="font-size:11px;color:#566070;">Automatic reminder sent '+esc(rem.times)+(Number(rem.times)===1?' time':' times')+', last '+esc(rem.last)+'</span>':(done?'':'<span style="font-size:11px;color:#646c78;">Automatic reminders after 1 and 4 days</span>'))+'</div>';
 }
-/* Long lists are shown 40 at a time: with hundreds of full cards a phone slows down (450 assets made about 130,000
-   page elements and took about 8 seconds). "Show more" adds the next 40 below, keeping what is open above. */
+
 var PAGE=40,PG={};
 function pageInto(id,items,tbl){var el=document.getElementById(id);PG[id]={items:items,n:0};
   el.innerHTML='<div'+(tbl?' class="tbl"':'')+' id="'+id+'_in"></div>';pageMore(id);}
@@ -605,15 +592,13 @@ function renderR(){
       '<div style="font-size:12px;color:#566070;margin-top:3px;">'+bd(x.detail)+'</div>'+(x.sameMailbox&&x.sameMailbox.length?'<div style="font-size:12px;color:#b45309;margin-top:3px;">Same mailbox as '+x.sameMailbox.map(esc).join(', ')+'</div>':'')+nextStep(x)+'</div>'+
       '<div style="text-align:right;"><span style="background:'+(String(x.type).toLowerCase()==='investor'?'#e0f2fe;color:#075985':'#dcfce7;color:#166534')+';font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:capitalize;">'+esc(x.type)+'</span><div style="font-size:11px;color:#646c78;margin-top:6px;">'+esc(x.registered)+'</div></div></div>';}),true);
 }
-/* v87 (server v80): what must be signed or checked before any money moves. The words come from the server and only this
-   panel shows them: neither the developer nor an investor gets them. */
-function fundBox(a){var l=a&&Array.isArray(a.before)?a.before:[];return l.length?'<div class="bfund"><div class="bfh">Before funding</div><ul>'+l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><div class="bfn">Only you see this. It is never sent to the developer.</div></div>':'';}
-/* What the one-time update did (server v80): three days, or as long as an asset waits for a status that nobody set */
+
+function fundBox(a){var l=a&&Array.isArray(a.before)?a.before:[];return l.length?'<div class="bfund"><div class="bfh">Before funding</div><ul>'+l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><div class="bfn">Only you see this. '+esc(sy('fund',''))+'</div></div>':'';}
+
 function say22(){var b=document.getElementById('r22');if(!b)return;var r=ADATA&&ADATA.rare22,w=r?(r.wait||[]).map(getA).filter(function(a){return a&&a.status==='More information needed'&&!a.requested.length;}):[];
   if(!r||(!w.length&&Date.now()-(Number(r.at)||0)>3*864e5)){b.style.display='none';b.innerHTML='';return;}
   b.className='r22'+(w.length?' w':'');b.innerHTML=esc(r.text)+'.'+(w.length?'<br>Still at More information needed, only for a document that nobody asks for now: '+w.map(function(a){return '<b>'+bd(a.name)+'</b>';}).join(', ')+'. Set the status you want on the card.':'');b.style.display='block';}
-/* v75 (server v67): documents promised within 30 days or requested by you, with their due dates */
-/* v88 (server v81): this page is public, so the sentences that tell more than the panel needs come from the server after the login */
+
 function sy(k,d){var t=ADATA&&ADATA.say;return t&&typeof t[k]==='string'?t[k]:d;}
 function dueHtml(a){var d=a.due||[];if(!d.length)return '';var od=d.some(function(x){return x.overdue&&(x.mandatory||x.kind==='requested');});
   return '<div style="background:'+(od?'#fef2f2;border:1px solid #fca5a5;color:#991b1b':'#fffbeb;border:1px solid #fde68a;color:#92400e')+';border-radius:6px;padding:8px 12px;font-size:12px;margin-top:10px;line-height:1.6;"><b>Documents still owed</b><br>'+
@@ -626,9 +611,9 @@ function renderA(){
   pageInto('aList',rows.map(function(a,i){AIX[a.id]=i;return cardHtml(a.id,CARDS[a.id]=partsA(a,i));}));
   seeCard();
 }
-/* The parts of one asset card, in order; an action draws again only the parts that changed (see swapA) */
+
 function partsA(a,i){
-  var tc={A:'#15803d',B:'#2C7C3B',C:'#b45309',D:'#dc2626'};   // v77: A and C darker, so the tier text passes the 4.5 to 1 contrast rule
+  var tc={A:'#15803d',B:'#2C7C3B',C:'#b45309',D:'#dc2626'};
   var wa=waNum(a.phone);
   return [
       '<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">'+
@@ -653,7 +638,7 @@ function partsA(a,i){
       listingEditor(a,i),
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid #f0f5f2;padding-top:14px;">'+
         '<select id="st_'+i+'" aria-label="Status of this asset" style="padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+ADATA.statuses.map(function(x){return '<option'+(x===a.status?' selected':'')+'>'+esc(x)+'</option>';}).join('')+'</select>'+
-        '<input id="nt_'+i+'" value="'+esc(a.note)+'" placeholder="Note shown to the developer (optional)" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+
+        '<input id="nt_'+i+'" value="'+esc(a.note)+'" placeholder="Note to the developer" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+
         '<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;"><input type="checkbox" id="nf_'+i+'" checked> Email developer</label>'+
         '<button class="tbtn" id="sv_'+i+'" style="background:#1A472A;color:#fff;" onclick="saveA('+jsa(a.id)+','+i+',this)">Save</button>'+
         '<span style="font-size:11px;color:#646c78;">Updated '+esc(a.updated)+'</span>'+
@@ -676,7 +661,7 @@ function listingEditor(a,i){
     '<div>'+lab('Term')+'<input id="lm_'+i+'" aria-label="Term" style="'+F+'" placeholder="e.g. 2 to 3 years" value="'+esc(L.tenor)+'"></div>'+
     '<div>'+lab('Currency')+'<input id="lu_'+i+'" aria-label="Currency" style="'+F+'" value="'+esc(L.currency)+'"></div></div>'+
     lab('Key facts (one per line)')+'<textarea id="ls_'+i+'" rows="5" aria-label="Key facts, one per line" style="'+F+'">'+esc(L.summary)+'</textarea>'+
-    lab('Indicative return (seen only by approved investors)')+'<input id="lx_'+i+'" aria-label="Indicative return" style="'+F+'" placeholder="As in the approved offer, per year and in which currency" value="'+esc(L.ret)+'">'+
+    lab('Indicative return (seen only by approved investors)')+'<input id="lx_'+i+'" aria-label="Indicative return" style="'+F+'" placeholder="As in the approved offer" value="'+esc(L.ret)+'">'+
     lab('Example for investors (optional, seen only by approved investors)')+'<textarea id="le_'+i+'" rows="3" aria-label="Example for investors" style="'+F+'" placeholder="One example in plain words: the amount, the term and how it is paid back">'+esc(L.example)+'</textarea>'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;">'+
     (a.published?'<button class="tbtn" style="background:#1A472A;color:#fff;" onclick="pubA('+jsa(a.id)+','+i+',true)">Save listing</button><button class="tbtn" style="background:#fff;color:#dc2626;border:1px solid #fca5a5;" onclick="pubA('+jsa(a.id)+','+i+',false)">Unpublish</button>'
@@ -691,10 +676,10 @@ function pubA(id,i,publish,identityOk,docsOk){
   if(identityOk)body.identityOk=true;if(docsOk)body.docsOk=true;
   fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();})
     .then(function(r){
-      /* v74 (server v66): the listing seems to name the developer or the buyer */
-      if(r&&r.error==='identity'&&!identityOk){if(confirm('This listing may tell investors who the developer or the buyer is:\n\n- '+(r.matches||[]).join('\n- ')+'\n\nInvestors must never learn the identity of the developer or the buyer. Press Cancel to edit the listing, or OK to publish it anyway.'))pubA(id,i,publish,true,docsOk);return;}
-      /* v75 (server v67): required documents have not arrived yet */
-      if(r&&r.error==='documents'&&!docsOk){if(confirm('Documents for this asset have not arrived yet:\n\n- '+(r.missing||[]).join('\n- ')+'\n\nInvestors would be told about an asset whose papers you have not seen. Press Cancel to wait for them, or OK to publish anyway.'))pubA(id,i,publish,identityOk,true);return;}
+
+      if(r&&r.error==='identity'&&!identityOk){if(confirm('These words may name the developer or the buyer:\n\n- '+(r.matches||[]).join('\n- ')+'\n\n'+(sy('ident','')+' Press Cancel to edit the listing. Press OK only if they name nobody.').trim()))pubA(id,i,publish,true,docsOk);return;}
+
+      if(r&&r.error==='documents'&&!docsOk){if(confirm('Documents for this asset are still open:\n\n- '+(r.missing||[]).join('\n- ')+'\n\n'+(sy('papers','')+' Press Cancel to wait for them, or OK to publish now.').trim()))pubA(id,i,publish,identityOk,true);return;}
       if(r.ok){toast(publish?('Published'+(r.notified?('. '+r.notified+' matching investor'+(r.notified>1?'s':'')+' will be emailed'+(r.sentNow!==undefined&&r.sentNow<r.notified?' ('+r.sentNow+' now, the rest in hourly batches)':'')):'')):'Unpublished');gotCard(r,id);}else toast(r.error||'Could not save');})
     .catch(function(){toast('Could not reach the assessments service');});
 }
@@ -719,15 +704,14 @@ function cardK(x,i){
     '<details style="margin-top:12px;"><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">View access request'+aiBadge(x.details)+'</summary><pre data-member="1" dir="auto" style="white-space:pre-wrap;font-family:inherit;font-size:12px;color:#374151;background:#f8faf8;border-radius:6px;padding:12px;margin:8px 0 0;">'+vis(x.details||'Preferences and declarations confirmed.')+'</pre></details>'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;border-top:1px solid #f0f5f2;padding-top:14px;"><b style="font-size:12px;color:#1A472A;min-width:52px;">Access</b>'+
     '<select id="ks_'+i+'" style="padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+ADATA.invStatuses.map(function(s){return '<option'+(s===x.status?' selected':'')+'>'+esc(s)+'</option>';}).join('')+'</select>'+
-    '<input id="kn_'+i+'" value="'+esc(x.note)+'" placeholder="Note shown to the investor (optional)" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+
+    '<input id="kn_'+i+'" value="'+esc(x.note)+'" placeholder="Note to the investor" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+
     '<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;" title="Approving always emails the access code. Tick to also email other updates, or to resend the code."><input type="checkbox" id="ke_'+i+'"'+(x.status==='Approved'?'':' checked')+'> '+(x.status==='Approved'?'Resend access code':'Email investor')+'</label>'+
     '<button class="tbtn" style="background:#1A472A;color:#fff;" id="kv_'+i+'" onclick="saveK('+jsa(x.email)+','+i+',this)">Save</button>'+
     '<span style="font-size:11px;color:#646c78;">Updated '+esc(x.updated)+'</span></div>'+kycBlock(x,i)+'</div>';
 }
 var YC={'Submitted':['#e0f2fe','#075985'],'Verified':['#dcfce7','#166534'],'More information needed':['#ffedd5','#9a3412'],'Rejected':['#fee2e2','#991b1b']};
 function kycChip(s,bare){var c=YC[s]||['#f3f4f6','#4b5563'];return '<span style="background:'+c[0]+';color:'+c[1]+';font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;">'+esc(bare?s:(s?'KYC '+s:'KYC not submitted'))+'</span>';}
-/* v78: with server v71 the list no longer carries every investor's KYC answers (ID numbers): they are asked for when
-   you open them, and each opening is written in the Admin log */
+
 function kycLoad(el){if(!el||!el.open||el.getAttribute('data-done'))return;var pre=el.querySelector('pre');if(!pre||pre.textContent!=='Opening...')return;
   el.setAttribute('data-done','1');
   apost({action:'admin_kyc_view',password:adminPw(),email:el.getAttribute('data-em')}).then(function(r){
@@ -743,7 +727,7 @@ function kycBlock(x,i){
     '<details style="margin-top:8px;" data-em="'+esc(x.email)+'" ontoggle="kycLoad(this)"><summary style="font-size:13px;color:#2C7C3B;font-weight:700;cursor:pointer;">View KYC answers'+(x.kycDetails?aiBadge(x.kycDetails):'')+'</summary><div class="mlab">Written by the investor</div><pre data-member="1" dir="auto" style="white-space:pre-wrap;font-family:inherit;font-size:12px;color:#374151;background:#fff;border-radius:6px;padding:12px;margin:0;">'+(x.kycDetails?vis(x.kycDetails):'Opening...')+'</pre></details>'+
     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;">'+
     '<select id="ys_'+i+'" style="padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+(ADATA.kycStatuses||[]).map(function(s){return '<option'+(s===x.kycStatus?' selected':'')+'>'+esc(s)+'</option>';}).join('')+'</select>'+
-    '<input id="yn_'+i+'" value="'+esc(x.note)+'" placeholder="Note shown to the investor (optional)" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+
+    '<input id="yn_'+i+'" value="'+esc(x.note)+'" placeholder="Note to the investor" style="flex:1;min-width:200px;padding:8px 10px;border:1px solid #c8ddd0;border-radius:6px;font-size:13px;">'+
     '<label style="font-size:12px;color:#374151;display:flex;gap:6px;align-items:center;"><input type="checkbox" id="ye_'+i+'" checked> Email investor</label>'+
     '<button class="tbtn" style="background:#1A472A;color:#fff;" id="yv_'+i+'" onclick="saveY('+jsa(x.email)+','+i+',this)">Save KYC</button></div></div>';
 }
@@ -777,7 +761,7 @@ function saveA(id,i,btn){
 </script>
 
 <script>
-/* ── ADD ASSET (admin enters an asset for a developer) ── */
+
 var NX=null,NUPL={};
 function adminPw(){return sessionStorage.getItem('rva_ap')||'';}
 function apost(body){return fetch(AAPI,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
@@ -864,7 +848,7 @@ function nxSubmit(){
     NX=null;showTab('ast');loadA('assets');
   }).catch(function(){b.disabled=false;b.textContent='Add asset';e.textContent='Could not reach the server. Please try again.';});
 }
-/* Admin adds a document to an asset that is already submitted */
+
 function adminDocAdd(a){var i=esc(a.id);
   return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;"><select id="xs_'+i+'" aria-label="Document type" style="padding:6px 8px;border:1px solid #d1e8d8;border-radius:6px;font-size:12.5px;">'+
     Object.keys(DOC_NAMES).map(function(k){return '<option value="'+k+'">'+esc(DOC_NAMES[k])+'</option>';}).join('')+'</select>'+
@@ -876,10 +860,9 @@ function adminAddDoc(id,email,inp){var f=inp.files&&inp.files[0];inp.value='';if
     .then(function(r){if(r&&r.ok){m.textContent='';toast('Document added'+scoreMsg(r));gotCard(r,id);}else m.textContent=r&&r.error==='storage'?'Google Drive refused the file. Run setupDocuments in Apps Script and approve the Drive permission.':'Upload refused: '+(whyFile(r)||((r&&r.error)||''));}).catch(function(){m.textContent='Upload failed, please try again.';});};
   rd.readAsDataURL(f);}
 
-/* Ask the developer for missing documents: tick what is missing, add a note, one click sends one email */
 function slotOfLabel(l){for(var k in DOC_NAMES)if(DOC_NAMES[k]===l)return k;return '';}
 function reqDocsBox(a){var i=esc(a.id),have={},req={},ev={};
-  (a.docs||[]).forEach(function(x){var k=slotOfLabel(x.label),r=revOf(a,x);if(k&&!(r&&r.s==='no'))have[k]=(have[k]||0)+1;});   /* v81: a file marked Not acceptable is not received */
+  (a.docs||[]).forEach(function(x){var k=slotOfLabel(x.label),r=revOf(a,x);if(k&&!(r&&r.s==='no'))have[k]=(have[k]||0)+1;});
   (a.requested||[]).forEach(function(r){req[r.k]=r;});
   ((a.detail&&a.detail.evidence)||[]).forEach(function(x){ev[x.k]=x.status;});
   var nReq=Object.keys(req).length;
@@ -905,7 +888,6 @@ function rqSend(id){var slots=[];document.querySelectorAll('.rq_'+id+':checked')
     else{m.style.color='#b91c1c';m.textContent=(r&&r.error)||'Could not send the request.';}
   }).catch(function(){b.disabled=false;m.style.color='#b91c1c';m.textContent='Could not reach the server. Please try again.';});}
 
-/* Privacy requests: find, download and delete one person's data */
 var PV=null;
 function pvMsg(t,c){var m=document.getElementById('pvMsg');m.style.color=c||'#566070';m.textContent=t;}
 function pvFind(){var em=document.getElementById('pvEmail').value.trim();if(!em)return;pvMsg('Searching...');document.getElementById('pvOut').innerHTML='';
@@ -921,7 +903,7 @@ function pvFind(){var em=document.getElementById('pvEmail').value.trim();if(!em)
       (r.folders.length?'<div style="font-size:13px;margin-top:6px;"><b>Documents</b>: '+r.folders.map(function(f){return '<a href="'+esc(safeDoc(f.url))+'" target="_blank" rel="noopener" style="color:#2C7C3B;">'+bd(f.name)+'</a> ('+f.files+')';}).join(', ')+'</div>':'')+
       (r.person&&r.person.left&&r.person.left.length?'<div style="font-size:12px;color:#566070;margin-top:8px;line-height:1.55;">The copy for the person leaves out '+esc(r.person.left.join('; '))+'.</div>':'')+
       '<button class="tbtn" style="margin-top:10px;background:#fff;border:1px solid #1A472A;color:#1A472A;" onclick="pvDownload(false)"><i class="fa-solid fa-upload" style="transform:rotate(180deg);"></i> '+(r.person?'Download the copy for this person':'Download a copy (for an access request)')+'</button>'+
-      (r.person?' <button class="tbtn" style="margin-top:10px;background:#fff;border:1px solid #c8ddd0;color:#566070;" onclick="pvDownload(true)">Full copy (for you and counsel only)</button>':'')+'</div>'+
+      (r.person?' <button class="tbtn" style="margin-top:10px;background:#fff;border:1px solid #c8ddd0;color:#566070;" onclick="pvDownload(true)">Full copy (internal)</button>':'')+'</div>'+
       '<div id="pvMail" style="background:#f8faf8;border:1px solid #e5efe8;border-radius:8px;padding:12px 16px;margin-bottom:14px;">'+pvMailHtml(r.mailStopped)+'</div>'+
       '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;">'+
       '<div style="font-size:13px;font-weight:700;color:#991b1b;margin-bottom:6px;">Delete this person\'s data</div>'+
@@ -940,7 +922,7 @@ function pvMailStop(stop){if(!PV)return;var b=document.getElementById('pvMailBtn
   }).catch(function(){b.disabled=false;b.textContent=stop?'Stop routine emails':'Allow routine emails again';toast('Could not reach the server. Please try again.');});}
 function pvDownload(full){if(!PV)return;var src=!full&&PV.person?PV.person.tabs:PV.tabs,out={email:PV.email,exported:new Date().toISOString(),data:{}};
   if(!full&&PV.person&&PV.person.left&&PV.person.left.length)out.note='Some details are left out of this copy: '+PV.person.left.join('; ')+'.';
-  if(full)out.note='Full internal copy: for Renewables Vault and its counsel only. Do not send it to the person.';
+  if(full)out.note=('Full copy, for internal use. '+sy('fullCopy','')).trim();
   src.forEach(function(t){if(t.rows.length)out.data[t.tab]=t.rows.map(function(row){var o={};row.forEach(function(v,i){if(v)o[t.headers[i]||('Column '+(i+1))]=v;});return o;});});
   out.documents=PV.folders.map(function(f){return {folder:f.name,files:f.files};});
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='renewables-vault-data-'+PV.email.replace(/[^a-z0-9]+/gi,'-')+(full?'-full-internal':'')+'.json';document.body.appendChild(a);a.click();a.remove();}
@@ -953,7 +935,6 @@ function pvDelete(){if(!PV)return;var b=document.getElementById('pvDel'),c=docum
     document.getElementById('pvOut').innerHTML='';pvMsg('Deleted. '+r.summary+'. Recorded in the Data requests tab.'+kept,'#166534');PV=null;loadA();
   }).catch(function(){b.disabled=false;b.textContent='Delete their data';pvMsg('Could not reach the server. Please try again.','#b91c1c');});}
 
-/* Jacob RARE™ breakdown on the asset card (internal only) */
 function jacobCard(d){if(!d||!d.pillars)return '';
   var st={uploaded:['Uploaded','#166534'],later:['Within 30 days','#92400e'],na:['Not available','#991b1b'],missing:['Not provided','#566070'],rej:['Not acceptable','#991b1b'],gone:['Removed','#991b1b'],od:['Overdue','#991b1b']};
   var up=(d.evidence||[]).filter(function(x){return x.status==='uploaded';}).length;
@@ -965,9 +946,6 @@ function jacobCard(d){if(!d||!d.pillars)return '';
     (d.evidence||[]).map(function(x){var c=x.rej?st.rej:x.gone?st.gone:x.od?st.od:st[x.status]||st.missing;return '<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;border-bottom:1px solid #f0f5f2;"><span>'+esc(x.label)+' <span style="color:#646c78;font-size:11px;">'+(x.tier==='mand'?'mandatory':x.tier==='opt'?'optional':'upload or explain')+'</span>'+(x.status==='na'&&!x.rej&&!x.gone&&!x.od?'<br><span style="color:#566070;font-size:11.5px;">'+esc(x.reason)+(x.note?': '+bd(x.note):'')+'</span>':'')+'</span><b style="color:'+c[1]+';white-space:nowrap;">'+c[0]+'</b></div>';}).join('')+
     '</details>';}
 
-/* v81 (server v74): the score follows the documents. Each document can be accepted, marked not acceptable (with a
-   reason only Renewables Vault sees) or removed; the server scores the asset again and the card shows the change.
-   With server v73 or older (no reviews in the list) none of these controls show. */
 function revOf(a,x){var rv=a&&a.reviews,r=rv&&x&&x.fid&&Object.prototype.hasOwnProperty.call(rv,x.fid)?rv[x.fid]:null;return r&&typeof r==='object'?r:null;}
 function rvKey(a,x){return String(a.id+'_'+x.fid).replace(/[^A-Za-z0-9_-]/g,'_');}
 function docCtl(a,x){if(!a||a.reviews===undefined||!x||!x.fid)return '';
@@ -979,17 +957,16 @@ function docCtl(a,x){if(!a||a.reviews===undefined||!x||!x.fid)return '';
     (r&&r.s==='no'?'':'<button type="button" class="dbtn" aria-expanded="false" aria-controls="rvwbox_'+k+'" onclick="docNo(\''+k+'\',this)">Not acceptable</button>')+
     '<button type="button" class="dbtn" onclick="docDel('+i+','+f+',this)">Remove</button></span>'+
     (r&&r.s==='no'?'<div class="dwhy">Not acceptable: '+esc(r.why||'')+'</div>':'')+
-    '<div id="rvwbox_'+k+'" class="dnobox" style="display:none;"><input id="rvwin_'+k+'" maxlength="300" placeholder="Reason (seen only by Renewables Vault)" aria-label="Why this document is not acceptable">'+
+    '<div id="rvwbox_'+k+'" class="dnobox" style="display:none;"><input id="rvwin_'+k+'" maxlength="300" placeholder="Reason (internal)" aria-label="Why this document is not acceptable">'+
     '<button type="button" class="dbtn" onclick="docRev('+i+','+f+',\'no\',\''+k+'\',this)">Confirm</button><button type="button" class="dbtn" onclick="docNo(\''+k+'\')">Cancel</button></div>';}
-/* v85 (server v78): Accept shows at once and several quick clicks travel together in one request; "Accept all" sends every
-   document of the asset not reviewed yet. If the server says no, the buttons come back with the reason. */
+
 var ACQ={};
 function acWait(id,fid){var q=ACQ[id];return !!q&&(q.q.indexOf(fid)>=0||q.sent.indexOf(fid)>=0);}
 function leftDocs(a){return !a||a.reviews===undefined?[]:(a.docs||[]).filter(function(x){return x.label!=='Folder'&&x.fid&&!revOf(a,x)&&!acWait(a.id,x.fid);});}
 function acAdd(id,fids,now){var q=ACQ[id]=ACQ[id]||{q:[],sent:[],t:0};fids.forEach(function(f){if(!acWait(id,f))q.q.push(f);});swapA(getA(id));clearTimeout(q.t);q.t=setTimeout(function(){acSend(id);},now?0:600);}
 function acSend(id){var q=ACQ[id];if(!q||q.sent.length||!q.q.length)return;var l=q.sent=q.q.splice(0,100),end=function(){q.sent=[];};
   apost({action:'admin_doc_review',password:adminPw(),id:id,files:l,verdict:'ok',card:1}).then(function(r){end();
-    if(r&&r.ok){toast('Accepted'+(l.length>1?' '+(r.count||l.length)+' documents':'')+(scoreMsg(r)||(l.length>1?'. The score stays the same: it comes from the answers':'')));gotCard(r,id);}
+    if(r&&r.ok){toast('Accepted'+(l.length>1?' '+(r.count||l.length)+' documents':'')+(scoreMsg(r)||(l.length>1?'. The score stays the same':'')));gotCard(r,id);}
     else{swapA(getA(id));toast((r&&r.error==='server_busy'?'The server is busy. Please try again':(r&&r.error))||'Could not save');}
     acSend(id);
   }).catch(function(){end();swapA(getA(id));toast('Could not reach the assessments service');acSend(id);});}
@@ -1018,7 +995,7 @@ function hDate(t){var x=new Date(t);return isNaN(x.getTime())?'':x.toLocaleDateS
 function rateLine(a){var d=a&&a.detail;if(!d||!d.rate)return '';return '<div style="font-size:12px;color:#566070;">Rate floor '+esc(d.rate)+'</div>'+(d.rules?'<div style="font-size:11px;color:#4b5563;">'+esc(d.rules)+'</div>':'');}
 function lastChange(a){var h=a&&a.history||[];for(var j=h.length-1;j>=0;j--){var e=h[j];if(e&&e.from&&e.to&&(e.from[0]!==e.to[0]||e.from[1]!==e.to[1]))return e;}return null;}
 function scoreNote(a){var e=lastChange(a);if(!e)return '';
-  var aft=e.k==='repair'?' when it was re-scored after late documents':' after '+bd(e.why||'');
+  var aft=e.k==='repair'?' when it was scored again':' after '+bd(e.why||'');
   return '<div class="supd'+(e.to[1]==='D'&&e.from[1]!=='D'?' dn':'')+'">Score updated from '+nOut(e.from[0])+' to '+nOut(e.to[0])+(e.from[1]!==e.to[1]?' (Tier '+nOut(e.from[1])+' to Tier '+nOut(e.to[1])+')':'')+aft+', '+esc(hDate(e.t))+'</div>';}
 function scoreHist(a){var h=a&&a.history||[];if(!h.length&&!a.original)return '';
   var line=function(e){if(!e||!e.from||!e.to)return '';return '<div class="hrow"><span>'+esc(hDate(e.t))+'</span><span>'+bd(e.why||'')+'</span><b>'+nOut(e.from[0])+' ('+nOut(e.from[1])+') to '+nOut(e.to[0])+' ('+nOut(e.to[1])+')</b><span class="hrules">'+esc(e.rules||'')+'</span></div>';};
@@ -1026,8 +1003,6 @@ function scoreHist(a){var h=a&&a.history||[];if(!h.length&&!a.original)return ''
     (a.original?'<div class="hrow"><span>Original</span><b style="grid-column:span 3;">'+esc(a.original)+'</b></div>':'')+
     h.slice().reverse().map(line).join('')+(a.histCount>h.length?'<div class="hmore">The '+nOut(h.length)+' latest lines are shown. All of them are in the Sheet, column Score history.</div>':'')+(h.length?'':'<div class="hmore">No change since submission.</div>')+'</div></details>';}
 
-/* v82 (server v75): recalculate on request. Scores one asset, or every RARE asset, again from its answers and every
-   stored document, with the same code as a new submission; each gets a line in its score history. */
 function srvNum(){var m=/v(\d+)/.exec(String(ADATA&&ADATA.version||''));return m?Number(m[1]):0;}
 function recalcBtn(a){if(srvNum()<75||!a||!a.detail||!a.detail.pillars)return '';return '<button type="button" class="dbtn" style="margin-top:6px;" id="rc_'+idk(a.id)+'" onclick="recalcOne('+jsa(a.id)+',this)">Recalculate score</button>';}
 function recalcOne(id,btn){if(btn){btn.disabled=true;btn.textContent='Recalculating...';}
@@ -1053,9 +1028,6 @@ function recalcRun(say,done){
     }).catch(function(){done('Could not reach the assessments service');});};
   step(0);}
 
-/* v84 (server v77): what decides an asset's rate, and correcting one answer. The words, points and rates all come from the
-   server: this file can be read by anyone. A correction needs the document (or the fact) that proves it; the developer's
-   own answers stay as he wrote them and he never sees a correction. */
 var LASTRC={},WHY={},SEEID='';
 function seeCard(){if(!SEEID)return;var w=document.getElementById('whyb_'+idk(SEEID));SEEID='';if(w&&w.closest)w.closest('.whyb').scrollIntoView({block:'center'});}
 function nowHM(){return new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'});}
@@ -1067,14 +1039,14 @@ function recalcSay(t){var m=document.getElementById('recalcMsg');if(!m||srvNum()
     (t.older?' '+t.older+(t.older===1?' was':' were')+' sent with the older form. '+esc(t.older===1?sy('olderShort',''):sy('olderMany','')):'');}
 function whyBox(a){if(srvNum()<77||!a)return '';
   var id=idk(a.id),head='<div class="whyh">What decides this rate</div>'+(LASTRC[a.id]?'<div class="whyr" role="status">'+esc(LASTRC[a.id])+'</div>':'');
-  if(a.older)return '<div class="whyb">'+head+'<div>This asset was sent with the older form. '+esc(sy('older',''))+' It cannot be recalculated. To score it with RARE, '+(a.devKnown?'choose More information needed and Save. The developer then completes the new questions, and his documents count.':'ask the developer to send this asset again with the new form.')+'</div></div>';
+  if(a.older)return '<div class="whyb">'+head+'<div>This asset was sent with the older form. '+esc(sy('older',''))+' It cannot be recalculated. To score it with RARE, '+(a.devKnown?'choose More information needed and Save. The developer then completes the new questions.':'ask the developer to send this asset again with the new form.')+'</div></div>';
   if(!a.decides)return '';
   var d=a.decides;
   return '<div class="whyb'+(d.stop?' stop':'')+'">'+head+(d.lines||[]).map(function(x){return '<div>'+esc(x)+'</div>';}).join('')+
     ((d.lost||[]).length?'<div class="fixe">On the list but not counted, because the file is not in Google Drive any more or was not uploaded for this asset: '+d.lost.map(bd).join(', ')+'</div>':'')+
     whyList(a,(a.stops||[]),(a.stops||[]).length>1?'The answers that hold it:':'The answer that holds it:')+
     whyList(a,(a.clash||[]).filter(function(c){return !(a.stops||[]).some(function(x){return x.k===c.k;});}),'Please check. A document on this asset may say otherwise:')+
-    ((a.corrections||[]).length?'<div class="whyx"><b>Corrected by Renewables Vault</b> (the developer does not see this)'+a.corrections.map(function(c){
+    ((a.corrections||[]).length?'<div class="whyx"><b>Corrected by Renewables Vault</b>'+(sy('fixOnly','')?' ('+esc(sy('fixOnly',''))+')':'')+a.corrections.map(function(c){
       return '<div>'+qCol(c.q)+'<b>'+esc(c.now)+'</b>. The developer said: '+esc(c.was)+'. Proof: '+(c.doc?bd(c.doc):'')+(c.doc&&c.why?', ':'')+(c.why?esc(c.why):'')+(c.t?', '+esc(hDate(c.t)):'')+
         (c.live?'':'<span class="fixe"> Not used now: '+(c.proofGone?'its document was removed or marked Not acceptable.':'the developer has changed this answer.')+'</span>')+
         ' <button type="button" class="dbtn" aria-label="'+esc('Undo the correction of: '+c.q)+'" onclick="fixUndo('+jsa(a.id)+','+jsa(c.k)+',this)">Undo</button></div>';}).join('')+'</div>':'')+
@@ -1126,9 +1098,7 @@ function docsHtml(d,a){d=d||[];var add=a?adminDocAdd(a)+reqDocsBox(a):'';var fo=
 </script>
 
 <script>
-/* ── RARE INVESTMENT REPORT (v86, server v79) ── */
-/* One press: the server writes the paper from the asset's own answers, documents and deal terms, and sends it back as a PDF.
-   It always starts as a draft, with a private list of what to check before it goes to anyone. Nothing is sent from here. */
+
 var RPS={};
 function repBtn(a){if(srvNum()<79||!a)return '';return '<button type="button" class="dbtn rpgo" id="rpg_'+idk(a.id)+'" onclick="repMake('+jsa(a.id)+',this)">RARE Investment Report</button>';}
 function repBox(a){var S=RPS[a.id];return '<div class="rpwrap" id="rpb_'+idk(a.id)+'">'+(S&&S.r?repHtml(a.id,S):S&&S.err?'<div class="rpb"><div class="rperr" role="alert">'+esc(S.err)+'</div></div>':'')+'</div>';}
@@ -1146,7 +1116,7 @@ function repAsk(id,more,btn,label,then){
     if(S.url)URL.revokeObjectURL(S.url);S.url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));delete r.pdf;if(more&&more.deal)repSettled(id);S.r=r;S.err='';S.at=nowHM();S.saved=then||'';repDraw(id);return true;
   }).catch(function(){S.busy=false;busyBtn(btn,false);S.err='Could not reach the assessments service. Please try again.';repDraw(id);return false;});
 }
-function repSettled(id){[].forEach.call(jq('rpb_'+idk(id)).querySelectorAll('.rpf input,.rpf select'),function(e){if(e.tagName==='SELECT')[].forEach.call(e.options,function(o){o.defaultSelected=o.selected;});else if(e.type==='checkbox')e.defaultChecked=e.checked;else e.defaultValue=e.value;});}   /* what was just saved is no longer "typed" */
+function repSettled(id){[].forEach.call(jq('rpb_'+idk(id)).querySelectorAll('.rpf input,.rpf select'),function(e){if(e.tagName==='SELECT')[].forEach.call(e.options,function(o){o.defaultSelected=o.selected;});else if(e.type==='checkbox')e.defaultChecked=e.checked;else e.defaultValue=e.value;});}
 function repMake(id,btn){return repAsk(id,null,btn).then(function(ok){repSee(id);if(ok)repGet(id);return ok;});}
 function repGet(id){var S=RPS[id];if(!S||!S.url)return;var l=document.createElement('a');l.href=S.url;l.download=S.r.name;document.body.appendChild(l);l.click();l.remove();}
 function repOpen(id){var S=RPS[id];if(S&&S.url)window.open(S.url,'_blank');}
@@ -1163,7 +1133,7 @@ function repHtml(id,S){
     '<div class="rps" role="status">'+(r.version?'Version '+esc(r.version)+' is final and saved in your Drive folder "RV Investor Reports".':'Draft of '+esc(r.pages)+' pages, made at '+esc(S.at)+(S.saved?'. '+esc(S.saved):'')+'.')+' '+esc(r.meets)+' of '+esc(r.total)+' points meet, '+nW(r.open.length,'point')+' open.</div>'+
     (S.err?'<div class="rperr" role="alert">'+esc(S.err)+'</div>':'')+
     '<div class="rpg"><button type="button" class="tbtn rpm" onclick="repGet('+i+')">Download the PDF</button><button type="button" class="dbtn" onclick="repOpen('+i+')">Open it</button><button type="button" class="dbtn" onclick="repAsk('+i+',null,this,\'Writing...\')">Make it again</button><button type="button" class="dbtn" onclick="repHide('+i+')">Close</button></div>'+
-    (r.version?'':'<div class="rpk">Before you send it <span>(only you see this)</span></div>'+list('stop')+list('fix')+list('know'))+
+    (r.version?'':'<div class="rpk">Before you send it <span>(not part of the paper)</span></div>'+list('stop')+list('fix')+list('know'))+
     (r.open.length?'<details class="rpd"><summary>Open points ('+r.open.length+'): close the ones you have proof for</summary>'+r.open.map(function(o){return '<div class="rpo"><div>'+esc(o.risk)+'</div><div class="rphelp">Closed when: '+esc(o.close)+'</div><div class="rpx"><input id="rpc_'+n+'_'+esc(o.k)+'" maxlength="140" placeholder="What proves it, in English" aria-label="What proves that this point is closed"><button type="button" class="dbtn" onclick="repClose('+i+','+jsa(o.k)+',true,this)">Closed</button></div></div>';}).join('')+'</details>':'')+
     (r.closed.length?'<details class="rpd"><summary>Points you closed ('+r.closed.length+')</summary>'+r.closed.map(function(o){return '<div class="rpo"><b>'+esc(o.l)+'</b>: '+esc(o.t)+' <button type="button" class="dbtn" onclick="repClose('+i+','+jsa(o.k)+',false,this)">Open it again</button></div>';}).join('')+'</details>':'')+
     '<details class="rpd"'+(ask('terms')?' open':'')+'><summary>Deal terms and protections'+(r.saved?'':' (not saved yet)')+'</summary>'+r.form.map(function(g){return '<div class="rpft">'+esc(g.t)+'</div><div class="rpf">'+g.f.map(field).join('')+'</div>';}).join('')+
@@ -1187,9 +1157,6 @@ function repFinal(id,b){var n=idk(id),on=function(x){var e=jq(x+n);return !!(e&&
   if(!on('rpr_')||!on('rpn_')){toast('Please tick that you read it and that the confidentiality agreement is signed');return;}
   repAsk(id,{final:true,read:true,nda:true,consentOk:on('rps_'),identityOk:on('rpi_')},b,'Making it...').then(function(ok){if(ok){toast('Version '+RPS[id].r.version+' is saved in Drive');repSee(id);repGet(id);}});}
 
-/* ── TO DO (v86, server v79) ── */
-/* Everything that is still open on the website, the domain and the accounts. The list and its texts come from the server after
-   the login (this page is public); what the server can check by itself is ticked by itself. */
 var TDO=null,TDN=0,TDAT='';
 function tdAsk(more,b,label){
   TDAT=b?b.id:'';busyBtn(b,true,label);var y={action:'admin_todo',password:adminPw()};Object.keys(more||{}).forEach(function(k){y[k]=more[k];});var n=++TDN;
@@ -1218,13 +1185,8 @@ function tdCopy(k,b){var t=jq(k).textContent,ok=function(){b.textContent='Copied
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){tdSel(k);});else tdSel(k);}
 function tdSel(k){var r=document.createRange();r.selectNodeContents(jq(k));var s=window.getSelection();s.removeAllRanges();s.addRange(r);toast('Selected: press Copy on your keyboard or phone');}
 
-/* ── ASK JACOB (v85, server v78) ── */
-/* Two levels. The buttons and simple commands are answered here from what the panel has already loaded: at once, at no
-   cost, with any server. Free conversation goes to the server, which asks the AI service with codes instead of names.
-   Either way Jacob only prepares: each change is a card written by this file from the exact values that will be sent, and
-   nothing is sent until you press Do it. The conversation lives in this page only and is gone after logout. */
 var JC={log:[],busy:false,on:'',run:0};
-var JCF={admin_rescore:['id','all'],admin_fix_answer:['id','key','value','fileId','proof','undo'],admin_doc_review:['id','verdict','files','fileId','reason'],admin_set_status:['id','status','note','notify'],admin_request_docs:['id','slots','note'],admin_set_investor:['email','status','note','notify']};   /* the only changes that can come from the chat, and the only fields sent */
+var JCF={admin_rescore:['id','all'],admin_fix_answer:['id','key','value','fileId','proof','undo'],admin_doc_review:['id','verdict','files','fileId','reason'],admin_set_status:['id','status','note','notify'],admin_request_docs:['id','slots','note'],admin_set_investor:['email','status','note','notify']};
 function jq(i){return document.getElementById(i);}
 function jcOn(){return !!(ADATA&&ADATA.jacob&&ADATA.jacob.on&&srvNum()>=78);}
 function jcState(){var s=jq('jcState');if(!s)return;var j=ADATA&&ADATA.jacob;s.textContent='RARE\u2122 agent · '+(jcOn()?'free conversation on · USD '+(Number(j.today)||0).toFixed(2)+' of '+j.cap+' today':'buttons and simple commands');s.title=jcOn()?'Model: '+j.model:'';}
@@ -1232,7 +1194,7 @@ function jcInv(e){return ((ADATA&&ADATA.investors)||[]).filter(function(x){retur
 function jcPlain(s){return String(s==null?'':s).replace(HIDC,'').replace(/\s+/g,' ').trim().slice(0,90);}
 function jcEl(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;}
 function jcPut(e){var l=jq('jcLog');l.appendChild(e);l.scrollTop=e.offsetHeight>l.clientHeight-40?e.offsetTop-l.offsetTop-10:l.scrollHeight;return e;}
-function jcSee(e){var l=jq('jcLog');l.scrollTop=Math.min(e.offsetTop-l.offsetTop-10,l.scrollHeight);}   /* the start of an answer stays in view when cards follow it */
+function jcSee(e){var l=jq('jcLog');l.scrollTop=Math.min(e.offsetTop-l.offsetTop-10,l.scrollHeight);}
 function jcFmt(t){var o='',ul=false;String(t||'').split('\n').forEach(function(x){x=x.trim();var m=/^(?:[-*\u2022]|\d{1,2}[.)])\s+(.*)$/.exec(x);
   if(m){if(!ul){o+='<ul>';ul=true;}o+='<li dir="auto">'+vis(m[1])+'</li>';return;}if(ul){o+='</ul>';ul=false;}if(x)o+='<p dir="auto">'+vis(x)+'</p>';});return o+(ul?'</ul>':'');}
 function jcTxt(b){return [].map.call(b.querySelectorAll('p,li'),function(e){return (e.tagName==='LI'?'- ':'')+e.textContent.replace(/\s+/g,' ').trim();}).join('\n').slice(0,2000);}
@@ -1242,7 +1204,7 @@ function jcMe(t){JC.log.push({r:'u',t:t});var m=jcEl('div','jcm u'),b=jcEl('div'
 function P(h){return '<p>'+h+'</p>';}
 function LI(l){return l.length?'<ul>'+l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'';}
 function nW(n,w){return n+' '+w+(n===1?'':'s');}
-/* ---- showing something in the panel ---- */
+
 function jcNarrow(){return window.innerWidth<=900;}
 function jcTab(t){showTab(t);if(jcNarrow())jcShow(false);window.scrollTo(0,0);}
 function jcCard(id,then){showTab('ast');var a=getA(id);if(!a){toast('This asset is not in the list. Press Refresh.');return;}
@@ -1253,10 +1215,10 @@ function bOpen(a,l){return {l:l||'Open '+jcPlain(a.name),f:function(){jcCard(a.i
 function bRep(a){return {l:'Make the investor report of '+jcPlain(a.name),f:function(){jcReport(a);}};}
 function bCmd(l,f){return {l:l,f:function(){jcMe(l);f();}};}
 function bFix(a,k,q,full){return {l:'Correct '+(full?jcPlain(a.name)+': ':': ').replace(/^: /,'')+q,f:function(){jcCard(a.id,function(){whyFix(a.id,k);});}};}
-/* ---- a prepared change ---- */
+
 function jcFiles(a,fids){return fids.map(function(f){return (a.docs||[]).filter(function(x){return x.fid===f;})[0];}).filter(Boolean);}
 function jcSaid(a){return 'Now: '+esc(a.score)+' points, Tier '+esc(a.tier)+'.';}
-function jcDesc(x){                                   /* the card in words, from the values themselves; null when it cannot be done here */
+function jcDesc(x){
   var a=x.id?getA(x.id):null,v=x.email?jcInv(x.email):null,n=a?bd(a.name):v?bd(v.name):'',o={lines:[],warn:x.warn||''},mail=function(e){return '<b>'+esc(e)+'</b>';};
   if(x.a==='admin_rescore'&&x.all===true)return {t:'Recalculate the score of every asset',lines:['From the answers and all the documents, with the same rules as a new submission. It can take a few seconds for each asset.','You get an email only if a tier changes.'],warn:''};
   if(x.a==='admin_set_investor'){if(!v||ADATA.invStatuses.indexOf(x.status)<0)return null;
@@ -1265,13 +1227,13 @@ function jcDesc(x){                                   /* the card in words, from
   if(!a)return null;
   if(x.a==='admin_rescore'){o.t='Recalculate the score of '+n;o.lines=[jcSaid(a)];return o;}
   if(x.a==='admin_doc_review'&&x.verdict==='ok'){var l=jcFiles(a,x.files||[]);if(!l.length)return null;o.t='Accept '+nW(l.length,'document')+' of '+n;o.lines=l.map(function(d){return esc(d.label)+' ('+bd(d.name)+')';});o.after=esc(sy('accept',''));return o;}
-  if(x.a==='admin_doc_review'&&x.verdict==='no'){var d=jcFiles(a,[x.fileId])[0];if(!d)return null;o.t='Mark a document of '+n+' Not acceptable';o.lines=[esc(d.label)+' ('+bd(d.name)+')','The asset is scored again. '+esc(sy('reject',''))];o.reason='Reason (seen only by Renewables Vault)';return o;}
+  if(x.a==='admin_doc_review'&&x.verdict==='no'){var d=jcFiles(a,[x.fileId])[0];if(!d)return null;o.t='Mark a document of '+n+' Not acceptable';o.lines=[esc(d.label)+' ('+bd(d.name)+')','The asset is scored again. '+esc(sy('reject',''))];o.reason='Reason (internal)';return o;}
   if(x.a==='admin_set_status'){if(ADATA.statuses.indexOf(x.status)<0)return null;o.t='Change the status of '+n+' to '+esc(x.status);o.lines=['Now: '+esc(a.status)+'.'];if(x.status==='More information needed')o.lines.push('The developer can then update his answers once.');o.note='Note to the developer (optional)';o.mail='Email '+a.email;return o;}
   if(x.a==='admin_request_docs'){var s=stillAsked(x.slots).filter(function(k){return Object.prototype.hasOwnProperty.call(DOC_NAMES,k);});if(!s.length||s.length!==x.slots.length)return null;o.t='Ask the developer of '+n+' for '+nW(s.length,'document');o.lines=s.map(function(k){return esc(DOC_NAMES[k]);});o.after='One email goes to '+mail(a.email)+' and the status changes to More information needed.';o.note='Note to the developer (optional)';return o;}
   if(x.a==='admin_fix_answer'){var w=x.show||{};if(!w.q)return null;o.t=(x.undo?'Undo a correction of ':'Correct an answer of ')+n;var pd=x.fileId?jcFiles(a,[x.fileId])[0]:null;
-    o.lines=[qCol(w.q),(x.undo?'The correction said: ':'Counted until now: ')+esc(w.was),(x.undo?'The developer\'s own answer counts again: ':'New answer: ')+'<b>'+esc(w.now)+'</b>'];if(!x.undo)o.lines.push('Proof: '+(pd?esc(pd.label)+' ('+bd(pd.name)+')':'')+(pd&&x.proof?', ':'')+(x.proof?esc(x.proof):''));o.after='The asset is scored again at once. The developer does not see this.';return o;}
+    o.lines=[qCol(w.q),(x.undo?'The correction said: ':'Counted until now: ')+esc(w.was),(x.undo?'The developer\'s own answer counts again: ':'New answer: ')+'<b>'+esc(w.now)+'</b>'];if(!x.undo)o.lines.push('Proof: '+(pd?esc(pd.label)+' ('+bd(pd.name)+')':'')+(pd&&x.proof?', ':'')+(x.proof?esc(x.proof):''));o.after='The asset is scored again at once. '+esc(sy('fixAfter',''));return o;}
   return null;}
-function jcOffer(x){                                  /* draws one card; nothing is sent here */
+function jcOffer(x){
   if(x&&x.a==='report'){var pa=x.id&&getA(x.id);if(pa)jcPut(jcBs([bRep(pa)]));return null;}
   if(x&&x.a==='open'){var oa=x.id&&getA(x.id),ov=x.email&&jcInv(x.email);if(oa)jcPut(jcBs([bOpen(oa)]));else if(ov)jcPut(jcBs([{l:'Open '+jcPlain(ov.name),f:function(){jcPerson(ov);}}]));return null;}
   var d=x&&Object.prototype.hasOwnProperty.call(JCF,x.a)?jcDesc(x):null,c=jcEl('div','jca'),id='jcx'+(++JC.run);
@@ -1290,7 +1252,7 @@ function jcOffer(x){                                  /* draws one card; nothing
     go.disabled=no.disabled=true;go.textContent='Working...';r.className='jcr';r.textContent='';
     jcSend(y,function(m){go.textContent=m;}).then(function(z){off(z.m,!z.ok);JC.log.push({r:'n',t:(z.ok?'Mina pressed Do it: ':'It did not work: ')+t+'. '+z.m});if(z.next)z.next();if(!z.ok&&z.retry){r.appendChild(document.createElement('br'));var b=jcEl('button','jcc');b.type='button';b.textContent='Try again';b.onclick=function(){jcOffer(x);};r.appendChild(b);}});};
   jcPut(c);return c;}
-function jcSend(y,step){                              /* the normal admin action, with the same checks as its button on the card */
+function jcSend(y,step){
   if(y.action==='admin_rescore'&&y.all)return new Promise(function(ok){recalcRun(function(n,t){step('Working, '+n+' of '+t+'...');},function(e,t){ok(e?{m:e,retry:true}:{ok:true,m:'Recalculated '+nW(t.count,'asset')+': '+nW(t.changed,'score')+' changed, '+nW(t.tiers,'tier change')+'.'+(t.held?' '+t.held+(t.held===1?' is':' are')+' held at Tier D.':''),next:t.held?function(){jcPut(jcBs([bCmd('Why is each asset at its tier?',jcWhyAll)]));}:null});if(!e){recalcSay(t);loadA('assets');}});});
   y.password=adminPw();y.card=1;y.via='jacob';
   if(y.action==='admin_doc_review'&&y.files&&srvNum()<78)return jcOneByOne(y);
@@ -1310,10 +1272,10 @@ function jcOneByOne(y){var l=y.files.slice(),n=0;var one=function(){if(!l.length
   return apost({action:'admin_doc_review',password:adminPw(),id:y.id,fileId:l.shift(),verdict:'ok',reason:''}).then(function(r){if(!r||!r.ok){loadA();return {m:(n?'Accepted '+n+', then: ':'')+jcErr(r),retry:true};}n++;return one();});};
   return Promise.resolve().then(one).catch(function(){return {m:'Could not reach the assessments service.',retry:true};});}
 function jcErr(r){var e=String(r&&r.error||'');return e==='server_busy'?(r.paused?'The website is paused: see the status line of the panel.':'The server is busy. Please try again in a moment.'):/log in again/i.test(e)?'Your login has ended. Press Logout and log in again.':e==='Unknown action'?'This needs a newer server script.':e==='old_form'?'This asset was sent with the older form. '+sy('olderShort','It cannot be recalculated.'):e||'It could not be done.';}
-/* ---- answers from what the panel already has ---- */
+
 function jcBrief(hello){
   var A=(ADATA&&ADATA.assessments)||[],I=ADATA&&ADATA.investors,l=[],bs=[],now=Date.now();
-  var U=function(a){return (a.status==='Submitted'?8:0)+((a.due||[]).some(function(d){return d.overdue;})?4:0)+(leftDocs(a).length?2:0)+((a.decides&&a.decides.stop)||(a.clash||[]).length?1:0);},N=A.slice().sort(function(x,y){return U(y)-U(x);}).filter(U);   /* the most urgent first, at most eight */
+  var U=function(a){return (a.status==='Submitted'?8:0)+((a.due||[]).some(function(d){return d.overdue;})?4:0)+(leftDocs(a).length?2:0)+((a.decides&&a.decides.stop)||(a.clash||[]).length?1:0);},N=A.slice().sort(function(x,y){return U(y)-U(x);}).filter(U);
   N.slice(0,8).forEach(function(a){var n='<b>'+bd(a.name)+'</b>: ',w=[],left=leftDocs(a),od=(a.due||[]).filter(function(d){return d.overdue;});
     if(a.status==='Submitted')w.push('new, waiting for your review');if(left.length){w.push(nW(left.length,'document')+' not reviewed');bs.push(bCmd('Accept '+nW(left.length,'document')+' of '+jcPlain(a.name),function(){jcAccept(a);}));}
     if(od.length){w.push('overdue: '+od.map(function(d){return esc(d.label);}).join(', '));bs.push(bCmd('Ask '+jcPlain(a.name)+' for the overdue documents',function(){jcAskDocs(a,od.map(function(d){return d.k;}));}));}
@@ -1337,9 +1299,9 @@ function jcWhy(a){JC.on=a.id;var d=a.decides,n='<b>'+bd(a.name)+'</b>',bs=[],l;
   if(srvNum()>=77)bs.push(bCmd('What could raise '+jcPlain(a.name)+'?',function(){jcRaise(a);}));bs.push(bOpen(a));jcSay(P(n)+l,bs);}
 function jcNo80(){if(srvNum()>=80)return false;jcSay(P('The list of what must be signed before funding needs server v80. Paste the latest script in Apps Script and deploy it.'));return true;}
 function jcFund(a){JC.on=a.id;if(jcNo80())return;
-  jcSay((a.before||[]).length?P('Before any money goes to <b>'+bd(a.name)+'</b>:')+LI(a.before.map(esc))+P('This is only for you. The developer does not see it.'):P('The answers of <b>'+bd(a.name)+'</b> declare no guarantee, credit insurance or currency link, so nothing special is listed before funding.'),[bOpen(a)]);}
+  jcSay((a.before||[]).length?P('Before any money goes to <b>'+bd(a.name)+'</b>:')+LI(a.before.map(esc))+P('This is only for you. '+esc(sy('fund',''))):P('Nothing special is listed before funding for <b>'+bd(a.name)+'</b>. '+esc(sy('fundNone',''))),[bOpen(a)]);}
 function jcFundAll(){var A=((ADATA&&ADATA.assessments)||[]).filter(function(a){return (a.before||[]).length;});if(jcNo80())return;if(!A.length){jcSay(P('No asset has anything listed before funding.'));return;}
-  jcSay(A.slice(0,12).map(function(a){return P('<b>'+bd(a.name)+'</b>')+LI(a.before.map(esc));}).join('')+(A.length>12?P('The other '+(A.length-12)+' are on their cards.'):'')+P('This is only for you. The developers do not see it.'),A.slice(0,4).map(bOpen));}
+  jcSay(A.slice(0,12).map(function(a){return P('<b>'+bd(a.name)+'</b>')+LI(a.before.map(esc));}).join('')+(A.length>12?P('The other '+(A.length-12)+' are on their cards.'):'')+P('This is only for you. '+esc(sy('fund',''))),A.slice(0,4).map(bOpen));}
 function jcOldDocs(o){return 'Renewables Vault no longer asks developers for '+o.map(function(k){return esc(DOC_NAMES[k]).toLowerCase();}).join(' or ')+'.';}
 function jcWhyAll(){var A=(ADATA&&ADATA.assessments)||[];if(!A.length){jcSay(P('There is no asset yet.'));return;}if(A.length===1){jcWhy(A[0]);return;}
   var s=A.slice().sort(function(x,y){return (y.tier==='D')-(x.tier==='D')||y.score-x.score;}).slice(0,12);
@@ -1368,7 +1330,7 @@ function jcReport(a){JC.on=a.id;if(srvNum()<79){jcSay(P('The investor report nee
   jcCard(a.id,function(){repMake(a.id,jq('rpg_'+idk(a.id)));});}
 function jcHelp(miss){var A=(ADATA&&ADATA.assessments)||[],n=A.length?jcPlain(A[0].name):'(asset)';jcSay((miss?P('I did not understand this one.'):'')+P(jcOn()?'Write to me as you would to a colleague, in English or Arabic. For example:':'I know these without the free conversation:')+LI(['What needs me today?','Why is '+n+' at its tier?','What could raise '+n+'?','Accept all documents of '+n,'Recalculate '+n,'Make the investor report of '+n,'Ask '+n+' for the insurance certificate','Set '+n+' to Under review','Approve the investor (name)','Which documents are overdue?'].concat(srvNum()>=80?['What must be signed before funding?']:[]).map(function(x){return esc(x);}))+
   (jcOn()?'':P(srvNum()<78?'Free conversation needs server v78 and an Anthropic key.':'For free conversation, add your Anthropic key in Apps Script: Project Settings, Script Properties, RV_ANTHROPIC_KEY. Then run testJacob and press Refresh here.')));}
-/* ---- simple commands ---- */
+
 var JCW='solar wind biofuel biodiesel biogas biomass waste recycling plant plants facility factory project projects station farm park power energy green renewable egypt cairo alexandria company group holding international trading industries industrial services solutions systems development capital investment fund partners bank document documents tier score rate status under review accept approve request recalculate open show what which with from this that the and for all needs today please insurance certificate contract payment payments legal opinion financial statements report more information needed'.split(' ');
 function jcWords(s){return String(s||'').toLowerCase().split(/[^a-z0-9\u00c0-\u024f\u0600-\u06ff]+/).filter(function(w){return w.length>=3&&JCW.indexOf(w)<0;});}
 function jcFind(q,list,keys){var t=' '+String(q).toLowerCase().replace(/\s+/g,' ')+' ',full=list.filter(function(x){return keys.some(function(k){var n=jcPlain(x[k]).toLowerCase();return n.length>=3&&t.indexOf(n)>=0;})||(x.id&&t.indexOf(String(x.id).toLowerCase())>=0);});if(full.length)return full;
@@ -1378,7 +1340,7 @@ function jcPick(q,then,what){var A=(ADATA&&ADATA.assessments)||[],l=jcFind(q,A,[
   if(!l.length&&/\b(it|this|that|same|its|him|them|they)\b/i.test(q)&&JC.on&&getA(JC.on))l=[getA(JC.on)];if(!l.length&&A.length===1)l=A.slice();
   if(l.length===1){then(l[0]);return;}var s=l.length?l:A;if(!s.length){jcSay(P('There is no asset yet.'));return;}
   jcSay(P(l.length?'Which one do you mean?':'For which asset?'+(what?' ('+esc(what)+')':'')),s.slice(0,8).map(function(a){return bCmd(jcPlain(a.name),function(){then(a);});}));}
-function jcLocal(q){                                  /* true when the command was understood */
+function jcLocal(q){
   var t=' '+q.toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim()+' ',has=function(r){return r.test(t);},A=(ADATA&&ADATA.assessments)||[],named=jcFind(q,A,['name','company','developer']).length>0;
   if(!ADATA){jcSay(P('The panel is still loading. Please try again in a moment.'));return true;}
   if(has(/ (what can you|help|commands?) /)){jcHelp();return true;}
@@ -1407,7 +1369,7 @@ function jcLocal(q){                                  /* true when the command w
   if(has(/\b(open|show|go to|find|see|look)\b/)||named){if(!named&&has(/\binvestors?\b/)){jcTab('kyc');jcSay(P('Here are the investors.'));return true;}if(!named&&has(/\bregistrations?\b/)){jcTab('dev');jcSay(P('Here are the registrations.'));return true;}if(!named&&has(/\binterest\b/)){jcTab('int');jcSay(P('Here is the investor interest.'));return true;}
     if(named){jcPick(q,function(a){jcCard(a.id);jcSay(P('Here is <b>'+bd(a.name)+'</b>: '+esc(a.score)+' points, Tier '+esc(a.tier)+', '+esc(a.status)+'.'),[bCmd('Why is '+jcPlain(a.name)+' at Tier '+a.tier+'?',function(){jcWhy(a);})]);});return true;}}
   return false;}
-/* ---- the conversation ---- */
+
 function jcWait(m){var e=jcEl('div','jcm j'),b=jcEl('div','jcb jcwait'),s=0;b.textContent=m+'...';e.appendChild(b);jcPut(e);var t=setInterval(function(){s++;if(s>=8)b.textContent=m+'... '+s+' seconds';},1000);return function(){clearInterval(t);e.remove();};}
 function jcBusy(b){JC.busy=b;jq('jcSend').disabled=b;}
 function jcAsk(q){

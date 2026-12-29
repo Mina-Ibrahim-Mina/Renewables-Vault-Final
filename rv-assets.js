@@ -1,7 +1,4 @@
-/* Renewables Vault: asset profile questions (RARE™ intake by Jacob) and document rules,
- * shared by the developer dashboard and the admin panel.
- * Answers are sent as option keys only. The assessment itself is calculated on the server and is never shown here.
- * The document rules must match jacobDocs_ in the server script. */
+
 var TYPES={
   biofuel:{label:'Biofuel & Biodiesel',icon:'fa-gas-pump',desc:'Biodiesel and biofuel plants selling to industrial buyers.'},
   circular:{label:'Circular Economy (Waste Recycling)',icon:'fa-recycle',desc:'Recycling and recovery facilities.'},
@@ -11,12 +8,11 @@ var FORM_VERSION=2;
 function typeKey(label){label=String(label||'');return /circular|recycl/i.test(label)?'circular':/solar/i.test(label)?'solar':/bio/i.test(label)?'biofuel':'';}
 function O(pairs){return pairs.map(function(p){return{v:p[0],t:p[1]};});}
 var CAPACITY={
-  biofuel:{k:'b_cap',t:'text',q:'Production capacity',ph:'e.g. 15,000 tonnes per year',req:1},
-  circular:{k:'c_cap',t:'text',q:'Processing capacity',ph:'e.g. 30,000 tonnes per year',req:1},
+  biofuel:{k:'b_cap',t:'text',q:'Production capacity',ph:'e.g. 15,000 t per year',req:1},
+  circular:{k:'c_cap',t:'text',q:'Processing capacity',ph:'e.g. 30,000 t per year',req:1},
   solar:{k:'s_cap',t:'text',q:'Installed capacity',ph:'e.g. 2.5 MWp',req:1}
 };
-/* Documents. tier: mand = needed to submit, expl = upload or explain, opt = optional.
- * when(a): the document is asked for only if this returns true (mandatory ones are skipped when the answer says they cannot exist). */
+
 var DOCS={
   d_cr:{l:'Commercial register extract',h:'Confirms the legal entity, ownership and registration date.',tier:'mand'},
   d_contract:{l:'Signed contract with the buyer',h:'All pages, including the signature page. Our team checks the contract type, term and pricing.',tier:'mand',when:function(a){return a.rq1!=='none';}},
@@ -32,13 +28,13 @@ var DOCS={
 var NA_REASONS=['The document does not exist','Confidential, we will share it under an NDA','Being prepared by a third party','Not applicable to this asset','Other'];
 function steps(type){return [
   {title:'The asset',desc:'Basic information about the asset and the financing you are looking for.',qs:[
-    {k:'a_name',t:'text',q:'Asset name',ph:'e.g. 10th of Ramadan Biodiesel Plant',req:1},
-    {k:'a_loc',t:'text',q:'Location (city or governorate)',ph:'e.g. 10th of Ramadan City, Sharqia',req:1},
+    {k:'a_name',t:'text',q:'Asset name',ph:'e.g. Delta Biodiesel Plant',req:1},
+    {k:'a_loc',t:'text',q:'Location (city or governorate)',ph:'e.g. Sadat City, Monufia',req:1},
     {k:'a_country',t:'radio',q:'Country',req:1,o:O([['Egypt','Egypt'],['KSA','Saudi Arabia'],['Morocco','Morocco'],['Kenya','Kenya'],['South Africa','South Africa'],['Other','Other']])},
     CAPACITY[type],
     {k:'rpa',t:'num',q:'Amount of capital you are seeking (USD equivalent)',ph:'e.g. 1,200,000',req:1},
     {k:'tenor',t:'radio',q:'Preferred term',req:1,o:O([['1','1 year'],['2','2 years'],['3','3 years'],['4','4 years'],['5','5 years']])},
-    {k:'offtaker',t:'text',q:'Name of the main buyer or client',ph:'e.g. the company that buys your output',hint:'Kept strictly confidential. It is never shown to investors.',req:1,doc:'d_cr'}
+    {k:'offtaker',t:'text',q:'Name of the main buyer or client',ph:'Name of the buyer',hint:'Kept strictly confidential. It is never shown to investors.',req:1,doc:'d_cr'}
   ]},
   {title:'Contracts & revenue',desc:'How the asset earns its revenue, and who pays it.',qs:[
     {k:'rq1',t:'radio',q:'What kind of contract covers the revenue?',req:1,doc:'d_contract',o:O([['lt_ig','Long-term power purchase or fuel supply contract with a government or investment-grade buyer (20 years or more)'],['mt_priv','Medium-term contract with an established private buyer (5 to 20 years, fixed price)'],['short','Short-term or rolling contracts (under 5 years)'],['none','No signed contract (spot or merchant sales)']])},
@@ -88,33 +84,32 @@ function steps(type){return [
 ];}
 var DOC_EXT=/\.(pdf|jpe?g|png|webp|heic|docx?|xlsx?|pptx?|csv)$/i,DOC_ACCEPT='.pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv',DOC_MAX=10*1024*1024,DOC_PER_SLOT=5;
 function contractLabel(t){return DOCS.d_contract.l;}
-/* Document boxes for one step, placed under the question they support */
+
 function docSlots(type,a,step){a=a||{};var out=[];
   steps(type)[step].qs.forEach(function(q){var k=q.doc;if(!k)return;var d=DOCS[k];if(d.when&&!d.when(a))return;
     out.push({k:k,l:d.l,h:d.h,tier:d.tier,req:d.tier==='mand'?1:0,after:q.k});});
   return out;}
 function allDocSlots(type,a){var out=[];for(var i=0;i<7;i++)out=out.concat(docSlots(type,a,i).map(function(d){d.step=i;return d;}));return out;}
-/* v87: three documents are not asked for any more. Each stands here with the question it used to follow: the questions
-   stay, a file already sent stays with its asset, and nobody is asked for a new one (not even when an older server says so). */
+
 var OLD_DOCS={d_offfin:'rq2',d_fx:'mm1',d_ce:'enhancement'};
 function isOldDoc(k){return Object.prototype.hasOwnProperty.call(OLD_DOCS,k);}
 function stillAsked(l){return (Array.isArray(l)?l:[]).filter(function(x){return !isOldDoc(x&&typeof x==='object'?x.k:x);});}
-/* For assets submitted before the current form: the usual documents */
+
 var CORE_DOCS=['d_cr','d_contract','d_payments','d_fs','d_lic'];
 var DOC_NAMES={d_photos:'Photos or company presentation',d_contract:'Signed main contract',d_payments:'Proof of buyer payments (last 12 months)',d_cr:'Commercial register and tax card',d_fs:'Audited financial statements',d_lic:'Licence and permits',d_loan:'Existing loan agreement or lender letter',d_val:'Valuation report',
   d_offfin:'Buyer financial statements or credit rating',d_cod:'Commissioning certificate',d_scada:'Production report (12 months)',d_ins:'Insurance certificate',d_mgmt:'Management CVs, tax clearance and legal declaration',d_legal:'Legal opinion or title document',d_fx:'Currency indexation clause',d_ce:'Guarantee or credit insurance policy'};
-/* Amounts, read the same way as the server (its first 100 characters): 1,500,000 · 1.5 million · 300k · 3.000.000 · 3 000 000 · Arabic digits */
+
 function parseAmount(s){
   var t=String(s==null?'':s).slice(0,100).replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-0x0660);}).replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x06F0);}).replace(/\u066C/g,',').replace(/\u066B/g,'.').toLowerCase().replace(/ /g,' '),prev;
   do{prev=t;t=t.replace(/(\d) (?=\d{3}(\D|$))/g,'$1');}while(t!==prev);
   if(/\d{1,3}(\.\d{3}){2,}/.test(t))t=t.replace(/\.(?=\d{3}(\D|$))/g,'');
   t=t.replace(/(\d),(?=\d{3}(\D|$))/g,'$1').replace(/(\d),(\d{1,2})(?!\d)/g,'$1.$2').replace(/\s+/g,' ');
-  /* same reading as the server: units in English or Arabic, counted only when no letter or digit follows */
+
   var m=t.match(/(\d+(?:\.\d+)?)\s*(k|thousand|mn|million|m|bn|billion|b|ألف|الف|آلاف|الاف|مليون|ملايين|مليار|مليارات)?(?![a-z0-9\u0600-\u06ff])/);if(!m)return 0;
   var n=parseFloat(m[1]),u=m[2]||'';if(/^(k|thousand|ألف|الف|آلاف|الاف)$/.test(u))n*=1e3;else if(/^(m|mn|million|مليون|ملايين)$/.test(u))n*=1e6;else if(/^(b|bn|billion|مليار|مليارات)$/.test(u))n*=1e9;return n;}
 function isLocalCcy(s){return /egp|\ble\b|l\.e|pound|جنيه/i.test(String(s||''));}
 function fmtUsd(n){return 'USD '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
-/* An amount the server sends back: not a number, zero, below zero, or in local currency (the form asks for US dollars) */
+
 function amountMinus(s){return /^[\s(]*[-\u2212\u2013\u2014]/.test(String(s==null?'':s));}
 function amountBad(s){var n=parseAmount(s);return !(n>0&&n<1e12)||amountMinus(s)||isLocalCcy(s);}
 function amountNote(s){if(!String(s||'').trim())return '';if(isLocalCcy(s))return 'Please enter the amount in US dollars (USD equivalent).';if(amountMinus(s))return 'Please enter a positive amount, for example 1,500,000.';var n=parseAmount(s);return !n?'Please enter a number, for example 1,500,000.':n<1e12?'Read as '+fmtUsd(n):'Please check the amount, for example 1,500,000.';}
